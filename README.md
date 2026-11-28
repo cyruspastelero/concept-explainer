@@ -49,6 +49,16 @@ not scale. Concept Explainer has your agent do the reading, then **teach** the r
 - **Same look every time.** Agents write data only. The design is fixed and guarded by tests.
   [More](docs/consistency.md)
 
+## Watch it
+
+[![The launch film: an agent shows the cost of explaining PR 512 per model and waits for go](docs/media/film-poster.jpg)](https://github.com/cyruspastelero/concept-explainer/releases/download/v0.2.0/concept-explainer-film.mp4)
+
+A 1:39 film, with sound: an agent estimates the cost of explaining a pull request and builds the
+page. Then a tour of that page, a rebuild after one data edit, and the library. The pages and numbers
+on screen come from real runs. Made
+with [demo-studio](https://github.com/cyruspastelero/demo-studio)
+([its storyboard](https://github.com/cyruspastelero/demo-studio/tree/main/examples/concept-explainer-launch)).
+
 ## Sample pages
 
 Built with the skill and committed in [`examples/`](examples). Click one to open it live.
