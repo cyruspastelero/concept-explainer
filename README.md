@@ -34,7 +34,7 @@ or [see how the task is stored](https://cyruspastelero.github.io/concept-explain
 <p align="center">
   <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-14s.mp4"><img src="docs/media/launch-ad.gif" alt="The 14-second launch ad: open one lesson, follow each step, see what connects, read the real code, then check yourself" width="960"></a>
   <br>
-  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-14s.mp4">Watch it with sound</a>, made with <a href="https://github.com/cyruspastelero/demo-studio">demo-studio</a>
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-14s.mp4">Watch it with sound</a>
 </p>
 
 ## Quick start
