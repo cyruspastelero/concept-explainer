@@ -87,10 +87,20 @@ function checkChanges(report, changes, nodeIds) {
   });
 }
 
+// Ignore punctuation added to disguise a heading as its own explanation.
+function repeatsHeading(heading, explanation) {
+  const clean = (value) => value.trim().replace(/[.!?。！？]+$/u, '').toLowerCase();
+  return isText(heading) && isText(explanation) && clean(heading) === clean(explanation);
+}
+
 function checkLessons(report, data) {
   arr(data.quiz).forEach((q, i) => {
     requireText(report, `quiz[${i}].question`, q.question);
     const options = arr(q.options);
+    if (!isText(q.explain)) report.warn(`quiz[${i}].explain`, 'explain the deciding fact and why the tempting alternative fails');
+    if (new Set(options.filter(isText).map((option) => option.trim())).size !== options.length) {
+      report.warn(`quiz[${i}].options`, 'write distinct, nonempty choices so there is one unambiguous answer');
+    }
     if (options.length < 2) report.error(`quiz[${i}].options`, 'needs at least two options');
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= options.length) {
       report.error(`quiz[${i}].answer`, `must be an index between 0 and ${Math.max(options.length - 1, 0)}`);
@@ -99,6 +109,7 @@ function checkLessons(report, data) {
   arr(data.concepts).forEach((c, i) => {
     requireText(report, `concepts[${i}].title`, c.title);
     requireText(report, `concepts[${i}].body`, c.body);
+    if (repeatsHeading(c.title, c.body)) report.warn(`concepts[${i}].body`, 'show how the idea works in one case instead of repeating the title');
   });
   const models = new Set(arr(data.dataModel).map((m) => m.name));
   arr(data.dataModel).forEach((m, i) => arr(m.relations).forEach((rel, j) => {
@@ -141,9 +152,13 @@ function checkLessonShape(report, data) {
     const steps = arr(flow.steps);
     const { min, max } = LIMITS.stepsPerFlow;
     if (steps.length && (steps.length < min || steps.length > max)) report.warn(`flows[${i}].steps`, `${steps.length} steps. Aim for ${min}–${max}; split long flows`);
+    if (steps.length && !steps.some((step) => isText(step.detail) || isText(step.why))) {
+      report.warn(`flows[${i}].steps`, 'explain what changes at the decisive step in detail or why');
+    }
     const actors = new Set(steps.flatMap((st) => [st.from, st.to])).size;
     if (actors > LIMITS.actorsPerFlow) report.warn(`flows[${i}]`, `${actors} actors. Group parts so a flow has at most ${LIMITS.actorsPerFlow}`);
     steps.forEach((st, j) => {
+      if (repeatsHeading(st.label, st.detail)) report.warn(`flows[${i}].steps[${j}].detail`, 'say what changed or what happens next instead of repeating the label');
       if (words(st.label) > LIMITS.stepLabelWords) report.warn(`flows[${i}].steps[${j}].label`, `keep step labels to ${LIMITS.stepLabelWords} words. Put the rest in detail`);
       if (sentences(st.detail) > LIMITS.detailSentences) report.warn(`flows[${i}].steps[${j}].detail`, `one idea per step. Keep detail to ${LIMITS.detailSentences} sentences`);
     });

@@ -107,3 +107,22 @@ test('change links must be http or https', () => {
   const urlErrors = validateExplainer(data).errors.filter((e) => e.includes('.url'));
   assert.deepEqual(urlErrors, ['changes[0].url: must start with http:// or https://']);
 });
+
+test('strict review flags lessons that repeat labels or give away quiz answers without reasons', () => {
+  const data = clone();
+  const steps = data.flows[0].steps;
+  steps[0].detail = steps[0].label + '.';
+  data.concepts[0].body = data.concepts[0].title;
+  delete data.quiz[0].explain;
+  data.quiz[1].options[1] = ' ' + data.quiz[1].options[0] + ' ';
+  const { warnings } = validateExplainer(data);
+  for (const field of ['flows[0].steps[0].detail', 'concepts[0].body', 'quiz[0].explain', 'quiz[1].options']) {
+    assert.ok(warnings.some((warning) => warning.startsWith(field)), field);
+  }
+});
+
+test('a bare sequence of labels needs at least one explanation of the mechanism', () => {
+  const data = clone();
+  data.flows[0].steps.forEach((step) => { delete step.detail; delete step.why; });
+  assert.ok(validateExplainer(data).warnings.some((warning) => warning.startsWith('flows[0].steps')));
+});

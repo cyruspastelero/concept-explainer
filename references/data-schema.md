@@ -1,6 +1,6 @@
 # Data schema (`explainer.json`)
 
-One JSON file drives the whole page. The enforced contract is `scripts/lib/schema.mjs` and the `scripts/lib/validate*.mjs` modules; this page explains it. Complete examples live in `examples/`: `taskflow` (repo), `pr-cursor-paging` (pr), `proposal-live-updates` (proposal) and `concept-idempotency-keys` (concept).
+One JSON file drives the whole page. The enforced contract is `scripts/lib/schema.mjs` and the `scripts/lib/validate*.mjs` modules; this page explains it. Source checkouts include complete examples in `examples/` for `taskflow` (repo), `pr-cursor-paging` (pr), `proposal-live-updates` (proposal) and `concept-idempotency-keys` (concept).
 
 **Schema v2** adds `meta.type` and the chapters for PRs, changes, proposals, migrations, incidents and concepts. Set `"schemaVersion": 2` at the top. A file without `meta.type` (every v1 file) is read as a `repo` and keeps its old rules. Types are described in `references/types.md`; the visual kinds in `references/visuals.md`.
 
@@ -38,7 +38,7 @@ Other types may leave out the map. A map that is there needs layers and nodes.
 
 - `kind` is one of `user, ui, mobile, api, service, db, queue, cache, external, job, cli, auth, storage, library`, and picks the icon (see the gallery).
 - `files` holds paths or folders that exist (`--repo` checks this). Folders end in `/`.
-- Keep `label` to 3 words or fewer and `summary` to one sentence.
+- Aim for 3 words per `label` and one sentence per `summary`. Strict validation allows 4 words per label.
 - `status` (optional, v2): `added`, `changed`, `removed` or `unchanged`. Shows what a pr, change, proposal or migration moves. `concept-explainer diff` fills it for pr and change.
 - `files` is asked for only in types that cite code (repo, pr, change, migration).
 
@@ -48,7 +48,7 @@ Other types may leave out the map. A map that is there needs layers and nodes.
 
 ## `flows`: the core chapter
 
-`{ id, title, trigger, summary, steps[] }`, with 4–12 steps and at most 7 distinct actors.
+`{ id, title, trigger, summary, steps[] }`, with 3–12 steps and at most 7 distinct actors.
 
 Each step is `{ from, to, label, kind, detail?, why?, file, code?, lang? }`:
 
@@ -56,10 +56,10 @@ Each step is `{ from, to, label, kind, detail?, why?, file, code?, lang? }`:
 |---|---|
 | `from`, `to` | Node ids. When they are the same, the step is drawn as a self-loop (internal work). |
 | `kind` | `request`, `response` (dashed), `async` (dashed), `data` or `internal`. |
-| `label` | ≤ 6 words, an action: "Checks the session". |
-| `detail` | ≤ 2 sentences: what happens. |
+| `label` | At most 7 words. Use an action like "Checks the session". |
+| `detail` | Prefer 1 or 2 sentences. Strict validation allows 3. Explain the consequence of the action. A whole flow made of labels alone triggers a warning. |
 | `why` | Optional. The design reason, shown under "Why it works this way". Use it sparingly, where a reader would ask "why like this?" |
-| `file` | `path:line`. Required in practice: it is a warning without it, and an error under `--strict`. |
+| `file` | `path:line`. Required under `--strict` for types that cite code. Omit it for illustrative concepts. |
 | `code` | Optional. ≤ 8 lines of the real code at that line, trimmed. |
 
 A flow may set `variant: "before"` or `"after"` with a shared `pair` id. The two flows of a pair show side by side. A flow with `variant` needs `pair`.
@@ -80,7 +80,7 @@ A flow may set `variant: "before"` or `"after"` with a shared `pair` id. The two
 
 `{ name, summary?, fields: [{ name, type, note?, ref? }], relations: [{ to, kind }] }`, where `to` is another model's `name`.
 
-- The chapter draws an ER diagram from `relations`. Use `kind` values `has many`, `has one`, `belongs to` or `many to many`, so the lines get 1 / N cardinality. List each pair once; the mirror relation is merged.
+- The chapter draws an ER diagram from `relations`. Use `kind` values `has many`, `has one`, `belongs to` or `many to many`, so the selected table shows the relationship counts. Use a descriptive verb when the counts are unknown. List each pair once; the mirror relation is merged.
 - `id` is marked PK. A field is marked FK when it is named `<model>Id` or `<model>_id`, or when you set `ref` to the model name (e.g. `assigneeId` with `ref: "User"`). Ids of outside systems, like `stripeCustomerId`, are not FKs.
 
 ## `concepts` (3 to 6)
@@ -91,9 +91,9 @@ A flow may set `variant: "before"` or `"after"` with a shared `pair` id. The two
 - `visual` (v2): one visual of the nine kinds, `{ kind, ...shape }` (see `references/visuals.md`).
 - `analogy` (v2): two sentences, the mapping and where it breaks. `validate` warns on one sentence.
 
-## `quiz` (3–5)
+## `quiz` (usually 3–5, at most 6)
 
-`{ question, options[], answer, explain }`, where `answer` is the zero-based index. Ask "where would you change X?" or "why does Y happen?".
+`{ question, options[], answer, explain }`, where `answer` is the zero-based index. Give each option distinct text. Use `explain` to show what decides the answer and why the closest alternative fails.
 
 ## `glossary`, `runbook`
 

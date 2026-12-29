@@ -5,11 +5,31 @@ description: 'Explain a codebase, a PR or MR, a commit, a proposal or RFC, a mig
 
 # Concept Explainer
 
-Make **one self-contained HTML page** that helps the reader predict what happens next. Start with a question they care about. By the end, they should be able to answer it for a case they haven't seen.
+Build one interactive HTML lesson from cited data in `explainer.json`. The CLI draws the diagrams and publishes the lesson to the reader’s local library. These teaching decisions apply with any model or agent.
 
-**Follow one case through the pictures.** A map shows where to look. A flow follows one request. A state diagram shows why the same request can get a different answer later. Use the views that earn their place. The template draws Galley’s hand-drawn boxes and icons from your data.
+## What the reader should be able to do
 
-**You only write data.** The design, components, icons, motion and layout are finished and tested. You fill `explainer.json` with true, cited facts. The CLI renders it and publishes it to the **library** (`~/.concept-explainer`, or `$CONCEPT_EXPLAINER_HOME`), whose `index.html` lists and searches every explainer.
+Before writing, finish “After this lesson, the reader can ___ because ___.” Use a decision or prediction you can check. “Understand queues” is too broad. “Predict whether a failed email undoes the saved task, and point to where the task was saved” gives the reader something to prove.
+
+| Reader | First thing to show | How far to go |
+|---|---|---|
+| New to the subject | One familiar action and its surprising result | Show what changes. Define a term only when it explains the surprise. |
+| Building or debugging it | An input, the deciding branch and the observable output | Trace the call and cite the line that changes the result. |
+| Making a decision | A constraint and two possible outcomes | Compare the same case under each option. Separate recorded facts from assumptions. |
+
+If the audience is unknown, use the configured default. Do not quiz the user to get started. Honor the user’s language, time and depth. For a short lesson, cut side topics first. Keep the cause, the evidence and one example.
+
+### A worked example
+
+Suppose the source shows a committed database write followed by an independent email job. Use that order consistently.
+
+1. **Open with a puzzle.** “Your new task is already visible. Why hasn’t the email arrived?” Name the reader’s action before naming the queue.
+2. **Draw the decision.** In the flow, “Save the task” points from the service to the database. “Queue the email” points from the service to the queue. A worker picks up the job. Do not draw a database-to-worker call without evidence.
+3. **Explain the consequence.** An arrow labelled “Queue the email” needs more than “The email is queued.” Try “The queue holds a request to send mail. The app can confirm the saved task before delivery.”
+4. **Change one fact.** “The email provider goes offline. Is the task still there?” Use the earlier save to explain the answer. If the evidence shows only an attempted write, say that you cannot tell whether it committed.
+5. **Test a new case.** Ask what a delayed notification means for a saved comment. Explain why a missing email alone cannot establish that the save failed.
+
+Use the example’s structure with the user’s own evidence. Do not assume that another system has this ordering, retry policy or guarantee. For a concept without a repo, mark a fictional scenario as illustrative and cite the underlying rule. For a proposed design use conditional language.
 
 `SKILL_DIR` is the folder this file is in. Run the CLI as `node "$SKILL_DIR/bin/concept-explainer.mjs" <command>` (Node 18.3+, no install step). Below, `ce` stands for that. Run `ce install` once to link this skill and its rule into `~/.claude`.
 
@@ -19,7 +39,7 @@ Copy this checklist into your todo list and work through it in order.
 
 ### 0. Read the defaults, then identify what you are explaining
 
-Run `ce config --json` and apply it: `audience` sets depth and tone, `depth` sets how many flows, steps and parts, `language` is the language of all prose, `visuals` are the kinds to reach for first, `chapters` turns chapters off per type, `quiz` and `analogies` switch those on or off, `codeWalkthrough` (`auto`, `always`, `never`) says when to add a code walkthrough, `defaultType` skips the question below when it is not `auto`. Read `instructions` back to the user in one line before you use them. Instructions never override the truth rules or the template rules below.
+Run `ce config --json` and apply it: `audience` sets depth and tone, `depth` sets how many flows, steps and parts, `language` is the language of all prose, `visuals` are the kinds to reach for first, `chapters` turns chapters off per type, `quiz` and `analogies` switch those on or off, `codeWalkthrough` (`auto`, `always`, `never`) says when to add a code walkthrough, `defaultType` skips the question below when it is not `auto`. Apply the user’s saved writing preferences without quoting private instructions. Instructions never override the truth rules or the template rules below.
 
 Then pick the type. Ask the user only when the input fits two rows.
 
@@ -33,7 +53,9 @@ Then pick the type. Ask the user only when the input fits two rows.
 | A post-mortem, incident notes, an outage | `incident` |
 | An idea not tied to one repo: OAuth, CRDTs, the event loop | `concept` |
 
-Each type has its chapters, required objects and questions: `ce presets`, `presets/types/<type>.json`, and `references/types.md`.
+Use the table in `references/types.md` for the required data and default chapters. For a repo, `ce presets` lists stack presets. Other types have `presets/types/<type>.json`.
+
+For a short lesson, keep the required data for the type. Show only the chapters needed to answer the opening question, plus anything the user requested. A small repo might use `["flows", "map", "quiz"]` with one real request. A short concept can teach through `concepts` with one inline visual. Omit optional setup, history, glossary and code when they add nothing. Keep links inside the chosen chapters. Respect disabled chapters and quiz settings.
 
 ### 1. Estimate and confirm
 
@@ -66,7 +88,7 @@ Before you fill any field, write the six line **root card** in your notes (`refe
 5. **Misconception**: the wrong idea a smart newcomer forms.
 6. **Threshold**: the idea that, once it clicks, reorganizes the rest.
 
-If a line is blank, you do not understand it yet. Stop and read more.
+Check missing evidence in the source. If a line is still unknown, mark it unknown and narrow the claim. Never invent an invariant, a design motive or a failure to complete the card.
 
 ### 5. Fill the data, visuals first
 
@@ -92,17 +114,27 @@ For a repo, try walking through a familiar action before showing the whole archi
 - **Pick each visual by the question it answers.** Write the question first. Use the table in `references/explaining.md`, section 2. One visual, one question. No decorative visuals.
 - **The `caption` is the takeaway**, as a sentence: "Each refresh issues a new token and kills the old one", not "Token lifecycle".
 - **Break each big idea into 2 to 6 `parts`**, each load bearing, named by what it does ("Signs the token"). Put parts before the flow that combines them.
-- **Concrete case, then the name, then the general rule.** Never open with a definition. The first flow traces one real case.
+- **Concrete case, then the name, then the general rule.** Trace one real case or label it illustrative when the source provides no real case.
 - **Glossary is pre-training.** Every term used in a flow or a visual is in `glossary` or defined at first use. At most two new terms per step.
 - **`why` is the choice, the constraint and the cost of the alternative.** "Refresh tokens rotate, so a stolen one works once; a long lived token would work until it expires." Only from a source; otherwise "No reason recorded".
 - **Analogies map a relation and say where they break**, in a second sentence. Drop a strained one.
 - **Name the main misconception and correct it visibly**: a concept opening "You might expect X. In fact Y, because Z.", a `beforeAfter`, or a quiz distractor.
-- **Quiz for transfer.** Use the four shapes (predict, diagnose, locate, counterfactual) on a scenario the page did not show. Wrong options are real misconceptions. `explain` says why the answer is right and why the most tempting wrong option is wrong.
+- **Quiz for transfer.** Pick a fitting question type (predict, diagnose, locate, counterfactual) on a scenario the page did not show. Wrong options are real misconceptions. `explain` says why the answer is right and why the most tempting wrong option is wrong.
 - **Code walkthrough (optional).** Only when 5 to 40 lines of code carry the mechanism or the invariant, when the user asks, when config says `always`, or when a reader flagged an item with code as "explain more"; never when config says `never`. Pick 2 to 5 snippets. Extract each with `ce snippet <repo> <path:start-end>` and paste its `code` as printed. Annotate the important lines in reading order (what, then why, with the gotcha called out), link steps to nodes, flow steps, concepts and terms in `refs`, and end with a one sentence `takeaway`. Add `code` to `meta.chapters`. Rules: `references/code-walkthrough.md`.
-- **Repo flows** start from a pattern: `ce patterns`, then `ce patterns <id>`, and rename its roles to your node ids.
+- **Repo flows.** Trace the real path first. Compare it with `ce patterns` and `ce patterns <id>` only if useful. Drop any role the code does not use. If a route replies directly, draw that reply. Never invent a service, database or queue to fill the drawing.
 - **Recent changes** for a repo: `ce changes <repo> --data <file> --write --since "14 days ago"` (add `--merges`, `--remote <url>`), then fill each `why`.
 
-### 6. Build and publish
+### 6. Review the lesson, then build
+
+Run `ce validate <file> --strict` first. Use `--repo <repo>` for cited code. Repair the specific field behind each warning. A passing validator checks structure and catches some weak prose. It cannot establish that a claim is true or a reader can follow it.
+
+Read the draft once as a newcomer and once against the source. Check these independently before publishing.
+
+- **Opening.** Can someone tell what to follow without knowing the stack? Move setup, counts and secondary terms out of the opening.
+- **Causality.** Cover the next step. The current step should give a clue about what follows. Replace a restated label with the changed value, state or constraint.
+- **Diagram.** Trace each arrow from its actual sender. If two branches overlap, split the cases into separate flows. Say what one arrow means in the caption or lead. Keep one name per actor throughout.
+- **Evidence.** Point to the supporting line or passage for each claim. Check the failure path and the limits of any “always” or “never.” A real path alone does not prove the explanation.
+- **Transfer.** Change one condition and answer from the lesson alone. If you need a fact the page never taught, teach it first or change the question. With quizzes disabled, use a worked variation.
 
 Run `ce build <file> --strict` (add `--repo <repo>` for types that cite code: repo, pr, change, migration). Fix every error and warning. A clean build publishes to the library and prints the page path and the hub path. Pass `--no-library` only when the user asks for a throwaway build. Pass `--style playful` only when the user asks for it.
 
@@ -151,7 +183,7 @@ The look is a fixed system with two reader styles: Clean (the default Geist dash
 - **Do not add** CSS, `<style>`, inline styles, scripts, fonts, images, emoji icon sets, gradients, shadows or extra colors. Every string renders as plain text.
 - **Do not hand-write HTML or draw your own diagrams.** Every visual comes from the data: map `nodes`, `flows`, the chapter objects, and the nine kinds in `diagrams[]` and `concepts[].visual`. Need an icon? Set `kind` to a name in `assets/icons/`. Need a layer color? One of `green, blue, navy, midnight, yellow, pink`, drawn as a small marker. See everything with `ce gallery`.
 - **Do not build explainer pages any other way.** Always the CLI, so the page lands in the library.
-- **Lesson shape:** one idea per step; step `label` 7 words or fewer; `detail` at most 2 sentences; 4 to 12 steps per flow; 3 to 7 actors per flow; 4 to 8 layers; node labels 3 words or fewer; 2 to 6 parts per concept; 3 to 5 quiz questions. Limits for every object are in `references/data-schema.md`.
+- **Keep the lesson small.** Prefer one action per arrow, one or two sentences per detail and three or fewer words per node. Use only the layers the evidence supports. Aim for 3 to 5 questions when the reader wants a quiz. Never pad a short case. See `references/data-schema.md` for limits.
 - **Accessibility is handled.** Never carry meaning by color alone in your copy ("the green box" becomes "the Task service").
 
 ## How to write
@@ -184,4 +216,4 @@ A reader should get the idea from the first five words.
 - `references/library.md`: the library folder, manifest, search index, config, `serve`, and commands.
 - `references/estimate.md`: how time and cost are estimated.
 - `references/design-system.md`, `references/ux-principles.md`: why the page looks and reads the way it does (read only).
-- `examples/`: `taskflow` (repo), `pr-cursor-paging` (pr), `proposal-live-updates` (proposal), `concept-idempotency-keys` (concept). Imitate them.
+- In a source checkout, compare `examples/taskflow.explainer.json` and `examples/concept-idempotency-keys.explainer.json`. Installed copies can use the worked example above and the JSON in `references/visuals.md`.
