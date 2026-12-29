@@ -39,6 +39,7 @@ The output is one HTML file you can commit, attach to a PR or host anywhere, plu
 | `patterns [id]` | Reusable flow shapes: auth, webhook, async job, cache, and more |
 | `gallery` | The kit page |
 | `assets` | Logo and icon SVGs |
+| `--version` | The installed version |
 
 ## What `install` does
 

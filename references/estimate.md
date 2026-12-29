@@ -23,13 +23,13 @@ Without a measured input it assumes a typical one (a medium repo, a 300 line PR,
 
 ## Prices
 
-USD per million tokens, from https://claude.com/platform/api, checked 2026-11-18.
+USD per million tokens, from https://claude.com/platform/api, checked 2026-12-29.
 
 | Model | Input | Output | Cache read |
 |---|---|---|---|
 | Fable 5.2 | $8 | $40 | $0.20 |
-| Opus 5.5 | $4 | $20 | $0.20 |
-| Sonnet 5.5 | $2 | $10 | $0.10 |
+| Opus 5.6 | $4 | $20 | $0.20 |
+| Sonnet 5.6 | $2 | $10 | $0.10 |
 | Haiku 5.5, prompts up to 100K | $0.10 | $0.50 | $0.01 |
 | Haiku 5.5, prompts above 100K | $0.50 | $2.50 | $0.05 |
 
@@ -49,12 +49,12 @@ Never change a price without checking that page, and move `checkedAt` with it.
   "type": "pr",
   "input": "312 changed lines in 9 files",
   "usage": { "fresh": 0.07, "cacheRead": 0.98, "output": 0.012, "peakContext": 75000 },
-  "rows": [{ "model": "sonnet-5.5", "label": "Sonnet 5.5", "tokensIn": 1050000, "tokensOut": 12000, "cost": { "low": 0.27, "high": 0.54 }, "minutes": { "low": 4, "high": 10 } }],
-  "recommended": { "model": "sonnet-5.5", "reason": "..." },
+  "rows": [{ "model": "sonnet-5.6", "label": "Sonnet 5.6", "tokensIn": 1050000, "tokensOut": 12000, "cost": { "low": 0.27, "high": 0.54 }, "minutes": { "low": 4, "high": 10 } }],
+  "recommended": { "model": "sonnet-5.6", "reason": "..." },
   "budget": { "usd": 2, "fits": true },
   "confirmBeforeStart": true,
   "assumptions": "...",
-  "prices": { "source": "https://claude.com/platform/api", "checkedAt": "2026-11-18" }
+  "prices": { "source": "https://claude.com/platform/api", "checkedAt": "2026-12-29" }
 }
 ```
 

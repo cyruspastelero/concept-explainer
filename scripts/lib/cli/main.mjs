@@ -1,5 +1,6 @@
 // CLI entry: parse options, move an old library home once, run a command.
-import { dirname, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { migrateLegacyHome } from '../library.mjs';
@@ -46,6 +47,7 @@ const OPTIONS = {
   force: { type: 'boolean' },
   'no-library': { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'v' },
 };
 
 const COMMANDS = { ...EXPLAIN_COMMANDS, ...LIBRARY_COMMANDS };
@@ -64,6 +66,10 @@ export async function main(argv) {
   }
   const { values, positionals } = parsed;
   const [command, ...rest] = positionals;
+  if (values.version) {
+    out(`${JSON.parse(readFileSync(join(SKILL_DIR, 'package.json'), 'utf8')).version}\n`);
+    return;
+  }
   if (!command || values.help) {
     out(HELP);
     return;

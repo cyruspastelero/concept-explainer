@@ -4,7 +4,10 @@
 import { EXPLAINER_TYPES, TYPE_RULES, VISUAL_KINDS } from './schema.mjs';
 import { STYLES } from './style.mjs';
 
-export const MODEL_IDS = ['fable-5.2', 'opus-5.5', 'sonnet-5.5', 'haiku-5.5'];
+export const MODEL_IDS = ['fable-5.2', 'opus-5.6', 'sonnet-5.6', 'haiku-5.5'];
+// Ids a saved config may still hold from an earlier release.
+const RENAMED_MODELS = Object.freeze({ 'opus-5.5': 'opus-5.6', 'sonnet-5.5': 'sonnet-5.6' });
+const currentModel = (id) => (Object.hasOwn(RENAMED_MODELS, id) ? RENAMED_MODELS[id] : id);
 export const INSTRUCTIONS_MAX = 2000;
 export const LANGUAGE_PATTERN = /^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/;
 const LANGUAGE = LANGUAGE_PATTERN;
@@ -117,7 +120,7 @@ export function validateConfig(config) {
 export function normalizeConfig(raw) {
   const source = isObject(raw) ? raw : {};
   return Object.fromEntries(CONFIG_KEYS.map((key) => {
-    const value = source[key];
+    const value = key === 'model' ? currentModel(source.model) : source[key];
     if (value === undefined) return [key, structuredClone(CONFIG_DEFAULTS[key])];
     if (key === 'visuals' && Array.isArray(value)) return [key, value.filter((kind) => VISUAL_KINDS.includes(kind))];
     return [key, valueErrors(key, value).length ? structuredClone(CONFIG_DEFAULTS[key]) : structuredClone(value)];
@@ -157,6 +160,7 @@ export function parseConfigValue(key, raw) {
       throw new Error('chapters: use JSON, or set one with chapters.<type>.<chapter> on|off');
     }
   }
+  if (key === 'model') return currentModel(text);
   return key === 'instructions' ? String(raw ?? '') : text;
 }
 

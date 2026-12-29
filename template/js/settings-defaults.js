@@ -70,7 +70,7 @@ const CONFIG_FIELDS = {
   quiz: { label: 'Quiz', kind: 'onoff', help: 'End explainers with a few questions.' },
   analogies: { label: 'Analogies', kind: 'onoff', help: 'Add a "think of it like" line to key ideas.' },
   model: { label: 'Model for estimates', kind: 'list', help: 'Used to price a run before it starts.',
-    options: enumOptions('models', [opt('auto', 'Auto', 'Let the estimate pick'), opt('fable-5.2', 'Fable 5.2'), opt('opus-5.5', 'Opus 5.5'), opt('sonnet-5.5', 'Sonnet 5.5'), opt('haiku-5.5', 'Haiku 5.5')]) },
+    options: enumOptions('models', [opt('auto', 'Auto', 'Let the estimate pick'), opt('fable-5.2', 'Fable 5.2'), opt('opus-5.6', 'Opus 5.6'), opt('sonnet-5.6', 'Sonnet 5.6'), opt('haiku-5.5', 'Haiku 5.5')]) },
   budgetUsd: { label: 'Budget in US dollars', kind: 'number', help: 'Start without asking when the estimate fits. Leave empty to always ask.' },
   confirmBeforeStart: { label: 'Confirm before starting', kind: 'onoff', help: 'Show the estimate and wait for a yes.' },
   instructions: { label: 'House instructions', kind: 'textarea', help: 'Plain text added to every run: house style, terms to use. Never overrides the truth rules.' },

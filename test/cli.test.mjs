@@ -231,10 +231,10 @@ test('estimate prints a table, or JSON with the config model and budget', () => 
   assert.match(json.input, /1,200 words/);
   assert.equal(json.budget, null);
   assert.equal(json.confirmBeforeStart, true);
-  run('config', 'set', 'model', 'opus-5.5');
+  run('config', 'set', 'model', 'opus-5.6');
   run('config', 'set', 'budgetUsd', '100');
   const pinned = JSON.parse(run('estimate', '--type', 'proposal', '--json').stdout);
-  assert.equal(pinned.recommended.model, 'opus-5.5');
+  assert.equal(pinned.recommended.model, 'opus-5.6');
   assert.deepEqual(pinned.budget, { usd: 100, fits: true });
   assert.match(run('estimate', '--type', 'essay').stderr, /unknown type "essay"/);
 });
@@ -280,4 +280,14 @@ test('export writes a bundle and import reads it, with a dry run first', () => {
   assert.match(run('export', '--type', 'incident', '--out', out).stderr, /nothing matches/);
   writeFileSync(join(root, 'bad.json'), '{"format":"zip"}');
   assert.match(other.run('import', join(root, 'bad.json')).stderr, /not a concept-explainer bundle/);
+});
+
+test('--version and -v print the package version', () => {
+  const { run } = setup();
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  for (const flag of ['--version', '-v']) {
+    const result = run(flag);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), version);
+  }
 });

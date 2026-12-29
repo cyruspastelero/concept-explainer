@@ -9,8 +9,8 @@ import { PRICING, USAGE } from './estimate.mjs';
 // guarantees; documented in references/estimate.md.
 export const SPEED = {
   'fable-5.2': { outputPerMinute: 1800, secondsPerTurn: 12 },
-  'opus-5.5': { outputPerMinute: 2400, secondsPerTurn: 10 },
-  'sonnet-5.5': { outputPerMinute: 3600, secondsPerTurn: 7 },
+  'opus-5.6': { outputPerMinute: 2400, secondsPerTurn: 10 },
+  'sonnet-5.6': { outputPerMinute: 3600, secondsPerTurn: 7 },
   'haiku-5.5': { outputPerMinute: 6000, secondsPerTurn: 4 },
 };
 const TOKENS_PER_TURN = 5000;
@@ -98,12 +98,12 @@ function describeInput(type, measure) {
 function recommend(type, measure) {
   const size = measure.size || TYPICAL.repo.size;
   if ((type === 'repo' || type === 'migration') && size === 'large') {
-    return { model: 'opus-5.5', reason: 'A large codebase rewards the stronger model: fewer wrong turns while tracing flows.' };
+    return { model: 'opus-5.6', reason: 'A large codebase rewards the stronger model: fewer wrong turns while tracing flows.' };
   }
   if ((type === 'change' && (measure.lines ?? TYPICAL.change.lines) <= 150) || (type === 'repo' && size === 'update')) {
     return { model: 'haiku-5.5', reason: 'A small, well-bounded job: the cheapest model reads it reliably.' };
   }
-  return { model: 'sonnet-5.5', reason: 'A good balance of care and cost for a job this size.' };
+  return { model: 'sonnet-5.6', reason: 'A good balance of care and cost for a job this size.' };
 }
 
 /**

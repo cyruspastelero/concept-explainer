@@ -115,3 +115,9 @@ test('codeWalkthrough is auto, always or never, and code is a valid optional cha
   assert.match(validateConfig({ ...CONFIG_DEFAULTS, codeWalkthrough: 'sometimes' }).errors.join(), /codeWalkthrough/);
   assert.deepEqual(validateConfig({ ...CONFIG_DEFAULTS, chapters: { concept: { code: false }, pr: { code: true } } }).errors, []);
 });
+
+test('a saved model that was renamed moves to its current id', () => {
+  assert.equal(normalizeConfig({ model: 'opus-5.5' }).model, 'opus-5.6');
+  assert.equal(normalizeConfig({ model: 'sonnet-5.5' }).model, 'sonnet-5.6');
+  assert.equal(setConfigValue(normalizeConfig({}), 'model', 'sonnet-5.5').model, 'sonnet-5.6');
+});

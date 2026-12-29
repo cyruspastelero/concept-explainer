@@ -9,10 +9,10 @@ test('bigger runs never cost less, for every model', () => {
   });
 });
 
-test('a medium Sonnet 5.5 run adds up input, cache reads and output', () => {
+test('a medium Sonnet 5.6 run adds up input, cache reads and output', () => {
   const use = USAGE.medium;
-  const rate = PRICING.models['sonnet-5.5'];
-  assert.equal(costOf('medium', 'sonnet-5.5'), use.fresh * rate.input + use.cacheRead * rate.cacheRead + use.output * rate.output);
+  const rate = PRICING.models['sonnet-5.6'];
+  assert.equal(costOf('medium', 'sonnet-5.6'), use.fresh * rate.input + use.cacheRead * rate.cacheRead + use.output * rate.output);
 });
 
 test('Haiku switches to its long-context rate above 100K-token prompts', () => {

@@ -81,7 +81,7 @@ Two styles: `clean` (the default) and `playful`. The template draws both; the da
 | `chapters` | `{ <type>: { <chapter>: true\|false } }` | `{}` | chapters turned off per type (missing means on) |
 | `quiz`, `analogies` | `true`, `false` | `true` | whether to write them |
 | `codeWalkthrough` | `auto`, `always`, `never` | `auto` | when the skill adds a code walkthrough (`references/code-walkthrough.md`) |
-| `model` | `auto` or a model id (`fable-5.2`, `opus-5.5`, `sonnet-5.5`, `haiku-5.5`) | `auto` | the model `estimate` recommends |
+| `model` | `auto` or a model id (`fable-5.2`, `opus-5.6`, `sonnet-5.6`, `haiku-5.5`) | `auto` | the model `estimate` recommends |
 | `budgetUsd` | a number of 0 or more, or `null` | `null` | skip the go-ahead wait when the estimate fits |
 | `confirmBeforeStart` | `true`, `false` | `true` | the estimate step |
 | `instructions` | plain text, at most 2,000 characters | `""` | extra guidance for the skill (house style, terms) |

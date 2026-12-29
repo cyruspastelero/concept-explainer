@@ -8,14 +8,14 @@ import { PRICING, estimateRun, formatEstimate, usageFor } from '../scripts/lib/e
 import { measureDiff, measureSource } from '../scripts/lib/estimate-input.mjs';
 import { EXPLAINER_TYPES } from '../scripts/lib/schema.mjs';
 
-const MODELS = ['fable-5.2', 'opus-5.5', 'sonnet-5.5', 'haiku-5.5'];
+const MODELS = ['fable-5.2', 'opus-5.6', 'sonnet-5.6', 'haiku-5.5'];
 
 test('prices are the current family, with a source and a checked date', () => {
   assert.deepEqual(Object.keys(PRICING.models), MODELS);
   assert.equal(PRICING.source, 'https://claude.com/platform/api');
   assert.match(PRICING.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(PRICING.models['fable-5.2'], { label: 'Fable 5.2', input: 8, output: 40, cacheRead: 0.2 });
-  assert.equal(PRICING.models['opus-5.5'].input, 4);
+  assert.equal(PRICING.models['opus-5.6'].input, 4);
 });
 
 test('every type estimates every model with low-to-high cost and time ranges', () => {
@@ -35,7 +35,7 @@ test('every type estimates every model with low-to-high cost and time ranges', (
 });
 
 test('bigger inputs never cost less or take less time', () => {
-  const cost = (run) => run.rows.find((r) => r.model === 'sonnet-5.5');
+  const cost = (run) => run.rows.find((r) => r.model === 'sonnet-5.6');
   const pairs = [
     [{ type: 'repo', measure: { size: 'small' } }, { type: 'repo', measure: { size: 'large' } }],
     [{ type: 'pr', measure: { lines: 50, files: 2 } }, { type: 'pr', measure: { lines: 3000, files: 60 } }],
@@ -65,9 +65,9 @@ test('Haiku switches to its long-context price for big runs', () => {
 });
 
 test('the recommendation follows the size of the job', () => {
-  assert.equal(estimateRun({ type: 'repo', measure: { size: 'large' } }).recommended.model, 'opus-5.5');
+  assert.equal(estimateRun({ type: 'repo', measure: { size: 'large' } }).recommended.model, 'opus-5.6');
   assert.equal(estimateRun({ type: 'change', measure: { lines: 40, files: 2 } }).recommended.model, 'haiku-5.5');
-  assert.equal(estimateRun({ type: 'pr', measure: { lines: 300, files: 8 } }).recommended.model, 'sonnet-5.5');
+  assert.equal(estimateRun({ type: 'pr', measure: { lines: 300, files: 8 } }).recommended.model, 'sonnet-5.6');
 });
 
 test('unknown types are refused', () => {
@@ -79,7 +79,7 @@ test('the text table shows models, ranges, the recommendation and the price date
   MODELS.forEach((m) => assert.match(text, new RegExp(PRICING.models[m].label.replace('.', '\\.'))));
   assert.match(text, /\$\d[\d.]* to \$\d/);
   assert.match(text, /\d+ to \d+ min/);
-  assert.match(text, /Recommended: Sonnet 5\.5/);
+  assert.match(text, /Recommended: Sonnet 5\.6/);
   assert.match(text, new RegExp(`checked ${PRICING.checkedAt}`));
 });
 

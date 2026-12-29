@@ -58,5 +58,6 @@ Options
   --port         Port for library serve           --force     install: replace (keeps a backup)
   --pwa          install --launcher: enable the installable app on shared machines
   --home         Library folder for this run      --idle      serve: stop after this many idle minutes (0 = never)
+  --version, -v  Print the version
   --tag, --stack, --search  export selectors      --on-conflict, --dry-run  import options
 `;
