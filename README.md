@@ -31,6 +31,12 @@
 Then [explore the map](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html#map)
 or [see how the task is stored](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html#data).
 
+<p align="center">
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-16x9.mp4"><img src="docs/media/film-poster.jpg" alt="A frame from the launch ad: It answers with one lesson, above the Taskflow lesson page" width="640"></a>
+  <br>
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-16x9.mp4">Watch the 40-second launch ad</a>, made with <a href="https://github.com/cyruspastelero/demo-studio">demo-studio</a>
+</p>
+
 ## Quick start
 
 You need Git, Node.js 18.3 or newer, and a coding agent that can read files and run Node.
@@ -148,9 +154,6 @@ See [security and privacy](SECURITY.md).
 | [Consistency](docs/consistency.md) | The data contract and the tests that guard the look |
 | [`references/`](references/) | The agent-facing specs: data schema, types, visuals, explaining method |
 | [Changelog](CHANGELOG.md) | What changed in each release |
-
-[Watch the original launch film](https://github.com/cyruspastelero/concept-explainer/releases/download/v0.2.0/concept-explainer-film.mp4)
-(1:39, made with [demo-studio](https://github.com/cyruspastelero/demo-studio)). It shows an earlier version of the reader.
 
 ## Credits
 
