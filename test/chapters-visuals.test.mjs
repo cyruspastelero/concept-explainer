@@ -153,3 +153,13 @@ test('redrawing a state preserves its Galley outline', () => {
   assert.deepEqual(draw(), outlines);
   assert.notEqual(outlines[0], outlines[1]);
 });
+
+test('overlap set names wrap onto a second line on a phone instead of being cut', () => {
+  const env = loadChapters();
+  const visual = EXAMPLES.concept.diagrams.find((d) => d.kind === 'venn');
+  [330, 700].forEach((width) => {
+    const drawing = env.ctx.vizDrawer('venn')(visual, width, 'm');
+    const names = drawing.nodes.flat(Infinity).filter((el) => el.localName === 'text').map((el) => el.textContent);
+    names.forEach((name) => assert.doesNotMatch(name, /…/, `${name} at ${width}`));
+  });
+});

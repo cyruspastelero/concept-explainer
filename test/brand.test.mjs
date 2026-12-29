@@ -245,3 +245,7 @@ test('no inner vertical scroll areas inside the content', () => {
   const allowed = scrollers.filter((sel) => !/\.side\b|\.sheet\b/.test(sel));
   assert.deepEqual(allowed, [], `only the sidebar and the menu sheet may scroll on their own: ${allowed.join(' | ')}`);
 });
+
+test('step buttons are 44px tall on touch screens, in flows and code walkthroughs', () => {
+  assert.match(cssCode, /:is\(\.step-dots, \.ch-code-dots\) button \{ height: 44px; \}/);
+});

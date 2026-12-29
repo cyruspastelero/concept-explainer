@@ -195,17 +195,18 @@ function vizDrawQuadrant(visual, width) {
   return { nodes, parts, height: y0 + plotH + VIZ_QUAD.foot + 2 };
 }
 
-const VIZ_VENN = { top: 26, label: 12 };
+const VIZ_VENN = { top: 26, label: 12, line: 14 };
 
 // Circle centres and radius for 2 or 3 sets.
-function vizVennLayout(count, width) {
+// `top` and `foot` leave room for the set names above and, for a third set, below.
+function vizVennLayout(count, width, top = VIZ_VENN.top, foot = VIZ_VENN.top) {
   if (count >= 3) {
     const r = Math.min((width - 12) / 3.1, 128);
-    const cy = r + VIZ_VENN.top;
-    return { r, centres: [[width / 2 - 0.58 * r, cy], [width / 2 + 0.58 * r, cy], [width / 2, cy + 0.98 * r]], height: cy + 1.98 * r + VIZ_VENN.top };
+    const cy = r + top;
+    return { r, centres: [[width / 2 - 0.58 * r, cy], [width / 2 + 0.58 * r, cy], [width / 2, cy + 0.98 * r]], height: cy + 1.98 * r + foot };
   }
   const r = Math.min((width - 12) / 3.2, 140);
-  const cy = r + VIZ_VENN.top;
+  const cy = r + top;
   return { r, centres: [[width / 2 - 0.6 * r, cy], [width / 2 + 0.6 * r, cy]], height: cy + r + 6 };
 }
 
@@ -249,12 +250,16 @@ function vizVennPlace(items, sets, layout, width) {
 /** venn: 2 or 3 circles; each item sits in the region of the sets it belongs to. */
 function vizDrawVenn(visual, width) {
   const sets = list(visual.sets).filter((set) => set && set.id !== undefined).slice(0, 3);
-  const layout = vizVennLayout(sets.length, width);
+  const radius = vizVennLayout(sets.length, width).r;
+  // Neighbouring centres are 1.2r (2 sets) or 1.16r (3 sets) apart; stay inside that so names never meet.
+  const setNames = sets.map((set) => vizWrap(text(set.label, String(set.id)), vizChars(radius * 1.12, VIZ_VENN.label), 2));
+  const extra = (group) => (Math.max(1, ...group.map((lines) => lines.length)) - 1) * VIZ_VENN.line;
+  const layout = vizVennLayout(sets.length, width, VIZ_VENN.top + extra(setNames.slice(0, 2)), VIZ_VENN.top + extra(setNames.slice(2)));
   const circles = sets.map((set, i) => s('circle', { class: 'viz-set', cx: layout.centres[i][0], cy: layout.centres[i][1], r: layout.r }));
   const setLabels = sets.map((set, i) => {
     const [cx, cy] = layout.centres[i];
-    return s('text', { class: 'viz-set-label', x: cx, y: i === 2 ? cy + layout.r + 14 : cy - layout.r - 12, 'text-anchor': 'middle', 'dominant-baseline': 'central' },
-      vizWrap(text(set.label, String(set.id)), vizChars(sets.length === 2 ? layout.r * 1.6 : layout.r * 1.3, VIZ_VENN.label), 1)[0]);
+    const half = ((setNames[i].length - 1) * VIZ_VENN.line) / 2;
+    return vizText(setNames[i], { x: cx, y: i === 2 ? cy + layout.r + 14 + half : cy - layout.r - 12 - half, cls: 'viz-set-label', anchor: 'middle', lineHeight: VIZ_VENN.line });
   });
   const names = (keep) => sets.filter((_, j) => keep(j)).map((set) => text(set.label, String(set.id))).join(', ');
   const placed = vizVennPlace(list(visual.items).filter((item) => item && typeof item === 'object'), sets, layout, width);
