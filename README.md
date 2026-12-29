@@ -32,9 +32,9 @@ Then [explore the map](https://cyruspastelero.github.io/concept-explainer/exampl
 or [see how the task is stored](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html#data).
 
 <p align="center">
-  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-16x9.mp4"><img src="docs/media/film-poster.jpg" alt="A frame from the launch ad: It answers with one lesson, above the Taskflow lesson page" width="640"></a>
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-14s.mp4"><img src="docs/media/film-poster.jpg" alt="A frame from the launch ad: Open one lesson, above the Taskflow lesson page" width="640"></a>
   <br>
-  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-16x9.mp4">Watch the 40-second launch ad</a>, made with <a href="https://github.com/cyruspastelero/demo-studio">demo-studio</a>
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/download/v0.3.0/concept-explainer-ad-14s.mp4">Watch the 14-second launch ad</a>, made with <a href="https://github.com/cyruspastelero/demo-studio">demo-studio</a>
 </p>
 
 ## Quick start
