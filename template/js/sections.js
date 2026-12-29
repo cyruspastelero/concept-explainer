@@ -1,4 +1,4 @@
-// Views without heavy interaction: the overview dashboard, where things
+// Views without heavy interaction: the lesson opening, where things
 // live (tree), glossary and runbook. Each returns { open(parts) } for the
 // router; open() returns the element a deep link points at, if any.
 
@@ -40,35 +40,50 @@ function renderOverview(data, mount, ctx) {
 
   mount.append(h('div', { class: 'overview' },
     h('header', { class: 'ov-head' },
-      h('p', { class: 'eyebrow' }, softBreaks(text(meta.repo, 'Repository'))),
+      h('p', { class: 'eyebrow quiet' }, [meta.repo, `About ${tourMinutes(data)} min`].filter(Boolean).join(' · ')),
       h('h1', { id: 'view-overview-title', tabindex: '-1', class: fitClass(meta.title) }, softBreaks(meta.title)),
-      meta.summary && h('p', { class: 'lede' }, softBreaks(meta.summary)),
-      list(meta.stack).length > 0 && h('ul', { class: 'stack', 'aria-label': 'Built with' },
-        list(meta.stack).map((item) => h('li', null, tag(item))))),
+      meta.summary && h('p', { class: 'lede' }, softBreaks(meta.summary))),
     nextSlot,
-    progressSlot,
-    glancePanel(data),
-    chapters.length > 0 && h('section', { class: 'ov-chapters', 'aria-labelledby': 'ov-chapters-title' },
-      h('div', { class: 'ov-section-head' }, h('h2', { id: 'ov-chapters-title' }, 'Chapters'),
-        h('a', { class: 'eyebrow quiet', href: `#${chapters[0].key}` }, 'Start at chapter 1')),
-      h('ul', { class: 'cards' }, cards.map((card) => h('li', null, card)))),
-    latestChanges(data)));
+    chapters.length > 0 && h('details', { class: 'ov-outline' },
+      h('summary', null, `Browse ${plural(chapters.length, 'chapter')}`),
+      h('div', { class: 'ov-extras' },
+        h('ul', { class: 'cards' }, cards.map((card) => h('li', null, card))),
+        progressSlot, glancePanel(data),
+        list(meta.stack).length > 0 && h('ul', { class: 'stack', 'aria-label': 'Built with' },
+          list(meta.stack).map((item) => h('li', null, tag(item)))),
+        chapters.some((chapter) => chapter.key === 'changes') && latestChanges(data)))));
   refresh();
   return { open: () => { refresh(); return null; } };
 }
 
+// Preview just the opening handoffs. Never invent a link across a jump or a self-call.
+function openingFlow(data) {
+  const steps = list(data.flows[0].steps);
+  if (!steps.length) return null;
+  const nodes = byId(data.nodes);
+  const ids = [steps[0].from];
+  for (const step of steps.slice(0, 2)) {
+    if (ids[ids.length - 1] !== step.from || ids.includes(step.to)) break;
+    ids.push(step.to);
+  }
+  if (ids.length < 2 || ids.some((id) => !nodes.has(id))) return null;
+  return h('ol', { class: 'ov-preview', 'aria-label': 'First steps' }, ids.map((id) => {
+    const node = nodes.get(id);
+    return h('li', null, sketchIcon(node.kind), h('span', null, softBreaks(node.label)));
+  }));
+}
+
 function nextUpCard(data, chapters, next) {
   if (!chapters.length) return null;
-  const done = !next;
   const chapter = next || chapters[0];
   const index = chapters.indexOf(chapter);
-  return h('article', { class: 'panel next-up' },
-    h('p', { class: 'eyebrow' }, done ? 'All chapters viewed' : 'Next up'),
-    h('p', { class: 'next-kicker' }, `Chapter ${index + 1} · ${chapterCount(chapter, data)}`),
+  const action = !next ? 'Start again' : index === 0 ? 'Start lesson' : 'Continue';
+  return h('article', { class: 'next-up' },
+    chapter.key === 'flows' && openingFlow(data),
+    h('p', { class: 'eyebrow quiet' }, next ? `Chapter ${index + 1} of ${chapters.length}` : 'All chapters viewed'),
     h('h2', { class: 'next-title' }, chapter.title),
     h('p', { class: 'next-line' }, chapter.lead),
-    h('div', { class: 'next-actions' },
-      h('a', { class: 'btn primary', href: `#${chapter.key}` }, done ? 'Start again' : `Open ${chapter.nav}`)));
+    h('a', { class: 'btn primary', href: `#${chapter.key}` }, action));
 }
 
 function progressCard(data, viewedCount, total) {

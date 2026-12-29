@@ -1,9 +1,20 @@
 {
   "$schema": "../references/data-schema.md",
+  "intros": {
+    "flows": {
+      "title": "What happens when you add a task?",
+      "lead": "Follow one task from the first click to the email your teammate receives."
+    },
+    "map": {
+      "title": "Which parts do the work?",
+      "lead": "Start with the Tasks API. Select it to see where it sends the task."
+    }
+  },
   "meta": {
+    "chapters": ["flows", "map", "code", "changes", "tree", "data", "concepts", "quiz", "glossary", "run"],
     "title": "Taskflow, explained",
     "repo": "acme/taskflow",
-    "summary": "A team to-do app. A Next.js web app talks to a small API, which stores tasks in Postgres and hands slow work (emails, webhooks) to a background worker.",
+    "summary": "A team to-do app. Your new task appears right away. Your teammate gets the email a little later. Why the delay?",
     "stack": [
       "Next.js 15",
       "TypeScript",
@@ -225,14 +236,14 @@
       "id": "create-task",
       "title": "Create a task",
       "trigger": "User presses “Add task”",
-      "summary": "The most common write in the app. Follow it from the click to the email the assignee receives.",
+      "summary": "Watch for the step where the task is saved. Does the app wait for the email before it confirms the save?",
       "steps": [
         {
           "from": "user",
           "to": "web",
           "label": "Types a title, presses Add",
           "kind": "request",
-          "detail": "The form is a client component. It shows the task instantly (optimistic update) before the server answers.",
+          "detail": "You assign “Send the invoice” to a teammate and press Add. The app shows the task before the server confirms it, a shortcut called an optimistic update.",
           "file": "apps/web/components/new-task-form.tsx:24"
         },
         {
@@ -240,7 +251,7 @@
           "to": "api",
           "label": "POST /api/tasks",
           "kind": "request",
-          "detail": "A normal fetch with the session cookie attached. The auth middleware runs first: no valid session means a 401 and the request stops.",
+          "detail": "The browser sends the title, your teammate’s ID and your session cookie. If your session has expired, the server stops here and asks you to sign in again.",
           "file": "apps/web/components/new-task-form.tsx:41",
           "code": "await fetch('/api/tasks', {\n  method: 'POST',\n  body: JSON.stringify({ title, assigneeId }),\n})",
           "lang": "ts",
@@ -269,7 +280,7 @@
           "to": "db",
           "label": "INSERT the task",
           "kind": "data",
-          "detail": "Inside a transaction together with an activity-log row, so the history can never miss a task.",
+          "detail": "Postgres saves “Send the invoice” and its history entry together. If either write fails, neither is saved.",
           "file": "packages/core/src/tasks/service.ts:57"
         },
         {
@@ -286,7 +297,7 @@
           "to": "web",
           "label": "201 Created",
           "kind": "response",
-          "detail": "The real task replaces the optimistic one. If anything failed, the form rolls back and shows the error.",
+          "detail": "The app replaces the temporary task with the saved copy. Your teammate’s email can still be waiting in the queue.",
           "file": "apps/web/app/api/tasks/route.ts:20"
         },
         {
@@ -294,7 +305,7 @@
           "to": "worker",
           "label": "Worker sends the email",
           "kind": "async",
-          "detail": "Usually within a second. Failed jobs retry with backoff, then the assignee gets the email.",
+          "detail": "A worker picks up the job and sends the email. If delivery fails, the worker waits before trying again, and your task stays saved.",
           "file": "apps/worker/src/index.ts:15"
         }
       ]

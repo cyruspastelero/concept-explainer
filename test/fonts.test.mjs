@@ -34,7 +34,7 @@ test('font-face rules use relative URLs from a known base only', () => {
   assert.throws(() => fontFaceCss("x');}body{background:url(//e)"), /font base/);
 });
 
-test('library pages load the fonts from the library; standalone pages get none', () => {
+test('library pages load the fonts from the library; standalone pages embed only the diagram font', () => {
   const home = join(mkdtempSync(join(tmpdir(), 'rx-fonts-')), 'home');
   const { pagePath } = publishExplainer(example, { home });
   const page = readFileSync(pagePath, 'utf8');
@@ -44,5 +44,8 @@ test('library pages load the fonts from the library; standalone pages get none',
   const copied = readdirSync(join(home, 'fonts')).sort();
   assert.deepEqual(copied, [...manifest.fonts.map((f) => f.file), 'OFL.txt'].sort());
   assert.ok(!existsSync(join(home, 'fonts', 'fonts.json')));
-  assert.doesNotMatch(buildExplainer(example), /@font-face/);
+  const standalone = buildExplainer(example);
+  assert.match(standalone, /@font-face\{font-family:'Patrick Hand'.*data:font\/woff2;base64,d09GMg/);
+  assert.equal(standalone.match(/@font-face/g).length, 1);
+  assert.match(standalone, /font-src 'self' data:/);
 });

@@ -105,3 +105,7 @@ h4.viz-title { font-size: 17px; letter-spacing: -0.015em; }
 :root[data-style="playful"] .viz-link.is-on { stroke-width: 2.5; }
 :root[data-style="playful"] .viz-part.is-selected .viz-box { stroke-width: 3; }
 :root[data-style="playful"] .viz-dot { stroke-width: 2.5; }
+
+.viz-svg .viz-box { stroke-linejoin: round; }
+.viz-svg:not(.has-selection) .viz-box { stroke: var(--body); stroke-width: 1.5; }
+.viz-label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }

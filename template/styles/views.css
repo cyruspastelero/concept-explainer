@@ -17,20 +17,22 @@
 .site-footer { display: grid; gap: 4px; padding-block: 64px 40px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Overview ---------- */
-.overview { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
-.overview > * { grid-column: 1 / -1; min-width: 0; }
-.ov-head { display: grid; gap: 8px; margin-block-end: 8px; }
-.ov-head h1 { font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.1; letter-spacing: -0.05em; }
-.ov-head .lede { font-size: 17px; color: var(--body); max-width: 44em; }
-.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; }
-.ov-next { grid-column: 1 / 9; align-self: stretch; display: grid; }
-.ov-progress { grid-column: 9 / -1; align-self: stretch; display: grid; }
-@media (max-width: 899px) { .ov-next, .ov-progress { grid-column: 1 / -1; } }
-.next-up { display: flex; flex-direction: column; gap: 6px; padding: var(--card-pad); box-shadow: var(--ring-accent); }
-.next-kicker { margin-block-start: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.overview { display: grid; gap: 28px; max-width: 760px; margin-inline: auto; }
+.overview > * { min-width: 0; }
+.ov-head, .next-up { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.ov-head h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.05em; }
+.ov-head .lede { font-size: 18px; color: var(--body); max-width: 32em; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.ov-preview { display: flex; justify-content: center; width: 100%; margin-block-end: 14px; }
+.ov-preview li { position: relative; display: grid; align-content: start; justify-items: center; width: 30%; max-width: 160px; font: 18px/1.2 var(--sketch-font); }
+.ov-preview svg { width: clamp(56px, 10vw, 80px); height: auto; }
+.ov-preview li + li::before { content: '→'; position: absolute; inset-inline-start: -0.5em; inset-block-start: clamp(10px, 2vw, 22px); font-size: 30px; }
 .next-title { font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.04em; }
-.next-line { color: var(--body); max-width: 34em; }
-.next-actions { margin-block-start: auto; padding-block-start: 14px; }
+.next-line { color: var(--body); max-width: 32em; }
+.next-up .primary { margin-block-start: 8px; min-height: 48px; min-width: 180px; font-size: 16px; }
+.ov-outline { border-block-start: 1px solid var(--line); }
+.ov-outline summary { padding-block: 16px; cursor: pointer; text-align: center; color: var(--body); }
+.ov-extras { display: grid; gap: var(--grid-gap); }
 .progress-card { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad); }
 .prog-figure { font-size: 16px; color: var(--body); }
 .prog-done { margin-inline-end: 6px; font-size: 36px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -54,8 +56,6 @@
   .glance-grid > div { padding: 14px 16px; }
   .glance-grid dd { font-size: 28px; }
 }
-.ov-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-block: 32px 16px; }
-.ov-section-head h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.045em; }
 .cards { display: grid; gap: var(--grid-gap); grid-auto-rows: minmax(0, auto); }
 .cards > li { display: flex; min-width: 0; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -97,7 +97,6 @@ pre.code .st { color: var(--code-st); }
 kbd { padding: 0 5px; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 var(--hair) var(--faint); font-size: 11px; color: var(--body); }
 
 
-.ov-section-head a.eyebrow { text-decoration: none; }
 @media (hover: hover) { .ov-section-head a.eyebrow:hover { color: var(--ink); } }
 
 /* Display titles with a very long word step down a size (fitClass in dom.js). */

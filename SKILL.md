@@ -5,9 +5,9 @@ description: 'Explain a codebase, a PR or MR, a commit, a proposal or RFC, a mig
 
 # Concept Explainer
 
-You produce **one self-contained HTML page** that teaches one thing the way Brilliant teaches math: one idea at a time, drawn first, with a Continue button. The page is a dashboard: a sidebar of chapters, an Overview, and one view per chapter.
+Make **one self-contained HTML page** that helps the reader predict what happens next. Start with a question they care about. By the end, they should be able to answer it for a case they haven't seen.
 
-**The point is the picture.** Every chapter renders as a diagram: maps, step-through flows, option grids, risk grids, timelines and nine visual kinds. Your job is to find the root of the idea and put it in data the page can draw.
+**Follow one case through the pictures.** A map shows where to look. A flow follows one request. A state diagram shows why the same request can get a different answer later. Use the views that earn their place. The template draws Galley’s hand-drawn boxes and icons from your data.
 
 **You only write data.** The design, components, icons, motion and layout are finished and tested. You fill `explainer.json` with true, cited facts. The CLI renders it and publishes it to the **library** (`~/.concept-explainer`, or `$CONCEPT_EXPLAINER_HOME`), whose `index.html` lists and searches every explainer.
 
@@ -55,6 +55,8 @@ Follow `references/investigation-playbook.md` for code and `references/types.md`
 
 ### 4. Find the root
 
+Write down what the reader already knows and one decision they should be able to make. Use the request and configured audience. For a newcomer, start with an observable symptom. For a maintainer, start at the branch or constraint that determines the outcome.
+
 Before you fill any field, write the six line **root card** in your notes (`references/explaining.md`, section 1):
 
 1. **Problem**: "Without X, Y breaks because Z."
@@ -69,6 +71,22 @@ If a line is blank, you do not understand it yet. Stop and read more.
 ### 5. Fill the data, visuals first
 
 Use `references/data-schema.md` for fields and `references/visuals.md` for the nine visual kinds.
+
+Keep one example in view. See the worked lesson in `references/explaining.md`, section 1. Use these moves where the enabled chapters allow them.
+
+1. **Set the scene.** Give the reader a specific input and a reason to care. Label invented examples. Keep names and values consistent across the page.
+2. **Trace the change.** Put the action in the arrow label. In the detail, say what changed and how that affects the next step. If the detail only repeats the label, cut it.
+3. **Pause at the fork.** Ask for a prediction before the decisive step. Reveal the answer in the next detail. Give the reader something they can point to in the drawing as evidence.
+4. **Change one condition.** Hold everything else fixed. Explain which step changes first, what stays the same and where the rule stops applying.
+5. **Check understanding.** Ask the reader to use the rule in a new setting. If quizzes are off, close the example with a short worked variation.
+
+### Give the reader one starting point
+
+The Overview shows `meta.summary` and the first enabled chapter. Write a short summary in the reader’s words. Put one concrete question in `intros.<chapter>.title` and the first thing to follow in its `lead`. Read all three together and cut repetition.
+
+For a repo, try walking through a familiar action before showing the whole architecture. For example, “What happens when you add a task?” leads naturally to “Follow one task from the first click to the email your teammate receives.” Put that flow first. If you set `meta.chapters`, keep every intended chapter in the list and respect the user’s order and disabled chapters. Leave file counts, stack names and setup instructions for readers who choose to explore.
+
+### Writing the fields
 
 - **Problem sentence first.** It opens `context.problem` (pr, change, proposal, migration, incident) or the first concept `body` (repo, concept).
 - **Pick each visual by the question it answers.** Write the question first. Use the table in `references/explaining.md`, section 2. One visual, one question. No decorative visuals.

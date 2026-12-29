@@ -10,11 +10,11 @@ export const FONTS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..
 
 // Order matters only for readability; all modules share one function scope.
 // Shared helpers every page loads first, in this order. Tests load the same list.
-export const DOM_LAYER = Object.freeze(['dom.js', 'truncate.js', 'theme.js']);
+export const DOM_LAYER = Object.freeze(['dom.js', 'truncate.js', 'theme.js', 'sketch.js']);
 // Files that together make one feature; tests read them as one source.
 export const SETTINGS_FILES = Object.freeze(['settings.js', 'settings-defaults.js', 'share.js']);
 export const HUB_FILES = Object.freeze(['hub-search.js', 'hub-thumbs.js', 'library.js']);
-export const SCRIPT_ORDER = [...DOM_LAYER, 'icons.js', 'map.js', 'models.js', 'flow.js', 'changes.js', 'lessons.js', 'chapters/kit.js', 'chapters/viz-core.js', 'chapters/viz-linear.js', 'chapters/viz-graph.js', 'chapters/viz-grid.js', 'chapters/visuals.js', 'chapters/context.js', 'chapters/diff.js', 'chapters/options.js', 'chapters/risks.js', 'chapters/rollout.js', 'chapters/timeline.js', 'chapters/code.js', 'chapters/hooks.js', 'picker.js', 'pwa.js', ...SETTINGS_FILES, 'sections.js', 'app.js'];
+export const SCRIPT_ORDER = [...DOM_LAYER, 'icons.js', 'sketch-icons.js', 'map.js', 'models.js', 'flow.js', 'changes.js', 'lessons.js', 'chapters/kit.js', 'chapters/viz-core.js', 'chapters/viz-linear.js', 'chapters/viz-graph.js', 'chapters/viz-grid.js', 'chapters/visuals.js', 'chapters/context.js', 'chapters/diff.js', 'chapters/options.js', 'chapters/risks.js', 'chapters/rollout.js', 'chapters/timeline.js', 'chapters/code.js', 'chapters/hooks.js', 'picker.js', 'pwa.js', ...SETTINGS_FILES, 'sections.js', 'app.js'];
 const LIBRARY_SCRIPT_ORDER = [...DOM_LAYER, 'icons.js', 'picker.js', 'pwa.js', ...SETTINGS_FILES, ...HUB_FILES];
 // Stylesheets in template/styles/, joined in cascade order. A template folder
 // without styles/ (older custom templates) falls back to one styles.css.
@@ -52,7 +52,17 @@ function readTemplate(templateDir, order = SCRIPT_ORDER, page = 'explainer.html'
   const styles = existsSync(join(templateDir, 'styles'))
     ? STYLE_ORDER.map((file) => `/* ---- ${file} ---- */\n${read(join('styles', file))}`).join('\n')
     : read('styles.css');
-  return { html: read(page), styles, scripts };
+  if (page === 'library.html') return { html: read(page), styles, scripts };
+  // Keep the diagram lettering when Save as page removes library font URLs.
+  const font = readFileSync(join(TEMPLATE_DIR, 'sketch/patrick-hand.woff2')).toString('base64');
+  const license = readFileSync(join(TEMPLATE_DIR, 'sketch/PatrickHand-OFL.txt'), 'utf8');
+  const apache = readFileSync(join(TEMPLATE_DIR, 'sketch/Apache-2.0.txt'), 'utf8');
+  const lettering = `/* Galley Fineliner and icons, adapted from aaca7d4. Copyright 2026 Cyrus David Pastelero.
+${apache}
+Patrick Hand
+${license} */
+@font-face{font-family:'Patrick Hand';font-display:swap;src:url(data:font/woff2;base64,${font}) format('woff2')}`;
+  return { html: read(page), styles: styles + '\n' + lettering, scripts };
 }
 
 // One pass over the template, so text inserted for one placeholder (say, a
@@ -88,7 +98,7 @@ export function cspFor(html) {
     `script-src ${scripts.join(' ') || "'none'"}`,
     `style-src ${styles.join(' ') || "'none'"}`,
     "style-src-attr 'unsafe-inline'",
-    "font-src 'self'",
+    "font-src 'self' data:",
     "img-src 'self' data:",
     "connect-src 'self'",
     // The installable app: its service worker and manifest come from this server.

@@ -22,11 +22,14 @@
 </p>
 
 <p align="center">
-  <a href="https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html"><img src="docs/media/demo.gif" alt="A Concept Explainer page: the Overview, the architecture map, stepping through a request, a code walkthrough and the quiz" width="860"></a>
+  <a href="https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html"><img src="docs/media/demo.gif" alt="A Concept Explainer page: the opening question, a request in two steps, the map, code and a quiz" width="860"></a>
 </p>
 
-An agent skill that turns a repo, a PR, a proposal, a migration, an incident or a concept into one
-page: diagrams first, ideas broken into parts, every claim cited. It works with Claude Code out of the
+[Start the demo](https://cyruspastelero.github.io/concept-explainer/). Follow a task from
+your first click to the email your teammate gets. Open **Browse 10 chapters** to jump to the map or code.
+
+Concept Explainer turns a repo, a PR, a proposal, a migration, an incident or a concept into one
+interactive lesson. It works with Claude Code out of the
 box, and with any agent that can read a skill file and run Node.
 
 Twenty merge requests land in a day, many from coding agents. An RFC proposes a new queue. Last night's
@@ -40,8 +43,8 @@ not scale. Concept Explainer has your agent do the reading, then **teach** the r
 3. It reads the source, writes the explainer as data, and checks every cited file and line.
 4. It builds one HTML page and files it in your searchable library.
 
-- **Pictures first.** Architecture maps, request flows you step through, nine clickable diagram kinds
-  and code walkthroughs. [More](docs/features.md)
+- **Follow one case.** Trace a request on a hand-drawn map, step through the calls and predict
+  what changes on a retry. Diagrams use [Galley](https://github.com/cyruspastelero/galley)’s pen and icons. [More](docs/features.md)
 - **Every claim cited.** Code claims link to `file:line`, and the build checks that the cited files
   exist. [More](docs/consistency.md)
 - **Cost shown up front.** An estimate before any work, or a budget so it never has to ask.
@@ -65,7 +68,7 @@ Built with the skill and committed in [`examples/`](examples). Click one to open
 
 | Repo: Taskflow | Pull request: cursor paging |
 | --- | --- |
-| [![The Taskflow architecture map with a part selected](docs/media/map.png)](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html) | [![A sequence diagram beside a step card with code](docs/media/flow.png)](https://cyruspastelero.github.io/concept-explainer/examples/pr-cursor-paging.html) |
+| [![The Taskflow architecture map with a part selected](docs/media/map.png)](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html) | [![A sequence diagram and a step card with code](docs/media/flow.png)](https://cyruspastelero.github.io/concept-explainer/examples/pr-cursor-paging.html) |
 | The map, request flows, the data model and what changed. | The problem, the diff file by file, risks and rollout. |
 
 | Proposal: live updates | Concept: idempotency keys |
@@ -200,5 +203,5 @@ before opening a PR. Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The bundled fonts (Geist, Geist Mono, Nunito and JetBrains Mono) keep
-their own SIL Open Font License; [NOTICE](NOTICE) lists them.
+[MIT](LICENSE). The Galley pen and icons use Apache 2.0. The fonts use the SIL Open Font License.
+See [NOTICE](NOTICE) for credits and license files.

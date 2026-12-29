@@ -105,7 +105,7 @@ function animateFlowStep(diagram, panel, layout, state, animate) {
   if (state.finished) pop(panel.querySelector('.trophy'));
 }
 
-function flowPlayerParts() {
+function flowPlayerParts(multiple) {
   const headsWrap = h('div', { class: 'seq-heads-wrap' });
   const bodyWrap = h('div', { class: 'seq-body' });
   // The body scrolls sideways only; the sticky header strip follows it.
@@ -114,11 +114,13 @@ function flowPlayerParts() {
   }, { passive: true });
   const seqWrap = h('div', { class: 'panel seq-wrap seq', 'aria-label': 'Sequence diagram' }, headsWrap, bodyWrap);
   const picker = h('ul', { class: 'flow-list', 'aria-label': 'Flows' });
+  const heading = h(multiple ? 'summary' : 'h2', { class: 'flow-heading' });
+  const chooser = multiple ? h('details', { class: 'flow-switch' }, heading, picker) : heading;
   const meta = h('div', { class: 'flow-meta' });
   const panel = h('div', { class: 'panel step-card', 'aria-live': 'polite' });
   const layout = h('div', { class: 'flow-layout' }, seqWrap, panel);
-  const root = h('div', { class: 'flow-player' }, picker, meta, layout);
-  return { headsWrap, bodyWrap, picker, meta, panel, layout, root };
+  const root = h('div', { class: 'flow-player' }, chooser, meta, layout);
+  return { headsWrap, bodyWrap, heading, chooser, picker, meta, panel, layout, root };
 }
 
 // #flows/<id>/<n>, with n = the step count once finished.
@@ -161,7 +163,7 @@ function renderFlows(data, mount) {
     return null;
   }
   const nodeIndex = byId(data.nodes);
-  const parts = flowPlayerParts();
+  const parts = flowPlayerParts(flows.length > 1);
   const { headsWrap, bodyWrap, picker, meta, panel, layout, root } = parts;
   let state = { flowIndex: 0, stepIndex: 0, finished: false, direction: 1 };
 
@@ -178,7 +180,12 @@ function renderFlows(data, mount) {
 
   function render({ animate = false } = {}) {
     const flow = flows[state.flowIndex];
-    fill(picker, ...flowPicks(flows, state.flowIndex, (i) => setState({ flowIndex: i, stepIndex: 0, finished: false })));
+    fill(parts.heading, softBreaks(flow.title), flows.length > 1 && h('span', null, 'Switch flow'));
+    if (flows.length > 1) fill(picker, ...flowPicks(flows, state.flowIndex, (i) => {
+      parts.chooser.open = false;
+      setState({ flowIndex: i, stepIndex: 0, finished: false });
+      parts.heading.focus();
+    }));
     fill(meta, ...flowMeta(flows, flow, nodeIndex, jump));
     const diagram = sequenceDiagram(flow, nodeIndex, state.finished ? list(flow.steps).length : state.stepIndex, go, bodyWrap.clientWidth);
     fill(headsWrap, diagram.heads);
@@ -235,12 +242,17 @@ function sequenceDiagram(flow, nodeIndex, currentIndex, go, available) {
   actors.forEach((id) => {
     const node = nodeIndex.get(id);
     const x = xOf(id);
+    const label = node ? node.label : id;
+    const lines = vizWrap(label, chars, 2);
+    const labelX = x - headW / 2 + 38;
     heads.append(
-      s('rect', { class: 'seq-head-box', x: x - headW / 2 + 0.5, y: 12.5, width: headW - 1, height: 40, rx: 6 }),
-      icon(node ? node.kind : 'service', { class: 'seq-head-icon', x: x - headW / 2 + 10, y: 22, width: 20, height: 20 }),
-      s('text', { class: 'seq-head-label', x: x - headW / 2 + 38, y: 37 }, truncate(node ? node.label : id, chars), s('title', null, node ? node.label : id)),
+      s('path', { class: 'seq-head-box', d: sketch.box(x - headW / 2, 12, headW, 40) }),
+      sketchIcon(node ? node.kind : 'service', { class: 'seq-head-icon', x: x - headW / 2 + 10, y: 19, width: 26, height: 26 }),
+      s('text', { class: 'seq-head-label', x: labelX, y: lines.length === 1 ? 37 : 29 },
+        lines.map((line, index) => s('tspan', { x: labelX, dy: index ? 16 : 0 }, line)),
+        s('title', null, label)),
     );
-    body.append(s('line', { class: 'seq-lifeline', x1: x, x2: x, y1: 0, y2: height }));
+    body.append(s('path', { class: 'seq-lifeline', d: sketch.line([x, 0], [x, height]) }));
   });
 
   steps.forEach((step, i) => body.append(sequenceStep(step, i, currentIndex, xOf, width, go, col)));
@@ -256,7 +268,7 @@ function sequenceStep(step, i, currentIndex, xOf, width, go, col) {
   const dir = x2 >= x1 ? 1 : -1;
   const d = self
     ? `M${x1},${y} h44 v18 h-40`
-    : `M${x1 + dir * 12},${y} L${x2 - dir * 8},${y}`;
+    : sketch.line([x1 + dir * 12, y], [x2 - dir * 8, y]);
   // A label may run past a short hop, but always stays inside the diagram.
   const room = self ? width - (x1 + 52) - SEQ.pad : Math.max(Math.abs(x2 - x1), col * 1.6) - 12;
   const label = truncate(step.label, Math.max(10, Math.floor(room / LABEL_CHAR)));

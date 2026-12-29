@@ -14,3 +14,11 @@ Version 1.1. The full licence for each family is in fonts/OFL.txt.
 - Nunito, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
 - JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors
   (https://github.com/JetBrains/JetBrainsMono).
+
+The Fineliner geometry and diagram icons are adapted from Galley
+(https://github.com/cyruspastelero/galley, aaca7d4).
+Copyright 2026 Cyrus David Pastelero. Licensed under Apache 2.0.
+See template/sketch/Apache-2.0.txt.
+
+Patrick Hand copyright (c) 2010-2012 Patrick Wagesreiter.
+See template/sketch/PatrickHand-OFL.txt.

@@ -4,30 +4,35 @@
   "meta": {
     "type": "concept",
     "title": "Idempotency keys, explained",
-    "summary": "How an API makes a retried request safe, so a payment sent twice is charged once. The shop and the numbers in the scenarios are fictional.",
+    "summary": "You tap Pay on a train. The signal drops. Can the app try again without charging you twice? Follow one order through a fictional shop.",
     "source": { "kind": "url", "ref": "IETF draft: The Idempotency-Key HTTP Header Field", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" },
     "tags": ["http", "payments", "reliability"],
-    "generatedAt": "2026-11-18",
+    "generatedAt": "2026-12-29",
     "chapters": ["concepts", "visuals", "map", "flows", "code", "glossary", "quiz"]
   },
   "concepts": [
     {
-      "title": "Retries are unavoidable",
-      "body": "Without idempotency keys, a retried payment charges twice, because the server cannot tell a retry from a new order. A phone on a train sends Pay, the connection drops, and the app cannot know whether the server got it. The only safe move for the app is to send it again.",
+      "title": "Did the payment go through?",
+      "body": "Your phone shows a timeout after you tap Pay. The request might have stopped on the way to the shop, or the shop might have charged you and lost the reply. Both look the same on your screen.",
       "parts": [
-        { "label": "Sends the request", "detail": "The client asks for something that changes state, like a charge." },
+        { "label": "Sends the request", "detail": "The app sends one payment request for your order." },
         { "label": "Loses the answer", "detail": "A timeout or dropped connection hides whether it worked." },
-        { "label": "Retries", "detail": "The client sends the same request again, as it must." }
+        { "label": "Retries", "detail": "If the app tries again, how can the shop recognize the same order?" }
       ],
       "visual": {
-        "kind": "cycle",
-        "items": [{ "label": "Send" }, { "label": "Time out" }, { "label": "Retry" }]
+        "kind": "compare",
+        "columns": ["Request lost", "Reply lost"],
+        "rows": [
+          { "label": "Shop received the order", "values": [false, true] },
+          { "label": "Card charged", "values": [false, true] },
+          { "label": "Phone timed out", "values": [true, true] }
+        ]
       }
     },
     {
-      "title": "The key names the intent, not the request",
-      "body": "You might expect the server to spot duplicates by comparing bodies. In fact two honest orders can have identical bodies, so the client names each intent with a fresh random key and sends it with every retry of that intent.",
-      "analogy": "It is like writing a cheque number on a cheque: the bank pays each number once, however many copies arrive. Unlike a cheque number, the key is random, so two clients never pick the same one by counting.",
+      "title": "One purchase gets one key",
+      "body": "The app labels your purchase k1 before it sends anything. It sends k1 again if it retries. That label is an idempotency key. If you deliberately buy the same thing tomorrow, the app creates a new key even if the price and items match.",
+      "analogy": "Think of a coat check ticket. Showing the same ticket twice still refers to one coat. The comparison stops at pickup. The shop can give you another copy of your receipt, but the attendant can’t give you another coat.",
       "parts": [
         { "label": "Generates one key per intent", "detail": "Usually a random UUID, made before the first send." },
         { "label": "Sends it on every retry", "detail": "In the Idempotency-Key header." },
@@ -36,7 +41,7 @@
     },
     {
       "title": "The server remembers what it answered",
-      "body": "The invariant: for one key, the server does the work at most once and returns the same answer every time. It stores the key with the first response, replays that response for retries, and refuses a key that comes back with a different body.",
+      "body": "The shop marks k1 as in progress before it charges your card. While the charge runs, a retry gets a conflict. Once the shop saves the receipt, a retry with the same details gets a copy. When the shop forgets k1, a retry could start a new charge.",
       "parts": [
         { "label": "Claims the key", "detail": "Records the key as in progress before doing any work." },
         { "label": "Does the work once", "detail": "Charges the card, creates the order." },
@@ -48,13 +53,13 @@
         "states": [
           { "id": "new", "label": "Unseen" },
           { "id": "running", "label": "In progress" },
-          { "id": "done", "label": "Stored response" },
+          { "id": "done", "label": "Receipt saved" },
           { "id": "expired", "label": "Expired" }
         ],
         "transitions": [
           { "from": "new", "to": "running", "label": "first request" },
           { "from": "running", "to": "done", "label": "work finishes" },
-          { "from": "done", "to": "done", "label": "retry replays" },
+          { "from": "done", "to": "done", "label": "retry" },
           { "from": "done", "to": "expired", "label": "window ends" }
         ]
       }
@@ -64,8 +69,8 @@
     {
       "id": "what-it-guards",
       "kind": "venn",
-      "title": "Which requests need a key",
-      "caption": "Only requests that change state and are not already safe to repeat need a key.",
+      "title": "Which requests benefit from a key?",
+      "caption": "In this shop, repeating POST /charges could create a second charge. A key lets the shop recognize the retry.",
       "sets": [
         { "id": "changes", "label": "Changes state" },
         { "id": "repeat-safe", "label": "Safe to repeat already" }
@@ -79,32 +84,31 @@
     {
       "id": "where-it-lives",
       "kind": "layers",
-      "title": "Where the check sits",
-      "caption": "The key check runs before any business logic, so a retry never reaches the code that charges.",
+      "title": "Where can a retry stop?",
+      "caption": "When the API finds a saved receipt, it returns it before the charge step.",
       "items": [
         { "label": "HTTP handler", "detail": "Reads the Idempotency-Key header." },
         { "label": "Idempotency check", "detail": "Claims, replays or refuses the key." },
-        { "label": "Business logic", "detail": "Charges the card once." },
-        { "label": "Key store", "detail": "A table or cache keyed by client and key." }
+        { "label": "Charge handler", "detail": "Only a newly claimed key reaches this step." }
       ]
     },
     {
       "id": "answers",
       "kind": "hierarchy",
-      "title": "What a retry can get back",
+      "title": "What does the shop know about k1?",
       "caption": "A retry gets the stored answer, a conflict while the first is running, or an error if the body changed.",
       "nodes": [
-        { "id": "retry", "label": "A request with a known key" },
-        { "id": "replay", "label": "Stored response, replayed", "parent": "retry" },
-        { "id": "busy", "label": "409 while still in progress", "parent": "retry" },
-        { "id": "mismatch", "label": "422 if the body differs", "parent": "retry" }
+        { "id": "retry", "label": "Known key k1" },
+        { "id": "replay", "label": "Saved → receipt", "parent": "retry" },
+        { "id": "busy", "label": "Running → 409", "parent": "retry" },
+        { "id": "mismatch", "label": "Changed order → 422", "parent": "retry" }
       ]
     }
   ],
   "layers": [
     { "id": "client", "label": "Client", "color": "blue" },
     { "id": "server", "label": "Server", "color": "green" },
-    { "id": "data", "label": "Storage", "color": "yellow" }
+    { "id": "data", "label": "Services", "color": "yellow" }
   ],
   "nodes": [
     { "id": "app", "label": "Shop app", "layer": "client", "kind": "mobile", "summary": "Makes the key and retries with it." },
@@ -121,15 +125,17 @@
     {
       "id": "retry-after-timeout",
       "title": "A retry after a timeout",
-      "trigger": "The app's first Pay request times out",
-      "summary": "One concrete case: the first request did succeed, and the retry must not charge again.",
+      "trigger": "You tap Pay once on the train",
+      "summary": "Count the arrows to the card network. How many charges do two requests produce?",
       "steps": [
-        { "from": "app", "to": "api", "label": "POST /charges with key k1", "kind": "request", "detail": "The app made k1 before the first send." },
-        { "from": "api", "to": "store", "label": "Claims k1 as in progress", "kind": "data", "detail": "k1 was unseen, so this request owns it." },
-        { "from": "api", "to": "bank", "label": "Charges the card", "kind": "request", "detail": "The money moves. The response to the app is lost on the train." },
-        { "from": "api", "to": "store", "label": "Stores the 201 for k1", "kind": "data", "detail": "Status and body are saved against k1.", "why": "Storing the full response, not only a done flag, lets a retry get the same order id; a bare flag would leave the app without a receipt." },
-        { "from": "app", "to": "api", "label": "Retries with the same k1", "kind": "request", "detail": "The app cannot know the first one worked, so it sends again." },
-        { "from": "api", "to": "app", "label": "Replays the stored 201", "kind": "response", "detail": "Same order id, no second charge." }
+        { "from": "app", "to": "api", "label": "Send payment with k1", "kind": "request", "detail": "The app keeps k1 with your order so it can reuse the key if the connection drops." },
+        { "from": "api", "to": "store", "label": "Claim k1", "kind": "data", "detail": "The store marks k1 as running. A second request with k1 and the same details would get a conflict here." },
+        { "from": "api", "to": "bank", "label": "Charge the card", "kind": "request", "detail": "The shop sends the charge to the card network. This is the arrow to count." },
+        { "from": "api", "to": "store", "label": "Save receipt 42", "kind": "data", "detail": "The charge succeeded. The shop saves receipt 42 and status 201 (created) under k1.", "why": "A done flag alone couldn’t tell the app which receipt to display." },
+        { "from": "api", "to": "app", "label": "Lose the reply", "kind": "response", "detail": "The API sends receipt 42, but the train enters a tunnel. The phone times out." },
+        { "from": "app", "to": "api", "label": "Retry with k1", "kind": "request", "detail": "The signal returns and the app resends the order. Which does the API need next, the store or the card network?" },
+        { "from": "api", "to": "store", "label": "Look up k1", "kind": "data", "detail": "The order details match and receipt 42 is ready. The API can skip the charge." },
+        { "from": "api", "to": "app", "label": "Return receipt 42", "kind": "response", "detail": "Two requests reached the shop, but only one reached the card network. Had the retry arrived before the receipt was saved, the shop would have returned a conflict instead." }
       ]
     }
   ],
@@ -144,18 +150,18 @@
       "question": "A user taps Pay twice on purpose for two identical orders. What should the app do?",
       "options": ["Send each with a new key", "Reuse the first key", "Send no key, since the bodies match"],
       "answer": 0,
-      "explain": "Two orders are two intents, so they need two keys, or the second order is replayed instead of placed. Reusing the key is tempting because the bodies match, but the key names the intent, not the body."
+      "explain": "The shopper wants two purchases. If the app reuses the first key, the shop may return the first receipt and never place the second order."
     },
     {
       "question": "Retries return 409 for a few seconds, then the stored 201. Which part explains the 409?",
-      "options": ["The first request was still in progress", "The key had expired", "The body changed"],
-      "answer": 0,
+      "options": ["The key had expired", "The first request was still in progress", "The body changed"],
+      "answer": 1,
       "explain": "While the key is claimed but not finished, the server cannot replay yet, so it says conflict. An expired key would be treated as unseen and could charge again, which is a different failure."
     },
     {
       "question": "What breaks if the server stores the key only after the charge finishes?",
-      "options": ["Two retries arriving together can both charge", "Nothing, as long as it stores the response", "Keys expire sooner"],
-      "answer": 0,
+      "options": ["Nothing, as long as it stores the response", "Keys expire sooner", "Two retries arriving together can both charge"],
+      "answer": 2,
       "explain": "Without a claim before the work, two copies in flight both see the key as unseen. Storing the response still matters, but it only protects retries that arrive after the first one finished."
     }
   ],
@@ -165,8 +171,8 @@
       "title": "An idempotency check, in 14 lines",
       "illustrative": true,
       "lang": "javascript",
-      "why": "The whole idea fits in one wrapper around a handler, so you can see each rule in the order it runs.",
-      "code": "function withIdempotency(handler) {\n  return async (req) => {\n    const key = req.headers['idempotency-key']\n    if (!key) return handler(req)\n    const seen = await store.get(key)\n    if (seen && seen.bodyHash !== hash(req.body)) return status(422)\n    if (seen && seen.state === 'running') return status(409)\n    if (seen) return seen.response\n    await store.claim(key, hash(req.body))\n    const response = await handler(req)\n    await store.save(key, response)\n    return response\n  }\n}",
+      "why": "Follow k1 through the checks. This example assumes a store scoped to one client and leaves out expiry and recovery after a crash.",
+      "code": "function withIdempotency(handler) {\n  return async (req) => {\n    const key = req.headers['idempotency-key']\n    if (!key) return handler(req)\n    const seen = await store.get(key)\n    if (seen && seen.bodyHash !== hash(req.body)) return status(422)\n    if (seen && seen.state === 'running') return status(409)\n    if (seen) return seen.response\n    if (!await store.claim(key, hash(req.body))) return status(409)\n    const response = await handler(req)\n    await store.save(key, response)\n    return response\n  }\n}",
       "steps": [
         {
           "lines": "3-4",
@@ -203,7 +209,7 @@
           "refs": {
             "glossary": "Replay",
             "flow": "retry-after-timeout",
-            "step": 6
+            "step": 8
           }
         },
         {
@@ -227,7 +233,7 @@
           }
         }
       ],
-      "takeaway": "For one key, the work runs at most once and every retry gets the same answer."
+      "takeaway": "While the shop keeps k1, matching retries get a conflict during the charge and a copy of the receipt afterward."
     }
   ]
 }

@@ -65,7 +65,8 @@ test('the font block regex strips exactly the leading @font-face rules a library
   const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
   assert.match(style, /^\s*@font-face\{/);
   const trimmed = style.replace(fontFaceRegex(), '$1');
-  assert.doesNotMatch(trimmed, /@font-face/);
+  assert.doesNotMatch(trimmed, /url\('.*fonts\//);
+  assert.match(trimmed, /@font-face\{font-family:'Patrick Hand'/);
   assert.ok(style.endsWith(trimmed.trimStart()) && trimmed.length > 1000, 'only the leading block goes');
   const plain = make(data, {}).match(/<style>([\s\S]*?)<\/style>/)[1];
   assert.equal(plain.replace(fontFaceRegex(), '$1'), plain, 'a page without fonts is unchanged');

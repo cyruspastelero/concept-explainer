@@ -43,7 +43,7 @@ function mapNodeDetail(data, node, nodeIndex, select) {
   const links = mapRelated(list(data.edges), node.id);
   const flows = list(data.flows).filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
   return [h('div', { class: 'detail-main' },
-    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, icon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
+    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
     h('h3', null, softBreaks(node.label)),
     h('p', null, softBreaks(text(node.summary, 'No summary yet.'))),
     node.tech && h('p', { class: 'detail-tech' }, softBreaks(node.tech)),
@@ -68,7 +68,7 @@ function mapEdgeShape(edge, grid, box) {
   const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
   return s('g', { 'data-edge': key },
     s('path', { class: `edge${edge.kind === 'async' ? ' is-async' : ''}`, d, 'marker-end': 'url(#map-arrow)' }),
-    edge.label && gap > 36 && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
+    edge.label && gap > 36 && (gap <= 80 || Math.abs(a.right - b.right) >= 1) && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
 }
 
 function mapLegend(nodes, changedIds) {
@@ -172,7 +172,9 @@ function mapColumn(layer, nodes, changedIds, onSelect) {
     },
     changedIds.has(node.id) && h('span', { class: 'node-badge tag tag-new' }, 'New'),
     chNodeStatus(node),
-    h('span', { class: 'node-icon' }, icon(node.kind)),
+    s('svg', { class: 'node-frame', viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+      s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' })),
+    h('span', { class: 'node-icon' }, sketchIcon(node.kind)),
     h('span', { class: 'node-text' }, h('span', { class: 'node-label' }, softBreaks(node.label)), node.tech && truncatable(h('span', { class: 'node-tech' }, softBreaks(node.tech)), node.tech)))));
 }
 
@@ -195,6 +197,11 @@ function connectorPath(a, b) {
     const x2 = forward ? b.left - 4 : b.right + 4;
     const bend = (x2 - x1) / 2;
     return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 - bend},${b.cy} ${x2},${b.cy}`;
+  }
+  // In a stacked map a long centre line disappears behind the middle card.
+  if (gapY > 80 && Math.abs(a.right - b.right) < 1) {
+    const lane = a.right + 12;
+    return `M${a.right},${a.cy} H${lane} V${b.cy} H${b.right + 4}`;
   }
   const down = b.cy > a.cy;
   const y1 = down ? a.bottom : a.top;

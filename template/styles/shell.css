@@ -12,6 +12,10 @@
 .name { font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; color: var(--ink); }
 @media (min-width: 1024px) {
   .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); }
+  /* The opening uses the compact menu. Restore the chapter rail inside the lesson. */
+  .app:has(.view-overview:not([hidden])) { display: block; }
+  .app:has(.view-overview:not([hidden])) .side { display: none; }
+  .app:has(.view-overview:not([hidden])) .top { display: block; max-width: var(--content-max); margin-inline: auto; }
   .top { display: none; }
   /* A fixed-height column: only the nav list scrolls, so the footer (theme and Settings) is always in view. */
   .side {

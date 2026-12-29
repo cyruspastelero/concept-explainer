@@ -32,6 +32,22 @@ The result is a six line **root card**. Every line lands in a field:
 | Misconception | a quiz distractor, a concept `body` opener, or a step `detail` |
 | Threshold | the concept with `parts[]` and a `visual`, placed before anything that depends on it |
 
+### Worked lesson · Did the payment go through?
+
+In this fictional shop the phone loses its connection after Pay. The reader needs to decide whether a retry should reuse the order’s key. Keep the same key, `k1`, in every view.
+
+| Where | What the reader sees | What it teaches |
+|---|---|---|
+| First concept | “Your phone timed out. Could the shop already have charged you?” | A missing reply leaves two possibilities open. |
+| Map | Shop app → Payments API → Key store. A separate arrow goes from the API to the card network. | The store remembers the result. Only the card network charges the card. |
+| Flow | “Save receipt 42” then “Lose the reply”. Ask “Which arrow does the API need when the phone retries?” | The reader can trace the lookup and count calls to the card network. |
+| State | Follow the retry loop on “Receipt saved”. Now move the retry earlier, to “In progress”. | The same key can yield a receipt or a conflict. Timing explains the difference. |
+| Quiz | “Two people each order the same book. Should their orders share a key?” | Identical items can belong to separate purchases. Each purchase gets its own key. |
+
+Keep the scope visible. This shop forgets old keys. After expiry a replay is no longer guaranteed. For a real system, cite its retention policy or say what you couldn't verify. For a proposal, mark each predicted outcome as an assumption until the evidence supports it.
+
+**Read the arrows aloud.** “API → store, data” leaves the reader guessing. “API → store, look up k1” gives them an action. “The store already has receipt 42, so the API can return it without another charge” explains why that arrow matters.
+
 ## 2. Pick the visual by the shape of the idea
 
 Rule: the structure of the drawing must match the structure of the idea. [moderate] ([Tversky et al. 2002, congruence principle](https://faculty.washington.edu/aragon/classes/hcde411/w13/readings/Tversky_AnimationFacilitate_IJHCS02.pdf))

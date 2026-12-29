@@ -8,6 +8,17 @@ Where they go:
 
 The checks live in `scripts/lib/validate-visuals.mjs` and the limits in `LIMITS.visualItems` in `scripts/lib/schema.mjs`.
 
+## Make the drawing teach
+
+The template uses Galley’s Fineliner strokes, sketch icons and Patrick Hand lettering. Supply structured fields only. The page handles selection, keyboard navigation and resizing.
+
+- For **where**, name the participants once in the map. Use the same names in the flow. Choose node kinds by role so a database looks like a database.
+- For **when**, follow one event through `flows[].steps`. Each arrow needs a sender, a receiver and a short action. Include the return trip if the caller needs the answer.
+- For **why the result changed**, name states with conditions (“Receipt saved”) and transitions with events (“Retry”). A self-loop says the event leaves the state unchanged.
+- For **what changed**, align the same items in both halves of `beforeAfter`. Keep the unchanged parts in order so the difference is easy to spot.
+
+Check the narrow layout. If the reader has to open every detail to tell two labels apart, move the distinguishing words to the front. Use the caption to explain the consequence of the visible difference.
+
 ## Shapes
 
 | kind | Shape | Limits | Parts (what a reader selects) |

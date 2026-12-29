@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dKjw8Ipz4S+3N83N+DF2ziKeIO5H2TlLiexgFUy9dMU=' 'sha256-EQl62Z8PsxxMfdi2sF/J6P5vVbwuUnhY44H+rGLKBR4='; style-src 'sha256-NmphHd5lPdUnXApnH8qsryrPY1ul5A1tEJbgzbMTTyg=' 'sha256-LmLhSVOBWPiGLyfBcRy+1sjddzJmItnOxbanLIYUh8Q='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dKjw8Ipz4S+3N83N+DF2ziKeIO5H2TlLiexgFUy9dMU=' 'sha256-mBs9i2A3BEtsZ4lloGi9ZaFWksM8xKGIXFKSbyjdnhc='; style-src 'sha256-ua7vIcNXpmFwKWHvOzOLxE/ysHYxZkk7RmRJ2YjQyUs=' 'sha256-LmLhSVOBWPiGLyfBcRy+1sjddzJmItnOxbanLIYUh8Q='; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="concept-explainer">
 <meta name="color-scheme" content="light dark">
@@ -252,6 +252,10 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
 .name { font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; color: var(--ink); }
 @media (min-width: 1024px) {
   .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); }
+  /* The opening uses the compact menu. Restore the chapter rail inside the lesson. */
+  .app:has(.view-overview:not([hidden])) { display: block; }
+  .app:has(.view-overview:not([hidden])) .side { display: none; }
+  .app:has(.view-overview:not([hidden])) .top { display: block; max-width: var(--content-max); margin-inline: auto; }
   .top { display: none; }
   /* A fixed-height column: only the nav list scrolls, so the footer (theme and Settings) is always in view. */
   .side {
@@ -491,20 +495,22 @@ html:has(.sheet[open]) { overflow: hidden; }
 .site-footer { display: grid; gap: 4px; padding-block: 64px 40px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Overview ---------- */
-.overview { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
-.overview > * { grid-column: 1 / -1; min-width: 0; }
-.ov-head { display: grid; gap: 8px; margin-block-end: 8px; }
-.ov-head h1 { font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.1; letter-spacing: -0.05em; }
-.ov-head .lede { font-size: 17px; color: var(--body); max-width: 44em; }
-.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; }
-.ov-next { grid-column: 1 / 9; align-self: stretch; display: grid; }
-.ov-progress { grid-column: 9 / -1; align-self: stretch; display: grid; }
-@media (max-width: 899px) { .ov-next, .ov-progress { grid-column: 1 / -1; } }
-.next-up { display: flex; flex-direction: column; gap: 6px; padding: var(--card-pad); box-shadow: var(--ring-accent); }
-.next-kicker { margin-block-start: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.overview { display: grid; gap: 28px; max-width: 760px; margin-inline: auto; }
+.overview > * { min-width: 0; }
+.ov-head, .next-up { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.ov-head h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.05em; }
+.ov-head .lede { font-size: 18px; color: var(--body); max-width: 32em; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.ov-preview { display: flex; justify-content: center; width: 100%; margin-block-end: 14px; }
+.ov-preview li { position: relative; display: grid; align-content: start; justify-items: center; width: 30%; max-width: 160px; font: 18px/1.2 var(--sketch-font); }
+.ov-preview svg { width: clamp(56px, 10vw, 80px); height: auto; }
+.ov-preview li + li::before { content: '→'; position: absolute; inset-inline-start: -0.5em; inset-block-start: clamp(10px, 2vw, 22px); font-size: 30px; }
 .next-title { font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.04em; }
-.next-line { color: var(--body); max-width: 34em; }
-.next-actions { margin-block-start: auto; padding-block-start: 14px; }
+.next-line { color: var(--body); max-width: 32em; }
+.next-up .primary { margin-block-start: 8px; min-height: 48px; min-width: 180px; font-size: 16px; }
+.ov-outline { border-block-start: 1px solid var(--line); }
+.ov-outline summary { padding-block: 16px; cursor: pointer; text-align: center; color: var(--body); }
+.ov-extras { display: grid; gap: var(--grid-gap); }
 .progress-card { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad); }
 .prog-figure { font-size: 16px; color: var(--body); }
 .prog-done { margin-inline-end: 6px; font-size: 36px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -528,8 +534,6 @@ html:has(.sheet[open]) { overflow: hidden; }
   .glance-grid > div { padding: 14px 16px; }
   .glance-grid dd { font-size: 28px; }
 }
-.ov-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-block: 32px 16px; }
-.ov-section-head h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.045em; }
 .cards { display: grid; gap: var(--grid-gap); grid-auto-rows: minmax(0, auto); }
 .cards > li { display: flex; min-width: 0; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -571,7 +575,6 @@ pre.code .st { color: var(--code-st); }
 kbd { padding: 0 5px; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 var(--hair) var(--faint); font-size: 11px; color: var(--body); }
 
 
-.ov-section-head a.eyebrow { text-decoration: none; }
 @media (hover: hover) { .ov-section-head a.eyebrow:hover { color: var(--ink); } }
 
 /* Display titles with a very long word step down a size (fitClass in dom.js). */
@@ -641,7 +644,7 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 .map-shell { display: grid; gap: var(--grid-gap); }
 .map-panel { padding: 20px; }
 .map-scroll { overflow-x: auto; overflow-y: hidden; }
-.map-canvas { position: relative; padding: 4px; }
+.map-canvas { position: relative; padding: 4px 18px 4px 4px; }
 .map-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .map-grid { position: relative; display: grid; grid-template-columns: repeat(var(--fit-cols, var(--cols)), minmax(0, 1fr)); gap: 40px; }
 .map-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -663,9 +666,9 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 @media (hover: hover) { .node:hover { box-shadow: var(--ring-strong), inset 2px 0 0 var(--layer); } }
 .map-canvas.has-selection .node, .map-canvas.is-changes .node { opacity: 0.4; }
 .map-canvas.has-selection .node.is-related { opacity: 1; }
-.map-canvas.has-selection .node.is-selected { opacity: 1; box-shadow: var(--ring-accent), inset 2px 0 0 var(--layer); }
+.map-canvas.has-selection .node.is-selected { opacity: 1; box-shadow: none; }
 .map-canvas.has-selection .node.is-selected .node-icon { color: var(--accent-text); }
-.map-canvas.is-changes .node.is-changed { opacity: 1; box-shadow: var(--ring-accent), inset 2px 0 0 var(--layer); }
+.map-canvas.is-changes .node.is-changed { opacity: 1; box-shadow: none; }
 .edge { fill: none; stroke: var(--faint); stroke-width: 1.25; transition: stroke 160ms ease, opacity 160ms ease; }
 .edge.is-async { stroke-dasharray: 5 5; }
 .marker-head { fill: var(--faint); }
@@ -695,6 +698,9 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 
 /* ---------- Flows ---------- */
 .flow-player { display: grid; gap: var(--grid-gap); }
+.flow-heading { font-size: 17px; font-weight: 500; }
+.flow-switch summary { cursor: pointer; padding-block: 10px; min-height: 46px; }
+.flow-switch summary span { margin-inline-start: 12px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .flow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .flow-pick {
   display: grid; gap: 4px; width: 100%; height: 100%; padding: 12px 14px; border: 0; border-radius: var(--radius);
@@ -851,6 +857,18 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 .er-note { font-size: 15px; color: var(--body); }
 .er-fk { font-family: var(--mono); font-size: 12.5px; }
 .er-rels { display: grid; gap: 10px; padding: 16px var(--card-pad) 20px; box-shadow: inset 0 1px 0 var(--line); }
+
+/* Galley Fineliner. Keep controls, step numbers and code in the UI fonts. */
+:root { --sketch-marker: #ffd34b; --sketch-font: 'Patrick Hand', var(--sans); }
+.node-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--body); stroke-width: 1.5; }
+.map-grid .node, .map-grid .node-icon { box-shadow: none; }
+.map-grid .node-icon { color: var(--ink); }
+.map-grid .node-icon svg { width: 32px; height: 32px; }
+.node:hover .node-frame, .node.is-selected .node-frame, .is-changes .node.is-changed .node-frame { stroke: var(--accent); stroke-width: 2; }
+.node-label, .seq-head-label, .seq-step .label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }
+.seq-head-box { stroke: var(--body); stroke-width: 1.5; }
+.seq-head-icon { color: var(--ink); }
+.seq-lifeline { fill: none; stroke: var(--faint); }
 
 /* ---- lessons.css ---- */
 /* Lessons: concepts, quiz, glossary, runbook; narrow-screen and print rules for every view. */
@@ -1448,6 +1466,10 @@ h4.viz-title { font-size: 17px; letter-spacing: -0.015em; }
 :root[data-style="playful"] .viz-part.is-selected .viz-box { stroke-width: 3; }
 :root[data-style="playful"] .viz-dot { stroke-width: 2.5; }
 
+.viz-svg .viz-box { stroke-linejoin: round; }
+.viz-svg:not(.has-selection) .viz-box { stroke: var(--body); stroke-width: 1.5; }
+.viz-label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }
+
 /* ---- hub.css ---- */
 /* The library hub (template/js/library.js). */
 
@@ -1679,6 +1701,306 @@ h4.viz-title { font-size: 17px; letter-spacing: -0.015em; }
   :root[data-style="playful"] .btn.small { min-height: 44px; }
 }
 
+/* Galley Fineliner and icons, adapted from aaca7d4. Copyright 2026 Cyrus David Pastelero.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+Patrick Hand
+Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:'Patrick Hand';font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAGgkABEAAAABGogAAGfCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjobHhyDMgZgAIIsCDgJkxERCAqEg3SDyi4LhCgAATYCJAOITAQgBYRoByAMgRAbcvolePOg5XaAY6PKES1gx14A5wFacRI/NSuCjQNAbL237P9PSFBDxp5XD9hqS6uAQ4REVdkarTmGBmp1vvr9mlNzoVJWLUILx86jg/M+uLvTIQKECvuJNy1iRSL+yzBwQttf6H/MsOxaRITawUUGKsflfo/uNGkTm9g8iuXQ88lhdtimtZmRha958iKwcRkjWTl54R9+f/+tvc+5X0IbkaGBia5ODG2cxBDfTChI8+8Arc27L56PbJ5P/uGJj+KfePKJKkUELMIoEIxGe04nTBdt5IxauTFn1cKtdcpRTk1qWT4keKIs5epjejx37jnzXZC9TpSmliEEuCsV7o9UxaJW2f8GgcErMFjMRaDtG4THmtuB/39t/0O0FgtywkVsBrEvg+W7JVSZ96WmpChZ6aqdwZuSFmcFf81Tz8X+zB7ZiUV5IGVQyiH0PKBbeMJ3aW8ElnEBu1EdtAOAKvHd5/DAc7lbgK2lsDYl+i/guYkD6oU17ze1pH5K9zlgqJ1CCAuImlFa753bzd3Le5tjkLZ/0q/thJcC9kxgoRCiEkszgX2XI/jnwTbrv1CnhRJIgngEk5bqWEbeF7PD4aTdLulS6QycpMQPRGfL9ExTaGyH/edsUyEknereSHGYVEAYtjmtb+1neSVyxJn86ew+oUvpClO8c0VnjoS05w1Borv57+PS/pwLj/wM07hxylkqpdtF9swHjCpHyq+8kJWkkX+7Lc1eBQkJBBmCvZjduPSN43Gut9/939SSzmzVHbpDl7DS4QWgDQ1BIVDzx+uMR1tG8jqRR9s028fXLKfI8gbVjgJQQ7WoXJWvSim1sKDAvLCKYDgPgDA+//dO773tJ5RBSn++v3ZFY2rAecJR3Ol4zP29qVr7Hhc0QTklyjlKRQdAkM7uL7fXXVGR/3+8BXaRuIAIC5BoeZVBRZBOkOXB7l/Ai2gGySkF0JHkJTjEC7G6KtY5d/015TVtf37fWml35Z1VaMUC4BxjZsIq1b+qNtMz2yGQ+HyEQ3CRKip/7dcqEU94JxWVdEPqbh/TkBjqOSy6yM5/O/cWEUtESBBhulgJJIYE2UIlSztCIf4aCDl4tZDdZE3skYQhAtoxcbDk1cOmmmN4TNKFR4jBQgshxHGSMF2PZ3vYVqr8rroGLBSx+FgS6P/7pX1ok1my+TfteS/tjBFUjCSu4IJwr4Jpf/abjV3Vx88iEbBqhHFKPPRCCCjAXNhkI458+0fNB+FEx4G8chKENzmClCgHK1dlgAjIoyFO4Kw5KdkAkgiQXgAwzl5gSdCy2j8d1Y2A9lXe1QJQ4gXOnJ4tOIbinYK/gK4gyg/CHmwiyb92UAywvuprywHDq2VWM6B5tVY2AbK/d0vAY4Xvgwx6MB5LZJFxoDXNFR+uYSMH0aRkRag1dc06cB1+9WAzXDrnmCFDOaR8BpSKcLYSfdH5QWAWJYJK4vmjYDOLv3g0UR4nYLU1RVEsbw4YwgNDVX05DkpZ9CAUkcWxyhy1/gYLtMmjhSCu2REKFo8tbSAVZrYnaHK40apruHkdgKtczhxVTzMCDj7bPAAWlp3aggGFtpXi0i0B2RRe/QinAXZA2w8YMPYoIJbJ2gKA10DpW0X7ccMW5dkVQdF2mGpaM9jBGV9vIcccbYZeWXrVT3um5/vXuCGE3CCsmLeDd4j3Ee8s7xLvpoAiYAl4ApFAJogTuAUHhSIRKehA/kwBMAG8vyMTfDkM9J/g7eZ9yPucd5F3VUAWMASct7Gx/wPGZTD96+7diTt+I9fxbD6YN/P6//rX98X3hfeZ9yF60aSEuNi/e/un27du/3D7u9tnbn/2z/3p97d+B0AKuVh4CzjG+G02d+b5/3kF6pPVEXNyX4HmS5BrogA1LVUCjoUmnWwD4j0b84QmZC/LE6H130Xsic0D1m3WlN+G9myvmtzPCWQLuozrmOhYWHAkKMt6gQq1sgsXNHPUdSAGxfwEcn5+PhtA/StfDBB6VufnRwEpF2pGiNYfCMnXI5IGZA3O+wTeGgSaN6+DKj2CDm2DgVzw/pRdJfL1H2KtFKVlE/O66zdTtERN2oqWO8sr3RCOF4niTwbI4eeQY8lUzMYYhNN7bs8uYnBSpqzpZWkfTKM83YMJpeZYEK2qBcuaKfG7DtxzYIjBXiJDyCkXwZoT04IhlVUqJvBo/tkak5C+HF9sRbzWkNAr+IB11kiA+ivK87d9X0r8juH9rDiB0UB2WINL27Eq2Ke7WG/7dkHm8kZc2trazrvBDxe0WKHxaYeZH/ngPaDHBDjMQtUyrIfBjgnB1nvSUPyMaKG8Rbr0teDtSfU+4ViIkTd62Deh+Rw6zMLdbs/j1beCfLBp0IHVgMBYx92xQvHLdjzGF6buWLz/spoQAy8USbSKkX9P3J3UoOmuS5gLJQ09lkoAyTA0hakZoOZAWgBrCUsr2Fq/w6n/vVKzdFnScwC+ZASaItQMkeaItUCiJYhWoFofGVJR3fTbpL/PWDdNWZ5MYWcx2ETaNaTYsNF9Cg1pSnPC8Evrx0zlEGvWzqfOIoPlkh3SoWk/73+SHerj+mOOemNJmSdS6doCUW1wO0DnJxT/BR9srOZAfdxQoDrNdY7bBdyY9nkV2V7pGkoMH/T9ZrjMyuTzPbVaAuoxqQvlbWRz1iuO3MwOaxhKANsXH3d2VQh0EO2VPo9HTk8OS0mlrnRqY6ozauUVogYOKR7nUC5txB9sdlLgfrDsJCuFWd1SXSXOadts0s7tOUdw5RUVwzwfGIL3ByCZ3TvmOWpJj9ltSCx7ktSPOUP1WZh9Uj2NrIwb1Czjedy0ZD2SHJkByyzTvMXyg7wzn7Sp1FBzpaZLQ8rAtW7sbrDuo2oos1mAbhhpqzF0JEwyZLrhFFt15t2luuXq+rKxq9lhYsHLZtO+oT0ePOOIcvUh3jwDStWDuTYjtyOpoq5bNLVDj53djOpSW1OgPLkbbV9s/VY6nNfNfuQuqUSF0R6pxhKZdbTeV+kkbYjekuozWvS9gVkQLNa6rEI2pqoe8EX97BA0T5zzFKeHzjx97WzM+UnrfLIi5sMNHJTdect9S8NB0Unbs6UeIDLshdK8EFahm/u0ArKKIluvHZU/4f+Czoyp1WyJ35Gog6chVeH/3oVPB5CB5lDAyKBwLMQTNrmmDmBmUDgX4gWwq6UDWBkUroV4A+xr6wB2BoV7IT4AbR0dwMmg8CzEF2AANxU4gEIDAiwSeC3WTBrGOC75UE3G2FEpLSirARrQivLCyIkKXR4jVHqMelWCVqhOmE5Q4zFBrccEdR4T1PeYocFjhkaPGZo85mSzZi1EVk8abCXL5izPM0UBIEpnwgOo/DDoLg2j3sHv3nG/+SPsGj7wA4Xu/IsPJARUy/do4A0dFXuCLO12sBIsqz6C8iTrYQcdPVFmKBIHMMbCO0arNJVWdi01VksWAlWcQO2g1S3clcTP4ih7j7pRcnTCmyVvXViOhmkn103zf/LJ8YHtH3UDd1ErRRNYLuK72gg4ssXz2q0PNEfhBweaTLR86eCDrig6yiXvw95LteZ1tbZyZZnVUl3zx/HxT+VO7N2JHFeRK3XNMGqny6e0d5oKc8bc1MN5bKrphfaAdlH/nuE/1U8a8V6fAxRlEKezElI1nR65h4sDKOO9L++QdfaX8hYbqYgzFAQiDFBtL/BRdtYXQtydcBai1D6sYi0nKAhE1T5dAOTKSiC6nscAX+REnKIgEMkA1fNe81upFINARH/n2bFDdIsOnWhiQEEgolsRJHUnA2sXcei3s5UklyHBG66B+N/BN3Qikh4chworwhMhD4JxqgljhxNOOOBAGKPAffRMhcy7UAIsKOGEAg4mY9RoLWqNhrVIk4AdTjjhgAMhjDXEeyTDzGSMBgVF9P98a77b9JYOtnFdQuAXUjg9WT9vYlGeF7EUavkl92UBQLgmvFioMQEfro8oRYGwPMIkdELlN7O2DHqmrIxcwoo9/mGXiIX+dWWDC8+6U0FPetzHuTNbF/s9CA933qvimZLgejquPrHj21uop5KEcEI0ptiMsTbXIR9AISfq4KfuLgcQfFkhzK2SONyc1pZ4GJ50lY8p6izpjVExJyFYgwqcHBuciRTJfsLIJDGkU8QkHwnDMN5TVZNZMP1i0kwhDLgD4hUryLfL4YPJLmU4KwChUiJ89ld1rqjNxwfiGjt+iqQvwfPCkh2x2WciqO2GENKUz/zhLpLmmozHSo10VXYMz9deUzcm2f7GSInVcHtzVUoWmBpUiukKC/QKKw3+qMhsXngQWm+FB5UphAFpWr0qkhDfFJbkVWrvviVHP5A1X1afdA7V8yf29ie6i2dGDVFiAQHRC7wtAwZhAE/NlVwJKZACkyYhbP4W9MsyGWX1WPZAsHtg6CMhKkd4SIHICo0LDIpxPrLdyVZ7vpFlaon0qhTQgTHD738ElMKQuy3zCKsNoJsYQg8GQEdVflR4fIF2WKa6swC7WBzx3/qjp0E4U33b+yoIrSqEsxtSA6Sz3BwaklQUgG2DabzEn9Bp4LtItwTZCVPPMUEITsgcgZaNaToopn8KY4oyFjGAmcidmn/QKduZWsdQl1dzCyNSv1bQ1jkgx57LZ2GEqre0nX9iny5wOmF5K00sZmsqMiJ3bwFkKR24QHsmZB9bnhbFvK2LzWEKm5vYeKVSn3sQcBgOu8v93PDl700x45cj71K/zG/7f0jdezVd7NymODC9fvTjtf384AxhQ4Uxs8P3O3teIESmkYGTxrQQBFc2VYvPQEtedFgp7ER9zQllQ5HcCTlLit5Hs8Yj9krZhbEom6QleI1MMcRGPQYeSX/hSglhZlkJCAtxnOYj0kxCXpbRUCtkcNLQuwXLC2s6uPB3m2FQEAQJdp5oArQZX8hH2WlnOFntKxSmtNNgEZ7fdV9F7ePC4/ZMuLc9cCX3W+CFGDU6x4Csr9bpAi7Vy3dZtMiMSMxDuNpRlS0tEaHhJpcjrCwl/VKWwED4B0ltgZeOC88/AqZwQfYxo1UhdOdttzy9xUh9W7n4gUNjgtLKOVjJFppy7LV+J3o9m1JLBsKokMjoVZo5SPmbEFq28oAGLdddCM/WZInVwL5kKtol0et5eliWQXih6qvKtGXa9bggbCOFM7yjp4WchI2iZYSKOVOSTmBi5UYhvJLeCs9KbqcQqPLnYXmHkUGxQ7BRESswJ5FhkYYQuCbFobRfZiMnTCrIQ5cllrIsVsyNAI08i4QxWNpHD2rofh4SkMkYPIP4onAdjFO+9zETSbmSHITgt8rtSy2zYhFhgBYEIFwXezwxXj5qGY0Vutujp5nBb3fE6spL3INZqq3LUs5bR5hFkhUhhIWKcJkjXtysoMmt/MnoEGw+2sjL4Cm15ss+8xxTKjKrgtTzExaT/0E85isUVjbBCOaezUK67AlFslcohswulhdBcGW3/DSLGIRFYViYWLkEUiI4di7n0SJCSwYdP6GEff/DmNmvCwGcVeJIK3OYcX5YYyxLilotn87UDdD4n7bIQgODIpezrpEdueGgNnX/nMlSP1/loyvkdOnoKSj7mc7b98kuwSCAYAMRUmaOPd+QoGAmP721WS8Q8gnlkwhPWIUwt5XvsORfA1HcyhKJmcjWe62+HTddY0jahl4IpT4ctG+ZVTRYXrxrnexg0M19WdOoKZoDENxthMSwcD0B5cQG7t5JM6VOWQ2yrf7AzV8IeSC2tQLtoTZ4cE6Ple5DJoW7DpMe6HtsDhkz0x3ekQY8TH+dAK2ugx6DI5hMbxVVxAk8LvBPGbUg0NbVFimX9yoRuKOkRPczM4DTpzHRHgp2CC40pYHb38F9Gc1bJ8xohqmPDaq2JcLz4icUNerDNqUyalBY827pc+uGTlVfR+hCx8cfu3p2zzlKqL7T1eY7obPTvjOj2j9OEJ4Kqe9TV3BoR7tW5M200FbEEE7vhPkAox1two1tJrJ0yCgAaNk9H8OcjyIHszC0oTyit6uZ+EJdCiKGfy/RJgQr7yTcoIHsXOojgZ4x1bv1edr5bksqUSyuwJVDlZWBXXXCw8HheAIfHsGThgXpTYylK67k9ZwKu6xZJk1jIJHv7X4TJvNwyouqB+znQmb/i0pz1+sM72gHR6CxlZSoLzSIPk8Agzvnzed84ZtCN98eGDSPoAWh6Oi0ZrFPbtdEuxFML+MD/PM04bYclqhhCVGIrzjjCIsteGHau8NXw1A+xmj2xFWgryWzwCv/7fw+ABkVy+HuwEk5wkMcurL2+sVopNf7earFNlJBtkLMUW/kl+4NN812sJpvIAhrA/Ix61yt5wyA0a5jXJQ2ywKAqqNhTEK4J3FWpJsmxQGG8ftAUx2pil40Jr4yP72gLIpTeWaIhKWeWLoSfItaJzZgOH2O6mqRhRKZR5imITbJQ+okfTXf06+NneebNaZEETSKubKeeabq+/EKZtFfHfdroOu8wJXh8Ix+oCeqSJOC1ukI6xawPbVHZg/NOX1rxc2AYhutjKu/6WJ8uCfWFnAHY+DaKBk1A0CFB3w6wR6Ekfr6VhCMLCuEPVUxC1roqT7sIiC1jrEIaGbdCUGsH2F15wZTk646TLXCNaA3e6s+tLASrEMCqueo9mV7Qr80eed1J2s2MMmcAw2++gbAEDYFBq10yuGuhHUcZweCf7K+pmAdbk0DCogA/4bbwnCQ7d1mlEV7X1KroUSXzblAjLIx/RxMheFQRs7w8aB0HRbeJtvVvix0AQu+8G30DtO6TcVSlxOlWZ7NZk2Xm6gDegUsJ0L3lGOlpEH4Jply+j21g4wi5S4VKaNnPIC+tGhRN6h4RjsoGgQcNtVR4Yic02YGA9mJSYukF6GkxR7rzOdT+Zm6N7XA1YeE3i8mrwO3Uw3q36Hd+MCbLXf9SxIJT3vx7uuY8s6atU7Eq3Gd8hHCSYVp9xgj9V0GkA9Dj7efJCmrboFmcWWVaI7WRhvoSo74mu9VVTM/lzsH7uGr+5ci00ztEzVdG5lihd1HY2Z+ROn6OOC7qeaRvqjT9nQA4ROO7kIYT8HaBoD9RXPsJ/WKlvRSOB6PyhIKRw7WK8WrlCA5Iq9SmN7BfguolgWTD4ttk+nYdXsZIaTmDBrHlS/bQdBgNnZXpyHDoo4aeCqzbvtL29t4CgNt3ObLnB8DjAhh6TbC+jLr/gi8Az3lNmpmkYbGdBAAof/WnmolllP5foDWbM2TPn4HjgsEq+KM6UXI6b6b0fbKB6SxP47DomBuyPPqaA+mdjZ5yLIVoYjVMuTNCUCeclbyG4NFga3T+WKv6IBQFrqLxcMMsLHz3VvBcqojl/vcYDFzDX3mw11mCLZjVS5zRmaZYUhkOIXBOg80LawrqL8dqXUIFyfuO9AzOAqw4mTDlT+aPMUVhD0yN95fOQ7BYecbZm2BT4tnKUzCjCxEozz9hjzJhpTR1J5OKvQDMqDHbfsOuOuuCaf6uwwhZ4FnQJNLZzDp5ywvKsdLUbX4ML4CAdYfRIlKWg2LSdAkmiJGRg1Rsedx+ePeGw/CQR223nMeVLaSSuKiR5Db0qvcT0XSJu7hPDmJKUAwsoeNQfwiTKlueWGsTXc64OFxft27/xU7JXSUFXMRKwUWljLTaUUICzG2wnCEfMrTeQplXxbYtijcYQhp2lgEx10V8YK/dKBf5AGZ9llNKBy8eAjoLS4s24OQQ1v5Uk7F5mk7VTtwe83n4naCs0GPWVdx58RkbgEIrG2d60+HtjTKKi8otnMTYcEzoGdb1ZKwhRelR7pfZY7uxD+OZfh/NhyRKaXjPMvlQHsx4gnvlI+lD2HxRTFym7lkq8KzY7oZk9xwHonWkNfldTOsZ9mcnGDBtDuF1xVTQP5VJMozo2+rHpSVaRIavWCmw06dX9GUBmZHjfvqKMTkmc38toGwu4hqyzddx5cGR54TZlVZmZLtrNH1sF9YEf5HFxmSMAMzBgdX4boS8kithcRrXgph7wQEC2/fWi8nbwP1wuCb1+ybDQjthyPxG9lbshuoXAUUC3qEyPB3sIcwxbFScvtFib4dTx14yEYYCxRWkK/mEZpn71gje45Bqe52p2DygA+HO5+TCCv+jGFapMybKBHdJKMK/ULLLpwG9f9zVTsQSefO/5L6zKIcWUDpWSh5ydFkw6g0NjgivVam+uu8ocHzeDA16v5giHsueYC8vEP/tsu54cWRgZSPOwy5PhF2Qhz6uZzwHwpGFUlwqPjNAFiBLk89o3Fe+txTnOnR5dezT6pPl40NqV5VTYfAGlJNbp6W25RFS+/Npq+E/pd3I4F5M3I+oqnrDfehb5WDzbpMoQLbd0ieAj1vs+hAdGujdvR7QxfILdPwNUorn47Wo4Ag8UX0WB75+5uaJ8sbOlsyZtsdTbtXGaRZfacjtNN57svXuuLVhSpjz2M0wg47PJ480BPK7bFta1aqB9W0fCRdFap8FnBe53nfI2dLz5U2qWlZqsWiJevq9wQW2mSEneYdk9x772hsYnVqUgtb/gpaJsl1aTScJUyUjwPYqutA8o3qXqLC1v45wHKbdeWovYBlmQ8/Af6rNqgamFWKLXebmla3yB00WNC08crpQ2vFrEFwY5bHg3WjkyEdZTTivCeFo/leS0KguGalQot9N1DdiXCH3S0wHTwlCoFzRhzhSqkyk2tfydMw7FB1+Kv5h0ZCqtPa9u6k96B7k80OfEVvHHgycTFI8cLySfJ9JyRFIww1KaWmRzGBZoFYKPMgcv9rgFqQk/VaROi3BzOBBzOFr4UZL4nDw0dV1VqmL3sv/vC+iujn8QfbYU7BPPPlV41LH1XtQAgqAzfbaRtBDDCIIFADVBeIBjUECRKRx4YHCrzPoBgZaNbzHN8c/97OJRwm7AbgoUQZoQfSVatnlG56JvZ0in5e15bT8n9LNKmK8kngcAi1fgNvnKdX4Ag9KdDTkwKBJ23R4joQi+/a4YwnA8zeizoazMvOg3o7DkULL+cpypoCvooEeWHztdImzl8cKBqFXEivsRw9/gmeaGVt6WBx4OWZEf6X0bm3pmHnI+W+CcJWHc9kA8xelXR/jXwIrPFSBByLqZk022eQrUi6hZKyNQPS/IgwHc4cQDi5nkXoRlvLzb/QAfWOKGtBwMGxMzbShmUeWrDyWd/r80LvpRb5L3p/mqZYpr5eVxdtPdJZipkt/dfhnfh0aq40qN9ITNtqlq75JbMCpN5cOtKic/47A5ObWC6G7Rc9hn4OrC2lr54LRnVkts6VOGxeyoJhU8G5Fgk3X9daGEqv20oNY51mk1WdH75FnsTLPRLZ0DfSY/4sI1JhwHFi+eCmJA+krVo/V2yequLxVUVfMKHKyEWaWPZxrOLotWf2Ij+RTs4MnXzc4KfPTYKzwy1ffhs0KAhvJW3b8mzZHGQ54DdeedbypoozVeHP7MlFreamVEjtALoI8vNw4ev8bSMj3JmdwOcUZTViri7gtkC95k8ls3MqBv+6k8/bA6gpvTZB/9Ty9C2ZHshv01nS6QlvW234U+AQph++lMolc8CsmOcznnpbUg51v/fDsU+sOawYdI4k8C7Y2V+p1n2TYf5EOMKWu0KiDkhZJFwCivFEBIrYptunt0uJh9JMgF0VUToc1M67XtXDRK34gsRHsjOnPugc8WfOTmBKIQxdD3MQZJRt8/I839Qpam8vU4XvkDx+BlON2I4ByguYEj7rRRgrweU02ps840XYzI6hQF4Mt+8ZpwbuGzT3psvcIGy3Vrl881Wf1LzJun14nkAO3YqwUqnXNJa9DLT8G+MSIeGg1aG+aLHJNLm/biW+I0t876oWzZWukwlFw9nT1z0It0TPTJxbCa2fB8ilt/6abvbQ2IdOSMJwgNnuw+2QCMtnaeDyV73C4+C0BdIZNzOfwK6X26rUDFqgbJL3egtU0ObVpCpP3C6hL3+7uqvulm0ubO+yhjvITAgvcYTQ69Jr4s6EmzvbtLFo9sjpB1N6w+ejfn5C3XUYmW0B4is5Q7hXB5cE0ocln0U7eGYNTVIkYhkEEeNpXLGbWB0BlHzCLgZgfUQjRijQlWh5hrNHrKgbbaipqxSPX75Zd0qPKP5PG0CFCqFpvSuWMUm4SjRIvENiOPGCqc/1ZUIsParzj5aESKdAJKP8QjHaxuJG6DwlHYJaZ57WzpPVo1PBQ5SU6Jn/Hm+o609mI9nwK28lbg52J/kYQA6G6+JsL/NK8GRmJvCmeSsJXJE7W3PrSLI87LdHcng6DHMF58/SpDu0yMrrKkg+O+JAbEipLuXt/kLnOhAF6YakdCH3sHKJMWnIRVeyFmkCG4xTPgpY2zd821H7ofqmhreV+G2UNlBm8th66mbZo/3JbV+TkgtUIV/SgJNdWdrhDvXkp/d6EpO9jkR2BlNTvg8v2VI78FWM++GUOTnv7lV/v5CYSZCnFj97xpvF+6R36ydXr2dkJKUlq5yukEOqzZ4b8DUEwv1oE5gVmOtRZj087X1h+tX8bsVlUv/fF87USsypRatK/L9j8GxHGXP1Jd7GiT2MMWLBgh8ZTlTVCvXbB7MLaehPxRfy8lyTdNkfuvW+Ct0otwsNbdosDWK7VmsOHgwXsCIvSOtKSpxH6T/MjctSJFUrtvsYY0+Mg99f5Io5Zy+IvAh6EofAXAmzQ0bheCeG8a3zzJenn712cuh4EVFsgoAo1Ez+BQoS9FQb6H3g2nmnaIQ+WCeCAOigsBYdX1wjWixkEw4Ts3JqY5Y73RVv4YVitPKul7f+VCaIE0u7aTGjfLJDQqyj8RZ0z6hpf6ppul95n8GU9g0bx+ybb7Ixr+n6zs8fG7oQFDaBZxuOru7MsJnTKr6kF76fffV0oUQXIBatJWdtHebKP9dnryxyL6m2afVmNIQCeT0P0sJNSq33C6SCh2u3VYmJWVgEJkkCrgFRqEoZO4ke7p3THl9oTH9IJat348kI+xBXXv/28ryqYKMj5d6bqlLiiaHyiLsSrCjepr/ps4lu0tprmMrahFUlgTms9PP18rq8+nkbO/3aSIvs3Q5xVb/OHXf72PF0oiQdnugwcN4kv5o2D74aox5mZSrYMQhWmH44SEKTEx5QfPwjsffE8BYwSgOBSBMsoTnvrErx0neIc2PLWgfGWpwK8qJeMuKjNFta9OIeljvSQXd9u+2o/9o9W9Ty65nEbNaovPVlUsPX7k3h8HeFZ48DIMSXUAHJ+HzV/W4LtZSDXnghhfr172c9FRxrnCOYWR0RRztN4gQ3IxdVwyetWLGqHIicw15OzRsdF2HMUoRqOluARziKAVIEv1j+bluzeEO5x15Y7ljRu30QlTpx9klyd0fB3l9/a576k7KM0tm+ueqf0OUabAUPCi2JgO+CwxB2pS6qHfBpfWKRLiMzEwlUijaDn5Eesv/FI9ZsHU2P8bQ6chsKdv/SlpYHMOZl1ZAfwuxp7TRE+Rfp7QM78WoaTEWP/kmkRx6thEp4qncYsdED23Ea6h9EIbABL831vh2THI2PWOSgEbVT2nOrw8ybEtSyjq6UcaaHM3fdzW3te1tb++jr2IaR3e1W7c3R/8bsUPNnUAYDGzn1GdTkgoo/xj7aYYPSmfh/p0qA6bUwdC18d+eLdLPdlCn8bQmx96uEStcaJ2cxN+/3DbUpp3sz02KucEALNZYhNb2//QO8WiWrT4vLjHaOy5xF9TU1kq9PE5KnoqalDlidzpk4PHVI5+CZdaQbGv5KaBnD33dX33tKS0VYMBwiBFVxRRSbruktidGFa8PJ6bocVbeARwN/afP5RgIlGcPZ3QPOBYnvTniM38zVSUYRTFi4moUnyRO/YH6buAOyhslmuRN32gqheIG4bfZ++ryu94fxGiOfd9fg5vrr14oc6uyoFnzyJBVO7G5GS0xs8zHbaXAB5C0w3ZfDz1NtKR5yYnVBe/6Tjv8erPc0LSo4/RBsh/ybXUUvjEpWx4i6N1ki0d9cGE0vwWzxzirmYYyw3e70la4QkytEUoujm1rn/+/wUkpq9DoMK2ZhjqaUJ/ZLCsqzDu6sOvyUvZ+06iMrbEfaA45glfzGfdj2yVHNlmKZhY2MKtB+fJi8ZXZHnVSixi9adrbPCJsVjAl/JzoErWwND3UMwDeFmaoMRIjlIOdE9Cfa18cYLwnbD0IIo9C34xSPIH/S8IfIM1CbQLElehOuLW4BA3LcXHPGkRfQHfpKH/TDi2gxRis/CYUbPcVa4NYHlxYTf4d+8utrgfW6kmieVobziBm5HRu781OHGuO9Ucyyj7UDogSI+1n7f8t55OXbV4y84HX5OZy87o8HvVHDzRklbw3MS8UsIoDBFYb4QipPUtECG8DoGFwo8kVrFnoQvRp/NYqGWbkMbqFcJ3LY73YMKbxAJ+ThyohyHoLI4UZWjsPTE3S/DP3Fx0ZSsKuhPnzmo4g1hWWF+Mckmh/TGSDvvx6fP4tjdvnbU0ktZbSrZEY/vhL6SX5mxayYwpd8gh0jaNuSmJyVZWvu39go0DaJzHlVO/tnHY3OYcLt0VySgLUMSEXuwGyl6ERoWiwfaAiuu09ZHRktYitIkq3nq8E0PA/YyKiA7VxoC3NZgrsWaCee2RpY9pizDyhkIqhsIZB/kkNs5Y8A0JakxrznQ6IdDP+zp5NrBZtIixE7IbTZ3LtHcjYaz/RDrI0NaSOuLA+xXy4ipEtwtfkYfwbG0nYks/fWR+htuWqhfoMXU5rTWV9f5YOV1i/UTAQXxGcm5Q1kDgvmjTaQPaxiz6M8TxqzJ7ElsTvNWo2oKXWlp1LsJQtC6Q5x7u6pXOlHsLNgrYj2RUwCA4ThOGfC2iprXKVl5+ga6TH3q86Uk7qfjZe98TWRQficovgVviXuBlh9wrzWWH1y7XC1rQD89Qo/XVe/IyqzAp6OOJ5WcFe6Qf5C+u8N43+eLbUZsb4idZYk+XjVbMb/0lrIwADkVYqTnReQ5Urc3qxgSavfUWRfOq7ErpNeyZ7blWGCf5Go3VufkxXVyYUc3hm51lGgFuEfcEs16Vl6iV4WWsnKz8xekBK/Y2uqSsVGRfy0rPfU9oDbb/Z62Ny9efj8wIaFuXr1knH4OYpBGcyCwnLCGGgJ/88jJK4AnrKnwJ55jEDmLs/5fKNokpDblJJbkuOy747/tjypuiEsdBirh6Kxh1vP4Wmp2IPaFlX2vrSALElTLgQDFDo4UIQNUgdlJMWc8Dn3+q4P+T/LTkQ3Vz1W1RM91EJ6vusvJwbLWCntHsy18fLTj4qTEjdR++FV2OzVcmwyzh8l3A1TfnJLUbR+cfGgK/ntIzSalv4nKHY0UX+kXCXR+lhu1qZ+xxZzEZM4lfiuxo+auILwSBjv0MfgJbpzG+6LuIT5c5asi/UtviGxB7mXpBOVu+JLanuK1mL5GBwtFOgb/yRnqT97PueS5Py5um3OtN6lr1qnXkBYYP+v/A3MqJqTPaVvxXqmifoeYW+vwZScso74ASSd1iZ+jxuvf7AeCiHeImFTjAVF9Vd6KXLqAVIF64gk4a59+2zmFREfPb2roQG7iTwAoeKbnLnLPbBjIwvNZqcYabT7T+LTlkD5FVVtxMnRkPX8SwdAzARRz5djdLQAx1wWf6UWlwPJ1pH2GQg5kiiXcGE7xN8A6Mqk7Jv6zkNf2pYqyL+gaAjr4ORx63L6c/rIP8Z94u+JO64zy4y8IFX3KZDcCiNmRLpV8nyzthHXqZuG2e1lNFxt6rGSFFavTclhsHFE0jhwZwowOegxdJmb97aBwUXmrGS7qteQBU043T1jrjz+uiaIjAQ9gAB3h2mE0hfWl15NWfl9T0FvjqL/eKgg1uLIGw9RpeulC57sle9SGOi2dapIM7+8fuGpvuFTrahT56/aFLRaeMY1OEnetH6Pka7xNjfH1D1W1pEjHkbGZWSv0LgttAYDawYTOZUvkoQK+pujKTeAYy1PAgfOx7xq5kXxVDtswaLW3c5VXt67Sjy6K6ZK8O3Lv7q1gbA+xxVsee+yuTShMDXbjjxiRWW/3ERMzEojIV9jWbffT+OJwopWpntvaneeW3Zg2+AKj6rrs7MVWWE/F9GFFNfzinneKa5qagELoGMvllP+IbIFBdi3IMUFd3LRrMNWDGTnw8VGtyK2pT3LPlzfOe/Ak521YEYc6qIpNzsUNjWqudRqXp2a7n8O8x8osmQtNAVb3rwXO+KKeKaJIYrZ2N9giMM00xD1AzIHVQpZTWAaunjVzEIeagH1PonDQxyiQauD2kxZbTfphVQq+5WpM4IqNOAhf0dkIjGJbgGRam6QYhODLR1Xv5hLcGTcpMDOncZOLxem5Uc5LHLq1xKiaotelIoaCj5D5xmXaaLVpITJJG/AXlPFK00lsYXF+OHN5AdEesqUgI8HHbDM0wUl5VYesjMouJlw97im6G2P9KCMqhazkfeO1qBLNe8EM4lim8Cd6B5e+VSbAZs+X1UCsFK+pG+lXJEO2hPTVUG9b4/CsZ861KszCVhCSN+dWdInOKFNP0r4i0grglxuCXCSpfHwj3LrgjzUWvJ6rCAQxzV7M/rYrPpws4QhiOjCZdfBZQZjrglRVEf5lsps++aav2jp8ZLFW0uX5TSr7Vp3eobKHNan2NJlblWvarfmJCA6A3xZyPqeyBJ/lA+XTswytkfX5Iyd7+qaUn+cOfu8aNmqnp+2ytwx7gomBArdaoyBpwrsjcbJLPvC1qr+T4/fOU1yAGFpxGWcpdfwCivc/qFa6drgKMh1JjBg9Z6c2L2jQA0JS6BnRWAp5LShCKGCGBtIgDuy9IZMFfUcOcfT2BWzKsvTWi0XEsfIE25x3Arrr7NoT2Kzct19uUKRXI5ysV0q63fF+LwPsqITrxOIhEvAPz5I/awLyhOzngiJx5SEF5He7M7TGgt5EeL+gjlig0X+6Tr2EzkTntrPnSCxM20E9Opa6iEyX+Wj0PfQqTvVteRuj98n1D9lZq6JaHhY9y3uOjpS2UB2Xr7E7bRfExOr+ZW9r2C8t0VTe2rOJ8MzDZP8IKp6DiBKRO4hnmD8gtliWt0r9F9T/SjwEllZfvh63Fc4brtlWFFXKCT/Js+f+B7Ce6NbdyxjNWV666Q4m5s179XKhOrUBn4PnpnewnN8Z81/LPUQ5Mu3AvnLBfuUaVWXsAvR3LdiFR3LZAUm56mGpat7KIQe1akbSe+K0l/ecuGcZvH0glWYaKUacvtdqWtfnS/hJrMli4YPPvahIlU898XArxvgCM4/73l1IcuZJmZh0a9UKgQiZuNW/tHCsreI2aXcuNxiDW+JGRFPIxfTptOK6SSnMMqCFmHEGIdflHmxd+L7JjyrRXvUfP1i+wd4av/FzJcEFr+DpQaiNUxGnSbtr3uiaVFmAvYnMepubFTICxpjhXByMSeGdvVHnia7yCZg5hO0XkvyHyu1yevxMAK/LSW5ybaBkJ4k9qL5bQFxTF68oa9v7y6+Q3dQVbUBZTYcIFyOu4L/rpPdocbPQt2J6VHNa2U6LC8KTRJBdnZxX0tm1ZxUUhYv0cn4DY9wV0Xwaf1czlEdBJrZAzfokUz+zPv/hMVtdpnzD+aI24+UqAlu0Bx6rzh3xeRLLhTSwiVhxpVJwEQAMEBMyWwBWfGwl+SK5rj4MmfiIaqQJWnwxbqGvjjFGKzmkyVSbqqpxCW1q90QyIwRtjPgyxMcEHwSTGmex3R6DkZy4/2eImgtUJXoqe09WC38ksh+VWcl9c4pq3vyFwv7m2DzmTjnqcOw4dwsSACaVl46mJO9oT1d8iFDlI70SC5K9VhFN5bP1m5CCeL45fW5lD/Q4lMFZMmnExIhYe3umh9oWKYpqMhuWVBs/jGPuYGp+3rM2CjpjUqHbD9znv7Pg0rOG4bFn5+99+ewZrbiLRCvP0+grgSY+ntEznZQnnSESOsHhMbHRE70vBN55oxJX1S6mhCH6xLEM5QrzGq7IuSz99c7TTUuGl0mS0Zo8qFI6XNhpnm+Q6sNOhIVU9cGtmWZZ6yHTnXMSGfTScreCPHjbaWkQVAxLd9EjTKqg7nF6zbm50YshCM/c+fnTW3c8u4INLBQ0dpASb+WZDzeYyK7gWbU2Kbr61ff6x7wDc/3Q0sVdC6XGe+lMpLya5O7/c5KE93BbFFukN6au0igcB+DFQDeyA+oGgYbBnuprd6YY8+NZ+/fTBAmNIgTY23lJiHfW/v4ACspPzWq7sDLpzwilNZX0pZKkYteeBMP4Tu0pMuVFcwEtLCjt/Ws306RcplAdsD5rwxvSa0SvXprlFwHFvoAg1aO3yUQMw2ESoxSKEEuXgdrdxau3ZifA58DLO+bVRCe2rh5agS2o7K0KrrP5j05x/CHB2hGj268Mb7ybvfAP0aHz6JzrO7TefPpJXvoi+pMaQG1E4eyaJUMLlR0Lih3WkMZ+2xW+XZPVhfE64ZhE7A4cSV0UToUYBvFveeMd0JUv0ltCgRSkoKUBGYVTuBWwTD3DmIF0YCVIgxBNgFX3bjgUr1UmO+hYaYuo6QyymzHGX5cyFF548UEnmdTlhTdZookEpLcotpiPFY0O4a/URi7ZAlaJsTe31/Y8eNK2fBYSF6Lp/wfSFcY2f8HpNkwWT/yvhoRPg3QRE8hCEtk6S9xpcgmuy5tVmZrOOYHHPGu+hp85gK15IL50a9+VQM+b5fjnpVAaWcLq6KxQmLxUtEfBKZiAMW9r2O0R3VI6Hwkq2fogsCC02I8jhdz5Nl+vsSKw6+gMG6MJZUNOkuaXWVDP+MtdhYiU2/EGRoUM9uRPOpJN1FOSS2bmGykieXWV5Wbn+b4XYK5RTI+y2//YF7nHAm6lPVld14TQfC39nPICLRo/bf8LNgvolV6Hp+W5RRI9Cx8d2QJ7ZNJ30y4XVjJ8BmdrasTKze9rqT9ybcuUDHUn5O45c0fEgRLmWykp0r+LSjMpFKoZnAcBUX88t6RI9yuOnBCnApI+Z9fZERakFy6SN7ODyUrMt2AKwL7u/AcYejriU/GMpo/erlRNeUjMTZf+PGfr9w1AiyM34LnukwKP91463eXcov9WwrWeRsOJY1i7LNYXWCAzfIy1JfzuZ2dTNSW+zAik8GPZlWWUSI4F+/8MbqNIAjxzVoibsn/dAtbH5cmribJGnCOtTvWKJzN+dU5soPUKgznmSyJ+tlzV6LGf3rq6rCTrJvyX/8xpsaBEz19hMrCRjT0zwox69K4mCM7odXpUeUBOq6T4EsiOx0cWW/o98U/FDGAPWyeyf+P9SvbgpXssXyTi0UUsfzLOAmz9p7pEMGFY/uLeimqU706uFoqT/BRCx1YPZbDEtgYa3/cTHO1rWYmtu4PQpaNBT/F+gQCY1DKP1hzAQqx8AAImA/qkEQ/qhBXL/dwCqS39Nm+vroC34MgXdclRmRHbLDlfg5PreC6j7IKoBjznkwClPZtUH0rzbgQBh5qUg+GtNiQclcEY8ahO9OceICzwaGeybh7RcGwPC/Ye50LivgDFvCwrAiEWavOtgQeX18J8OojL61IpnAQgOrtjbhR1Fez4btpJED8oG745CQSs6skGCePe1ZWcx9MxY7gVFTMS8NUwpZKTUK8CZC8ldTz4RQBHjzBhSecoCP524QHPlgfpgknHFdXizTiJBI6Kg2fKoprPlNa0Y0MymVGrJAq0pFyBKONJmwfdbJ4oYaCgbgr8kY5UBtPgT3nQtVB0VftzfD5GZ42P+iwHuCprCrUgYzM8OclXQK8mLPtiscJlpVYGGIWwep8Z+uJsw1QNNHO+5z5DgWZnceZLq09syA+41xtdH3S6e8qiHuo/ISsnEM55i0NdT6YpT1xn9ctiK8L91oL/jgadqcxe4LNprmK3/I6By7FJrQMeYdYeeDz4Ug67Ud2HrjIAwH70vsHLktXBsi3ONdDAgitsJsZ6ns3Z6eI9I21s6Bb5Mt1vw/IJ94RTuO5HSDtxVcDrAFyBXZ2i2I3+GNtQjWoCTd4K/MGOR478RjGFfdXWeZ7Em9jPbUGRlkuDr+9nqJQJlcmNdiyUdibU53qjnBY8IIZQmdPoT+00orY8tzkrRSwain9jYf1ntFeWzeFAJu7JqaUmVh7iX51BHqSklR4z+U/0vo3EN7tgFQ5UHA1wR921EwMoLJHS+B2LDy4gDo8+8tlz7Aat+RNQqcLq0rNNATi1I6nr3yC08g01CZiQuUSMvJ/LPMnr7Vz8O1kVbafb/DqUpZtj6W4qJZvtrYUhJQW2cZtPujACm234alIE94mMjgiWn99hvZlk3T7pwcL6ENk9NW4sMq5fv+vC7cB9qZtwOVaoEjTkeNjUgAHHYuLfum0NRC4jtSAva3CPIZTjXDA9+yKGfEFmO8BDNP07ab1R4bpZTR6gJh0Zuw6GgjzsNAjA/4P3U2xzDqXdHHJkpnBoeqABI3GhsKUmpBDUqoOGwIDqaoofgGSiWdMXP4xEjzA+4j5nk38P1aQHmQbmot0sQXZbs+grfh2gYdA4F6DmuhhMji8y3BbYM4241f7jsG8ClLHWNvNSCw0GYOpAdvl7CKaMxZH6G6HlLsMxgi51oYufnRT+pH0inLZw91/IpqqCKLyo+bfIn4wIJcbEi0RF9WU2qiYO2IakWz0tLulyZLnfrtEnMr2+FIqRNxcnTtZ5X3nZ0O7Nmr/M7dGuStRj6/4qlJ0eKaOfFOwcE+ScVRkxncGOQBctScp2uyzFTwgvzQQdtbOlCjgZzvTaKf06/5E5rZxcHY/cxSkXHDLQQxYj0knCpcv6OyNqtakyl0Xurpq1HjGqgOLkKy0cdijG6f5yLqY7ZndbchsHc1K4BltVNDmapeMsw/uBGiapVyoyN5poDt4Q5I4ytCoZA5EWcvE9kD7YUL4pAL1BYTMIBySHIdAFQLVdL9xjnGMF67adXTNDa37iTmCAj52bY6I3MCKXnD/9z5u8acWwuqve9RhvkffcfPk5YSS+PxMn6MLVfgPmq7OyaIiX2PZi6rXSP2G4Pamv87wwgIoCPpuqR2rW1RW9k/VkJgV1tMykFQuEaNnKggScHKghMBuQ7qfCsy9BK6kBuEGg8BauxKbdomzcGX8hSK3t2/BpTm2saLBWO5N4MW7RFizRmhll16PIiMcp7im+/OgyLrGTaSNuXhjGh3MKJZfEt8Rb6bHbPpU4psiQVyJqWXMf0q07Ul6X2Z1nu61FYAfQYH6KaUbwVTJaIhjzuDjWazJiwLMPDHz8rqW1q9u2twgBXnt/x86+dt6T+spZQU8uiHyoC+Sb5BvUPuF3e/SiF17WrQCMHNy3oFaz+20yQlMswHGrLlkUa8xbgzLGp8ZzWVL+uARB5ohLwKJszde7zHGH2f6rUiZJA/OYVUVr9MlOdkfwMfMG2x1Jy+qoLgtkzPJoJ+D1LHv5DHsRtIG8jkf8DXSDUImJB9hUjNWhHiv7JPMfwdazT8GRMWmzIeca65yNGvtV+OVkN5njn6SsyVWs5p9TiTXfjYTJ+ekrFs+LyAHnSIjdLEOqMur5jZcn5ncXWzrh5+ZJxC+qHPp9AwUUhAUBZmVcusOzzgVJbEnLyGWv37+I58kp+y4iby0VnPakfcj/5BNcnmUsdk9INeOaBR3gPTGN3aqY0CBbvO/LuZvJ34C0K9TpEq8g09eTOWfIcwB8NkkqbIXfNkHkoSibhrf/w+31H/bSotpoypJqeu0B2VpDxzsCoJFXu0U4UQ+Bf0pjNUrfQZKWLUyJs13w8p+IRyeeMsFifLJ2KjCytJNj7OOcxgCUaTqWnKJeRH3kCsHmbx0i0n6J8Z615to2ezOTKttt+h0DOlRJzpzlCg74Tzh/Yu/sqNsg/Y+5z3/fjT+r47qb+mcMzrGrXMu1D+UJGhMQd5czuHwXCJRxERvT8oP/ZWYO00UpD6og8Fa2HAfihdd7uf5dgIuMefUmj9UUMrVj6wPjlWmZf3s1jDYThSV1/FpvP5UYdLEY2YGDyJhmkA8g0vBmbB8Fxc8NuYraGw87e1/g279lc2GNNAluJ9QvINyuowJ7Y8iwUrXyNbwXMxIKBpAxAhiuYzs7c0ecAedix+BrMfiMFQliZTtQRLhjnEEPiH96duqqUgW0fexo8czlN6Qmg8r2PkzZ6qsbB9KyxKu+ozcIEUBtbNCbpVn+NXeesjrGOgHsjr0nXykNiv6dnobrX4vRUUjU0BwlhHZ/i9ZA6RGRILZnTDmIQnr6Xfjhn1JogPIbQ+YfpX1W1rVMjd1Css1wMByn9syz8ZgFs2L3IYQqmBGMsKrijLh0rnB2BQPAZs+DwvIKBoxO8bYRAgyPCvEXF3O2mfzDFT4epMy0tryDvri4kvnP9wWJN5l1SrwxewOJF0F8vZJgX1LZrYzbCnzT1hOPlFZhYVlloCXae+xxcKfG0E4LF0sCdRJpEHvXL5WswvF2vvRyRCJNzBe4UguF6dcdNnpupADPiVBq10wh1yx4hmf8PZHSlyR6Ah2ewiBTXQTrRLF/Yt70ieoMrhq5XMeqsb6ryNES9b6qsYqI7ZvYCPw+Q7ST1c3kMeYS7BVQPqX9fQYcOnnKTuwAwN5AZGLloEwpn1ggkmRyof7r9rwAt0sA4COTuQPUWHdGw6vwf5KPltFEaDbHSc57pzrjcT3Sluy5maMdBNuoFZjX2sQfWnzQNf9b3nHSM2P43EjcQtI52v4d2I3pzNxvfDFtmPen2brBstzTjFXGe5lm9aTbn7+Bw6tC8fOWJvbBKrWhxpn9FDz9RU6n/C+ZeupcQdqv8MwXHKlu/guOkOfVNXGiIKbQEgUryUJ8DEPkN5MZ+d7VPdykX5mQ8M7YXj/8OrhnuEqdz3qzHIfbJdtM51tU8Pb0+E9wys2l6ML8NcK2cOFNPD65bONXmwvLxx5v1B+drMc92bVuzdH0Ky6bvB6HwwpyVrSvzFuxtdztjo3MBRdFjEFW5OVAXo4N1Huf3NLUnBdmFHs1hf3byqyF9mCanPRUEidDaQsd6rfioxmVtbvX+QilWmkq/86XaY4i4lcIDydLNj7WovXUf99c84gWxfuwvMRgYg0AwjBYS0AWgmoImadFyhUGLk/OFmE1tkjmVUwaAzSjPqlydGnIW6lZVbvyGz9VhFOo52CWAQUNl6vJVYCxFxNFpUxh5auGgPm/egbbcXyn5jHQPMPgm6AE6zCr+1D2zG4wspyLLuI3UGAE/uDk8v1PDs6VkBefRkEatsc3frsu3pQ9dswqBWvmzqUl89qFqBcNp4wmLevlNcDX4C8VOTc7z2qrR6iyfLbKgOmfVqqWSq2b+VLYMYOOuweBh1K9+t6ypwM64DjIMSq/zREuaAibj3PDzkgEuXXGyUQAymJoK8lvCbdySREl0Mse5hA82gwivR2j7iuxY+4sP785Ec/+Px4e7mcxz1hCBqmadLdmQrvvm3ybBZgP79kqti3kyl1h9DmX/8Ov/iDSDxhatAN0ZRHgpQ/sHV7yJZu4lEvbjVB3mYOn+/BpU//KPQOXmxtS9eags/53O0vfv+9+MesODS4rhRyCvlXETBvwLpnEpYA0AK/zMQNCXPa2t7C80NSod7dUNM0IWWepZyp+NH1uCSywz7LgjrOCpmuc4aZLkjrHsDY+dp9wP3+EXi4vCjy4W3/lvdF72K7WJ2o8JzKksFjtmTWFXUjeacC8hC7XEhGwL+18zpbzt52Jij4J4GtJPrZNsRbC5SvjMB1jkm3hSKwXQIpi0Nk9Aj1lgIGY3SYtmpq5VMD1ZYYbUtElkjAqxLF2N2DLdgOv+IUIKALV5aIgw4eG8s9qC9uq1BcEgNLmgguE2cuMQk6dgXo97yebGpNKRaGpsHzzyrAuZzPMmTQ5ajCa0QIzsTO60e+nmHIX8ZI4+il057A5MnZkOv4ZxuAhDRagxrZnngD+efurj8gxXFPjPEVMR5BMIRoUhkBqiMR9vPAm9STbe8md2ds7H0FhbOZaUwoEGKDQhFnkgYYptP/904yvaWiBbER2yAJ2H58ndiweHjeppMni8DH0NAnL+2Xbn/x9D2NEC8XC2DYKHudf8SuHWOWU99VQfnEvHWR85Hv2pZpKNkUz3nu9xdPSsBfjnxaEdrbCGCCXyHrJjyFPttgW+v9xovpt99hxcBcpZRNfwyDLmwh85puqxsVfInROizymdBSxl5EKhc3kLGV28LzXlSsl21qIAyWp3qXUdDqkwBq0FRIB6paJ/WDA3T0APGXufmuS6JqTOwoQZyFcKOPVIn5L2HsVh2JRNX3T/1Unlw5zBxZH/f12e80oQ2yYnHgTT7tjrV+I9f2d/pQOZmcyml3PqhQlpg2pE3iiIEwK2ghYHLCARlrt+pQrEj/+K23IcckR2tiAhDcawBCrB4RN5umDIAhyyfhiU+CG73XFKFW5CKq8odvhjaM7YHJsLCUF/l2RhU7wdQ0Da1Fg+b9Ng/ZQGCrb9yJzB3b8MJo9Dzo/xJjdIWadrhJIno5t1dV+dt1P37MKr3bE8T2QltDclqRxJbPtEn1oBTgoTwsARqlCyJKfXMw5oVe+NJrHpj8za9CSg0gbbuLmDlPTMkk+4hoq+iEFxRH7AJm2MbKfbkwFxyQCswAMdXR4/4ZwxUV2nCI6QVRqnBr3CwPbD2/E2+f3l4KxA1mU0Q2ZyouuIm5bARNeAyEqpEBjSmLz3TUvpfw/szPggwjoK8T7nEPSRZ83yF6gVueUFM0u4BdzY/By+mIdcQVOrPIy/2ySCLHXieccurJF/RmhDHmYWsQZ885pFiQah0p8hQTtt6nYjpVSJ2vRYUhOGsautbmGBz3uZ9e/Wk791QVJ1AFseNoctCmQwD/KuYQi/yG2fQeoOXMTlTcpnNhwvCl5QVuOm+I8hcCajkEvGIj2sv2av2M0688u633wHGRch6qptg6X8OTx4FhGBhHOS5X2iZTB7h4Io6t6bqvMz7wsEAKAiHkRK71RBWPkb8RaPDe1LExBLuuKRkfmA/8/mLHpaCzmT2D4kLfSJi6rapblQPAmBmWgPuJmTm+NkCtSKsMc/NY8Gw1yhQ0jX8Sw0d8FIhoCrTpwVMUZ4jqHE98PKrXaIg5QDauHjIKGGpFaMWdErJsdy1d5LaXLJOkoHigIKI1QalMgJ1sQITzZONDi0QdJVbjXFdVBkq0teG2d9RLmDyt4NPqkWrll0Xj/L1hNnDr9sFOghR1AWfhNjodtXnQZrwq5ZWuS+PIyRVlm64e2PRW74WbRMRtpy2e69NpN6yllA6/gotD6LJm5szYUIfolyrv5lwBKgKL79jMtWPZ2x5chMtrBuglo9Cb+i4FAYXehnAPySRSoprqrNs7s/RNj6zl6aLoqqseLIW+I0OuwdHOvGxr9yAPVgEdu4CZmg3JdIB2F6HORK0ICVihg/xyRVPO0gvoe4ExFeVYkdnCn6aiRfCUMcV4jQeLTTmrxFFETkcv2PC81xPbKab3iqlCfAy6/nwXqGED/oyM/HBaqQyLNj3VcVO+YxMebGEmBY6XgcVJfE1kwdSs+FJhUSjyaAjNFUH0PeOZK2ZwFWAJ36pPSy7iYCYLNcZkN7yP0T/ef41XTgDe/LZksmTV4y+QmA5T02hfqEhcDFQb8LU5UnEcsVzNbs37mAfDr7tvEcEMZgGFkE1xtDhJAZvBqv+XuRXSKO31+0hWwycHqWvOBWcsnvoo7dWFIsncZp0wReNp7Su6R2bYMAwc5uaXJ5qp+x5tLzY0caxtg2/51icutZ519aWB83KjbKsfV5vaEr/LSrB10ID1Btrvez5CplrxmMdOf7FTFHjVLbQOcaiMTGX7Zoz/HsKYS5QBY6abE8FIkmRMHh7Mb0MZIGOxc3GVB0zD5lrfqgxB14HGTGpqFbSHEG8+/WN08qD6V4fY4rub87Fviyzwbay1+It9LuBJXxPDmwmZ38VCCNtU39y+JwmLaPBohjcG4E+RkjAwxNSp/SCn1ibNhxw8uTJI8fNCQF5e5LShNjniDmfOg/mWJ1jPBt5G3o9WDtOpMb21pQB2fsDOIq5aJuBElqzupx5pI6fu/oAwFiltDD1JX3TA30RZ1ImXNUs9w9PrZPMrMez+1QxKeY6QaFG3QVZFBdwHOsPRlXA+dLnHLWTo24w73InC31PvSEQqp1o21RmgwwKtBz3O1DCMdJ3Jk2ROGk1rDE1vMKzqxzTJYUTKMkYRmlYVhA7oFrPu9UkIa6eEiSmqkHyN1UcwOUkHQohm2NpWNgrUwDUnkcCg9YHGRRO0LYi1YMiqsPOYGd4Z+zSgFtq1tcTwjEFvz3KhsgUfaTY48pzMEejNCoMbyV8kMVhCwPqsH04mAucvgL4tFeD1eHNtuOML1HY2aSawQJsYWUGn7Lplhuwql0+vUz/L93ss4/sTvhDgCEDFU2LCHcklGDh0TTfVuuaGwuwzKzJxMd+yul0STrOv6zVMBSIPB66DdeId4+tqLVSeDdbJHTmTBoJLbATFJIiyPYchr/c1LYK8RJICuwgd3/Ci/wQ0RlXYOmvGCDZ3TzGSXFyLk6nz8TBoPkosddcERsDCDIti1y7spDLCUsQ9TC3hCcQCF1tOPQfDSCOW29xdwePsp843DLohxNjM3VMqgAvixHRfUjFwq57zPQNxx7ZbjhlTzqiriBF7JhhW1hFhVm1O41NN9ZYw3bteicsdzG17/66EzSyP8nnuabArEnlvGvrQSJFMTEzaTp76p70aLnUHgc4e7BC3Gg/CiQc31vH6WZTVKFvc0rshwUUTQAy7py00yUWlbWCrnU2II9qLoiIW0fS1aUat0AXu45YN0G3GO7YBAbYVoyV4n6PicYbHWFEDtgIYtjPycODYxg4P+s7NuRdC/oViEg9Q0gEYiR3DMNoRbplxuLSsUGkbM/WDk+AiXnuwADnhuJa3WAOzfk5hYaGZr/y3zkpTBJdXQf5bMRW2av6uywEppxotH1ULrbH9Awc2MWaXoppUvLwdGCu1wQMe2NODk24rAuGs8ZjbLKqQcoSYIo8GkwkjuLYFrshk1LrfUGgihf5HiakA4oaTyxBshV17SIFKlIuX23vjuU70EmDeKlax74/bKJQWai1jRG8yR35FOXh4rqaJiQJXxw2ceC+/Z7gzCPAXnhwzJc4HKNifljL0zlPGSVHKs8t4djM4+WBOk8hfJ3xqf6rO9+qHQF0wmdftnLRaSNTK2WRGQkK5AjMmsHaG/e3keA/CYd4J4+WS2JJw0M1kIVmqFC7zEJW4jObyxKg0WS6Pk/FVMNRjK4zlrU9KsGtK5rxjZCQF2dJUVXaGbHxVHQVg+k5W4S5XzqKzuTHfqXi3FvrU5DlqH82nSjeCNmNRMay1z0XdTIovj24EBNe/CpZT2wEcNVnAl/iEJL8gadfbZU0JkkKEeJGLOZa8edonVBGAM2He6Y4zxak2y2klYwesl+N288H0Ogce2MPI7YFf8so09nwo+OF2bruoa6qC0SiYVSpWcjD8Td4b7fm8YxpP8zkZwxBGZdR5JoG/9DhvJcAQooWVBhG5eswyGvgj9HirBr2k6cXyfVT8TYXSaDFUUxOuJhX235++PGfhHAn2oLENJtqRoqNHhjAPzpCI7mPSI/HaBTmm8IwMsC/++HK8tlBuLQYLoUjmSanqomYcHSgSeezS3lkp+rdu42MLbC4Y+EktWwA3dogINAYDqDW2GQ+cIIwvKU3AETcP52MXsoTRcpglphJKEN5QJst91pHOb2Q1/U6Vi3NgesDky9sq+iaKgpy9g0y3N2zZzVqFxJCVk+jEMWTmHhepcCRlzwltbW/Z7Ugjp5jX+kUVNyYYQrkSslKhZP618tnxRbbXvrmGnCUU2hlUzkwUKA6RRNCFiyQH8e4tcp2EdpSqZpsMOu7OwlXoZWi9FUc9WoNQ/gJD7n7DoMTexFiJwypkTLrqAcVOhmX3VDGFjhC8sS+q2eS4vl7wdBn420YXYySXjDaDcAEUvuXu8ZIp+PME+Vu3/OW0XDR/K+hWSvb9rZzTy4kc8sdz2REIHPJdoAf/jy+5lRhStrSyCJ7LWYIeJ490QwxHhHvmU496ZFPpzlr/9eV2HfdNnWf+JThDKyOb8TgnKvfE3ujUzkhbTNFLb6NGxJXZ8QKg8hpdONvJQYl/RbsuRTRsvHdYOGuYP1xnhhiuHRfkV60ODK+HtpMJniyTmtSODKik0smcIcFG4yxLfgUiXVuSRY72CG2oEDwlGDTHy/9d5OZ3+8wgcH9hgm8BRkmsHRr6194A7vKI1Kw417mGpb9HZsZZFqq0/iZR2aWpRBX5Mh4O3PBMvM/7JXutrqMW0jsbp+6+ASxuvU2ZR0F45LpxAjCc3db5V0TqpeyOUf49pory9gXYtmMLwXz+dfoJQMC0wPpUBfKVUFqe+oEvyT4c3aK49syx6zJDfYquzbtwhydrHpFlLq/gthRbpfXY5d7Ibl5AjrJd7RYQVvkDlDXWnDmC13I6t9VanHHmWg1e5BiHP1bYf3i7mjk+QN3mGOaJhCRFi97+tcMWcChctwLrUJtQhTV6ldN+4x1bAQ1H7DoZczBHBn50Kvjh7nzqmjwliW2pTYq4xa1QfoRARiJBv2GAkk7mFggSXpg3VpHlvjRt76QVlSPCxM/sYRgixMHOr00dE/0jVIR7XML3t6dx6LuWf2QfRcO4E3jqylH++2oa+6f4zT9EUk+G8hF6orjEmwyHNW4rDwlNWuvqR9s3vU72alcldmd0SHIF+bYbSmf2i5NBPBwpv3iBjVQz+VPjJz/+wfdu94ehyDM+r9QGQ6M3u8JUdz4F6LprNAoA4+1/E+WC4w4wmrzoX/Cpzngy0sFCBPGMYPXuDQHzeHWW7PjkGOjjoT4355QnsWPrFagwUHZpiF5mV4XkrR0eaO0nR8VYjpSEAUbq0/RpvRn+6RRTPL8ppOyf1Ocp+CyAELJWpGRLOX0zAriinNPPdAEg2J6o+MXklVSatDGxpHg0AKawFTo1UNeGUsJSE0LdF8Q4eIfLC4yul+F5/1yVKQ8D1OMeEAhMoN1W8RdNyE640ZURahHPE70R0K/uVwaCWtIf9PVl/zQ8lQVngQ871GlN0E3+9Ou7Pq9QVLIIE//UWvP1qz7k6YkBlPzFWXNpL1lKEtcBtVHv2jyEQwO0hg7Mq16O4UtSvA/ShEprx/RypCiSjAJJtE/HwIqBTyYmeLRRLVZCSFUrs5VlKPHrhQIs4fKUhCl/Y6bduwbfXE4+lU9PU0S/Z2yhzaR3Vwql73+1Z5pUUlO2Jh4DxNH4HYfotB5H8ZH/FaTkmgKV1SEnNMfleklOQ0MFDxi2+pxMbrIkN1w4u8U5Xhubt7uSvl53VY477mQ8F8C38u3Zvu+qAjI6gEU0/J2/R+eyykkuu31PDDqfifMXxRZLONqvQBi+gpqqkEG6jX4l2W4BTCrje7Ef+qghEbdvUlGOSbWJBLnu3szxF71u3hjm5QRRPZE8h9oLcyjdw17tMylzq9O4u0lNK1XZq5xF/yV5Mz/pyG5TQ47hZwmSzVepWqTPOb8/qAqJH+/Op31fFSkJ/RPUjf+Rb07967B2oeITdyrwMLswgpL7ef4IMbr5w7N3HKjsrMQaZiUHIQT2cqvjF9w4m/PNNYSWQCYxiKumPkajEL2L2x5t5bsjPJWYpG1YofiUYOVqHxpa0mETclaSN3vYR7AEIWWfdscmx45gxBkaVaXniDwZiEi8pqO1mdgDDsx0kkX6DswU76sqBA1mNLCtzs+lHDNJevURKoyvUpTKaZcj97edZXTirB2R97Zag0Ygg8kynF8biNF+47tVATcjoOdZ1MSNjfUQhBisdvzV+nVM6NUpeYXW19oP5n4ZlM+UuGpSO28VbMxF41WY6ej+5pxOGdWgJr4ZV8HYyalOUd5saIbARlJR7DrbJiKb78j0yjl7hlFTsz3fBx6imNbX2u1tfYy7InODFi3Sk/TqDmqXjypnkNznctLRwfmX9kLpwAbfhQSRXmHMk7ehii4QkzEP/aq7NZ4bX5jnMpc7MX60zqKZW8QKAvsQl+41z9pTHYuj1cnRZQ0x++s+o9IGnZUBh0VEpHqChkV+kpQ33Lf/ZIVRQDcRDilHfzjLLvw9YcTlqUvCtWLPlfpA1uuBalOew8QU9b7CHcsSyQQ905gHFgZ7vB3Zu5WQ4jkldN0pISInaoRzcnaE9oy2dwy1ifTWzNoyy7EzpkC1FZ7flCkderhrhyU99hCDQhE+0KRX0yktVLU1f7yVo8+P5WMinN2Bmjp7ICuF/G7K5DIhJVHO7kFze4NH8OVZU1EyukG56c6SzAtfrVmB9pE7gd0/lZE993Boxh4asT2FCG7x/Zbs1lMce0JH0HzwmFZa5UR93UxPlV/rHt+iCq1ZezYKcMCYSZYnelfxvhOlkwx1M72BcKWvGBUT/9XjQOuKYmjnOQhD3uXNbayZlNKdBAhEsAvEkTWSBdYrRmGapjRHetSaII8w0gUYEXfqYJaue8vS631Dphtb5jNrRcbgR1yCL/niJ7TEjIcr63/KOO9yapkoRCyrdijsoxLofVseq2PGSew7egEKY5uKCRee+3RhIQQ2XT8AYmUsgyjJSsonpARlEmKqFPnH7mda+6Fm+3zPSBQ4WH2cPq433mS9nukCAgFlrrpbU2cVBM4wEkIxQ19yvmS2Nt1Nsz27sNvUKXTrzvQUwvqhfpbencA46LTQPiW8T2zoAhKRhirgY0MRSwhL+jV6Mgwh0mRHH05L7yQR5wpLJ2YK4Z3Au/PPO4yOh+7W3+oy40mIWtxCLqGHi+rjRdELkr2H50mV9TMEetA6HIvZqRDXYt2C0kn1taDf8xCqt+XpWatZ/lE+P2mv3bUqUhYHsEEN8kN1uHlDsvNmyi+IdBGhQJkS4qkXGdWP7MGPeATbO2raldtTiBhms/FxhWD93p8cVqf6lKc0CVxQGuVGOGN1bg0Izrcmpzto81+x/Rmh+hxDF1miGst8wfWZj3e3MWg0NeuADPWsa5nICi3unxRaB3LTPb8+O9LY95MOc+XHrjVw+XAq2ONVwn9+fe+71+fr5+3TeFlXeUbi0Lexu8Nr42u+zvqLv5MrI4Nh+16JEFdyOb3e/AjywkjXQibwKDWpkB/V5B9iuiW7nRm27dhTXtMdHbZ1Qm2AgLkR40piHCZLSiSsPqqrP5MlaZQsBSJFoIJgzuMsetSG0tJc1HmOoa8PzSHjUeC7Fv4JGxJFjEW2ROhCjkj/3JKvcRiXhiHK9uzoLgaEQdUXeblf9GXPyGo6FjRPrvr1qjdLZ+ptPIaNE6Woqp7OGQDm/qGiO2XVfJnE1AbSgC8WG2BAtTO844fUtbov9DSUkT5Iv3YjWmUTiFzFc+S84Iuz/jyc3fdvMQ4998Qk5q4ekEWf692HSve27pg8KhvjKGUIZALVxoekKjSIqoZxPSV373N08Gp3LAlJ60AnBUh9irISK7EljaekKvwIKnlhASN7mWvhETzh+gs/JyZrx/FVGNbqo+cIpGdrPsD8hx+gW3nKQ2EIvXze86FjvdZ2gdr9eqqivF3FyqS1Yos3CkOOd6kcM0Z90khOHWRt0YU7DpmUsT0UEQPjr+zWIxscv7R+VA59OVYjM7FpeevbXsTzs5QDe0tEUodNwfi4awSOhoIsksVTP8dNPdNAKGGV0xGDkFfxwnq5S+yuLrqGMz59UweNama7lQCdyoRXqi1mZQtilICz0uiIeu977+cmsZf6KYK6C9xNNTOSbJMrCymRhS24UQ7mqtGqODOvbK19NLCpQw2gTulUb6YSwkIowWd7JhhsY4fOOy3esdaeCYbk1qZ93YzHVVK5DopwtBkSP93JwFNbEdKbG+df6uN5VMalY8MQhZvR5TspOGev1ddylZVE8HC92h6m4p1ZYhITLE/XijEg1buaHY3HC+IdsouFIsRfaVo8qc/qGcDddpPOo5W2WeGBKRtnjKBVKHKWrpZ//44zyjAVTyeneHOQX4/rE6Ta06elwHqIpuAud93KF+qj8iGudAGBSHWkbiGPiZtI/WqyX4toAo5Ku1hGGVognJZAxGsQlH8bQWIwPqwMNlEhT5GY47FuiPVOs78LhMoPO57ndGEhFpV3SJzTECmf0xKQJRCx9qdyQkXtirsuJ2fLdadn2p0dI69bb3S6gESkHu/6GHrLlcECT7SAKJW2ZYbrEpMlFvEadCEmvASmyNmsDClb4sW9Nt210cwxYJL1GWSy0DlunxDd5jMkKncjLF882UmBO2egki6fz+LL4ke8+hFHpWmlcF6MMR+uebgmZaGP0VgGzU3+mCPP7tdw1QocQ/qdttMEfCxLKMPmx6TtoyGC5h8s5hAfCkTDwFPEnXSyODhbsK9BAk4k1zuuBnRJqXC2Azhj2ZrA6EfNpi7G3xeo5Y8aiwWSDES6+hU75zBcZxe+Z0XZzm0csQacsJHvs1E/wJDT//VPkIxJtxQxfX4RWHP9ZofB2cKwlYhHRJLbdjHidOEKYxTpqr7yWLB1fJ10LXiwdX6xhdY8jdhsjSDcx3r7Ym1LCkKkT1wV0K8mEF9duDoUYOrMNDGvKnpmlQhOWs0UMK9g83bCHvahdKIdZtKPXSuJxdCDr0Mwp+fHoS3yOHQx0NUmGL7g86jffAltRMRjUhkx0S/PUEN6Yr2NjX/yCeqXTSZOz+wUDKiJjmKrsWTRM1CZK//frQ5EpGRQalYJGToipVeG1m+Zidep0yHW0ootB2LsjgJ9XHlUStBsoaWjImckdDEyDa02OTjOOX++xfV3KbbzKswS1YIdsl+/DtEYkE1V41T4zT89RqGFP95vX56+jFddm6XhNbr6Lg6sAGIEdig+XnR/KC6IILlOAtCNMjXrhkSm/asU0G8mJgx+xGPxb04WBi6P9z2F6F4dZcnDpQz/4Nfny+f10/Gqb8ssPEfnTfme8IawBtYM3/4y5DBmsjU7sWidwDhH+FAZANEwTwmCcrsvbSyd3o3LqX8zn2AhIx8YoP/sl3BcmtZD1+X4U6ECyo56Zdgjde4iUMoNIpRHSFw5gMo64cH5SK5w8/3UWEHWZO9xBw0lmQ9FA2Cs+tH8JwLIyCfWoOJnrYTIGQ7MLIlwjDAKBlZVOSyYsb//lnx6vE9aV/BgnKd1RYJOOO8FIYIOFFGnfWokYeyU9aEU6vCb5JAKTdafdIZbEl003E09V8Ljw33SsoBYwCj+F4tjZvF2z8E0bJyEe1KwGiZvAogfbAsX6fCu5bmvL6f3tlspVyUl7tE7AlDvh7Tb/ANPup+JHUIYoQuTxEH9K2tesEUcW84HWh18yucMX7I5eu7tMr4d34bOXCil7sE75ENKHDjNo/QoZOTxOUZIXeiAb/3YDYN36n4ZQV39a8ODS3gBANp4Wx6PxlijFi5rTpXI2GZbgeQ52jL+Kc9K9mC1fR1QYSRxjZN0T0KQhcz5a5pEv4Frqe0ME9btBgAEoNsdetsR1pqWISnVvVUpDMORZg8eC6E7OnjaXjpXyoVBNiNhPgtW4crm18vQ559Z3wvCGpIE/kNs3Xc8e/evyUJPEqevMLe0A4XEbANeMktisvQ2eMEVP+dUmcgOkw/c5qVMn2DSUJDIStLB4xM13qEsYGn35P3lv/qkM8JOOJvzvRL4k4+H3sJfOPx2GYf8PetuZqdXsF3t+rpBTVeboxhzX/4L/SGgxpBWAzTGAmUdY9eVZYSlVOiP2TSDcXizKfleaE+cSad92FcleaEvcQSgKQKHDLugF7rBrnyCTU87UKmtRu1wS9iosBXQMRVd41mEPX2Ts1ImH2zfLHUMSK633qNwqbpAtd1DBY9alA8l5CpC48qjET6d0Y0i/eeI8mdKPmgw4qNue9y3FXmiT1n8PImXPpaGsw3PygENRqYq11Yyxk1zBjL5hb1Peb3Y9KgKcvzOmMf8BkvTEQgdKEFFiUY8iGHJKEpZJiHNd4LJ9SBa73xaDUaysfrB3Cf52WCf8nwy+oHdJGIBInoPX2KIBiQayxUXOaBo+HwLXyXq+BX1aqeHlGJCqFmGQtq+IkFJ8bqERPLXoG1dvFvM2+UiCQYJGy7uU+QZmBKa/yaein/kGB58l3P6q0RF5wfM/EV1IKVpNApaSdmZqesVG/RBM4du2ubw2eODy4l+5VSE+HZaqpERvd8bYoo5bRCUXONKPyvdNMM7rW/Wghf+D5RDpAJDVum3mvd7PN1OL+eXoSuylCXxG+ymF9dKTI7h/Jec0z9yRnm2qgCqiuM8S072LSSnfxWfKnITIVkCRPfCeV5clvgiE1hX7CVeX66iR41aXYYMoz/86Y0+9Rs5p4uM3JQrSerLPt8wEiI8yMCqUBSBMGppVnFmvEKtYI/BZQu83b5DpKGgLJ/In0YphtiuZ9Nh4PDbad9LRbgXGd/Iupt1lM4lN4kh04c00JouS+q+MbZtcoTMxzwER9freNp/F00cdoq2OXPZ/DIOGC2oc38Gk3EwC2cOPx/Hfde+wfv/dPS3mZab8kFMbut/Jet0/oAJf1EoiiBYXW1Xgae9Yv417DFdv2D7tj/8noYB2ctV+7qUdXG9cTzTOXBTm7ZuUv+xQAC3gyH9+ybY9/kxltJXDOhWma7tDAj+e+jhMAlNSam5IKFZFiFWHlpc2fojfXp26ITd9tC1dZG/gTmJeHX9uz97CRtz/4vXclLqshd+2cLfk/EuuQOCuvl+1lRp1Zin+/TQQyqM2khgR+ZJlykBoa+US1QHq2SxUW+4BYY5VUK/+86Mag7+qHTkW3YdQHbZcyu4agbIuP7771DfEb/T+z0k8f6bzF3nV0iAAIWE6yy/vLW+RPZ7PBcaLpFzcYzfFLs89y95EOwK9tNc4bn7oTiXZxK7uZcLvuR2qtUIAkfj4Y+7Sc+tS96nfRS6zGPUcqmLURKdzGTxb8bp+WGxDoPjWN+aG6dBFVYyLIuixv13fkKuOMxGYd92klfyKB+oF7cxbGSrxVVmtHqmpKygGuimxWVkhT6FOWOml7kkUvnNmFB3Omc5wDK/NuS0v+uElVJ+Kk5iEykIqlP3aktC80w0MA7KK59AaERiv1Tj8Gvb6xxex9emzvfFXtg31ZFTjANla1lYaXUATqpb6yKe31is9Ks2UHK7LrD0CMuc9LSXcZiaHwxqS+h7JhqGBt1zjski5y01S8c9vME11LRGm++DlB+itSuyZWVNRmun0rWFaDm3y51Fs7/zlW1s8qKxT9q1FrKg5sQxFx+VKlErkRxONKkMPNB1Ol2iP2Sr2YUq+AIWqsTj36+JkeSo0mh/Ccp+nbQxun6S5A4QSPPY1YX+ecpafKmALNWgdi1qCSs2ZcDesIvh7KTjlAu1wMD5BFgCObVqMcMU3fPcWJpFUbdU+voFR/JEmiIxCCqGvM3UC+aDI8HIp50FEDnLeDzBrgMcjLS25HVmwGeg8IIZzbGkRTxouawZD3sfWSB3KzjlNgy0G4u2VeVDZVAWxkAg67RO+I/GGFNPSEeYkmlBU9IyNQBGXgvAEMIcXzd4X9BrDfNMoPNCuhdSjKBry2MomKIHgyvXTbAwUuYr5u4bdbIEfnCxmmfcAl0GRlINRz1kdOyC4oGvvnUHPhqtzTp20tRrCldQesK+UCGFdP2TQD8qi759Nx7Rfjy0DQbQNJmRUECPH/gv60ooT0Y+MubG00xgOmOChs1CyhJcEen2uZMV2DVwmMU2q4LEyiar4Y82GHbswlY9r///0sohJf5VggLPPFg3mRlKvuHEYnJipm7vLVEgLKNhbWx4nnGAuVbsflHnG77cqnGb2NGaYMPaNM+sG5AMPmzhn0ubH//wB9//+hCvj5c+wQIc8gTydyDi0mZ3eSqHWEhrumyE0HKEElfj3/601mK44cB6NykptG3d/doTzZv7lAE3D98F2152IRX3MG1S16seuLmZL47pzKZw/dpVt99Swnd4+SYW8Q076okqeuWmIiQJ0sYVQxO9MwMc7UsdiPuYywQui6ZUDkNpW1yHMi4N97I6wLcNc78w2Ejdn6Fctvq4fDxc1u7iOU18z0K6yn1f8mWybreE+kbZwKc2ub3CtgzVznj7arwySXV8A7bOCQhwfbY8lTfjq3wPmQ1v/id8Erg9IP2hEKcBc28bMWGmhO5ZgzXer8hiLJCPxjhbnzHagzCDY0FNJ+9Nemrm5Ln9fHoezl4LTJXWHRY0LQ4v1OOsf81Zb9/7YfvAJMgGkz+EQVxIMLXrOHqu1LX6fI72S+8J0rQC37X14bDoXiAKcgxiTIvihWtR2Hz/b/d6WDNvr2JfhG77PRBy/Yotd5d17gEg0edv781b9T+zFB//B4kOvwHw4dbTcsZdfX3nOfcRHSQAcnADk0jGMpwXED41YPDqQIo1Kuf+9ejFAGT+X+s/kJpoNM4TeyV+A9QjEdXuNNKI14TNOLXbxH1Ja5ykb1jso3EMXyMsX2E7RqEbiX1EVhP7FdEUjVa4PWbrMasVWIunOSNU2hBPhthjDK9YJ0HlBxIfU+pO37hN4yuWnklJB+KhGdYFe1kYR0E5DSp3GLaa3hlSF4h8BXQX4hlIWB3c5cP1MYpXpKJJsBuTAo0O4maD3zSuJZi2UBjEMIxpFYpaqD5jsZuy2ww92822U0PRuv0UTnFkjMBBSlfwLKS1kEUeEbqMYwTZFQzHKOxDchBfFtYm0/KjGRFWDwH85Mp+zMmQ7qjcXEXpQEoLqI3z9h8aQuhusbhPbJxk/4o2gttjfD8Q9xCjafz+AQZ/knSOzogq59CoEfhf/OiYF8A8Bhrd8D3GOJtbS0IBw9+SDCAiBSh6983mF0tFArZQ5Kn4WVFRYAEOkeflLBE53tLU3AHslOFvSQYQoQIYvfvLljt26MAOzEUwQHGIAjXhED1DhdltCWHUVgnCjwhGdpjIdWaeY3hyD9K+hN/gAYytf4Ni7//f97Is3shXkZKlzIWKJCxhblQk+am2m2RLSPo8RdM0XaVlwyYaExUCZVTVhoUOCw3xq0LvDrJpDN8RD0uiy6gDQE/hdJkOA44+lHO6W4jCbm6OE7iY5EpE5HOYroy1AHjwbVTxpbLZAIpiLnDSkvvxokbb8aZIO44PTCJzR/baRNCUy6KLgg9erkuHepUa+ZVrUSWqTNVqzdKkvLEsVzVFOk2ktdWJIH3adOkyZiski6BibYjUDeW6VPImZq83aLOkM6OblWtUzY7UhG2b1KtggG7+uq01Y4Zih7KCupKB0X1n6YrUqUjLz4ggRbO1fdTYTGkzpCsqfZUsmVImKKomgqyAHTlzujX60CDWOCenzwTYvUxUbTPnJnrQK4/VNU69MHIEhaWx4Wat2PEnBOvRLq3a9DSuqFXn3IpKSksjetQWSGJ4Q61qnYhUF7QuipgUR/fh6zWxa+Ov373StexVyqAUXyj9l6EPuvDLua5tY0X8pX+qqLwI1GkE/cqXJNXeU+v/JeTjl0hjSOYzH6kc4v8Y/PIjmE4PBkphMEvv+PGjpEFcnvdsTg9mpRyqnN/XBJZsROj7udKVyv0VJed/r7X7i/9DiL9VkgAAAAA=) format('woff2')}
 </style>
 </head>
 <body>
@@ -2441,6 +2763,54 @@ function designCredit() {
   return h('p', { class: 'credit' }, h('span', { class: 'credit-clean' }, CREDIT_CLEAN), h('span', { class: 'credit-playful' }, CREDIT_PLAYFUL));
 }
 
+// ---- sketch.js ----
+// Adapted from Galley src/sketch/pen.ts (aaca7d4), Apache-2.0.
+// Keep the seeded Fineliner geometry. The page supplies ink and selection via CSS.
+const sketch = (() => {
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const subtract = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const scale = (a, factor) => [a[0] * factor, a[1] * factor];
+  const coordinates = (point) => point.map((value) => Number(value.toFixed(2))).join(' ');
+
+  function pen(seed) {
+    let state = 2166136261;
+    for (const char of seed) state = Math.imul(state ^ char.charCodeAt(0), 16777619);
+    function random(low, high) {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return low + (high - low) * state / 4294967296;
+    }
+    function pull(start, end) {
+      const delta = subtract(end, start);
+      const length = Math.hypot(...delta);
+      const lift = scale([-delta[1], delta[0]], random(-1.15, 1.15) / Math.max(length, 55));
+      const control = (fraction) => coordinates(add(add(start, scale(delta, fraction)), lift));
+      return `C${control(0.29)} ${control(0.72)} ${coordinates(end)}`;
+    }
+    return { random, pull };
+  }
+
+  function line(start, end) {
+    return `M${coordinates(start)}${pen([start, end].join()).pull(start, end)}`;
+  }
+
+  function box(x, y, width, height) {
+    const { random, pull } = pen([x, y, width, height].join());
+    const lean = () => random(-1.15, 1.15) * Math.min(1, width / 35, height / 32);
+    const corners = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]]
+      .map(([left, top]) => [left + lean(), top + lean()]);
+    const edges = corners.map((start, index) => {
+      const end = corners[(index + 1) % 4];
+      const delta = subtract(end, start);
+      const direction = scale(delta, 1 / (Math.hypot(...delta) || 1));
+      const a = subtract(start, scale(direction, random(-1, 3.7)));
+      const b = add(end, scale(direction, random(-1, 3.7)));
+      return coordinates(a) + pull(a, b);
+    });
+    return 'M' + edges.join('L') + 'Z';
+  }
+  return { box, line };
+})();
+
 // ---- icons.js ----
 // Hairline icons for each component kind: one stroke weight, no fills,
 // drawn in currentColor so they follow the text colour and the theme.
@@ -2726,6 +3096,121 @@ function brandMark() {
   return s('svg', { viewBox: '0 0 32 32', 'aria-hidden': 'true', focusable: 'false', class: 'brand-mark' }, children);
 }
 
+// ---- sketch-icons.js ----
+// Galley assets/sketch/icons (aaca7d4), Apache-2.0. Ink follows the page theme.
+const SKETCH_ICONS = new Map([
+  ['mobile', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.9", "d": "M17 8Q33 7 47 7.6Q48 34 47 56Q33 56 17 57M17 56Q16 32 17.5 7M27 14Q32 13.5 37 14"}],
+    ['path', {"fill": "currentColor", "d": "M17 8C27.8 9.41 37.63 8.16 47 7.6C37.71 6.24 27.54 5.26 17 8ZM47 7.6C45.52 25.28 46.68 41.29 47 56C48.66 41.38 49.82 25.12 47 7.6ZM47 56C37.67 53.8 27.6 55.32 17 57C27.73 57.34 37.67 58.2 47 56ZM17 56C18.21 39.92 17.36 23.72 17.5 7C15.64 23.61 14.45 40.08 17 56ZM27 14C30.55 15.88 33.56 14.68 37 14C33.77 12.65 30.11 11.46 27 14Z"}],
+    ['path', {"fill": "var(--sketch-marker)", "d": "M22 27Q34 25 44 25L42 37Q34 36 20 39Z"}],
+    ['ellipse', {"fill": "currentColor", "cx": "32", "cy": "49", "rx": "2.5", "ry": "2.3"}],
+  ]],
+  ['api', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M19 20Q31 18 46 19L44 28Q32 27 18 29Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2", "d": "M19 9C6 9 21 29 7 32C21 34 7 55 20 55M45 8C58 8 44 29 57 31C44 35 58 55 45 54"}],
+    ['path', {"fill": "currentColor", "d": "M19 9C6 6.67 20.78 27.95 7 32C21.22 30.05 6 11.33 19 9ZM7 32C20.73 35.86 7 55.87 20 55C7 54.13 21.27 32.14 7 32ZM45 8C58 9.84 43.87 29.83 57 31C44.13 28.17 58 6.16 45 8ZM57 31C43.46 33.25 58.06 54.16 45 54C57.94 55.84 44.54 36.75 57 31Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.83", "d": "M21 24Q31 23 43 23M36 16L44 23L37 30M43 40Q32 39 21 41M27 33L20 41L28 47"}],
+    ['path', {"fill": "currentColor", "d": "M21 24C27.85 25.12 35 23.83 43 23C35 22.17 27.49 21.55 21 24ZM36 16C37.69 19.45 40.88 21.18 44 23C41.78 20.15 39.65 17.21 36 16ZM44 23C40.62 24.29 38.85 27.18 37 30C39.82 28.15 42.71 26.38 44 23ZM43 40C35.86 37.23 28.16 38.71 21 41C28.51 40.62 35.48 41.44 43 40ZM27 33C23.37 34.53 21.74 37.81 20 41C22.93 38.85 25.96 36.8 27 33ZM20 41C21.79 44.17 24.93 45.54 28 47C25.74 44.46 23.54 41.83 20 41Z"}],
+  ]],
+  ['db', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M17 13C19 7 47 7 47 13C47 19 18 20 17 13Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.9", "d": "M52 15C52 24 12 25 12 15C12 5 51 5 52 14M12 15Q11 30 12 49C13 59 51 59 52 48Q53 32 52 16"}],
+    ['path', {"fill": "currentColor", "d": "M52 15C49.81 24 13.01 25 12 15C10.99 25 54.19 24 52 15ZM12 15C13.72 5 50.21 5.09 52 14C51.79 4.91 10.28 5 12 15ZM12 15C9.2 24.86 10.35 36.38 12 49C12.31 36.28 13.46 25.14 12 15ZM12 49C11.2 59.18 51.83 59.08 52 48C50.17 58.92 14.8 58.82 12 49ZM52 48C54.83 37.47 53.66 26.6 52 16C51.67 26.73 50.5 37.2 52 48Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "d": "M12 31C13 41 51 41 52 30"}],
+    ['path', {"fill": "currentColor", "d": "M12 31C11.08 41.19 51.88 41.08 52 30C50.12 40.92 14.92 40.81 12 31Z"}],
+  ]],
+  ['external', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M10 29Q32 26 55 27L54 36Q29 35 9 38Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.94", "d": "M34 7C65 9 64 56 32 57C-1 58 -1 8 32 7"}],
+    ['path', {"fill": "currentColor", "d": "M34 7C64.9 10.61 63.98 55.26 32 57C64.02 56.74 65.1 7.39 34 7ZM32 57C-1.05 56.43 -0.98 8.72 32 7C-1.02 7.28 -0.95 59.57 32 57Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.7", "d": "M31 8C17 18 17 47 32 56C46 46 47 18 33 8M8 32Q32 31 56 32M12 18Q32 24 52 17M12 46Q32 40 52 46"}],
+    ['path', {"fill": "currentColor", "d": "M31 8C15.89 16.45 16.55 47.75 32 56C17.45 46.25 18.11 19.55 31 8ZM32 56C46.81 47.13 47.37 17.48 33 8C46.63 18.52 45.19 44.87 32 56ZM8 32C24.07 32.97 39.97 32.08 56 32C40.03 30.58 23.93 29.7 8 32ZM12 18C24.83 23.68 38.93 22.43 52 17C38.4 20.91 25.84 20.32 12 18ZM12 46C25.73 43.34 38.48 42.61 52 46C38.85 41.39 24.93 40.66 12 46Z"}],
+  ]],
+  ['user', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M16 21C16 6 38 6 39 20C40 35 17 36 16 21Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.95", "d": "M33 7.5C46 8 46 28 32 28.5C18 29 17 8 31 7"}],
+    ['path', {"fill": "currentColor", "d": "M33 7.5C45.91 10.27 45.96 26.96 32 28.5C46.04 29.04 46.09 5.73 33 7.5ZM32 28.5C17.94 27.42 17.05 8.72 31 7C16.95 7.28 18.06 30.58 32 28.5Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2", "d": "M10 56C10 29 52 24 54.5 54"}],
+    ['path', {"fill": "currentColor", "d": "M10 56C11.59 29 51.27 24.06 54.5 54C52.73 23.94 8.41 29 10 56Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.83", "d": "M11 56Q32 55.8 53 54"}],
+    ['path', {"fill": "currentColor", "d": "M11 56C25.01 57.35 39.06 55.88 53 54C38.94 54.52 24.99 54.39 11 56Z"}],
+  ]],
+  ['ui', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "d": "M7 13Q26 11 57 12M8 12Q7 30 8 52M56 11Q57 29 56 52M7 52Q32 50 57 51M8 24Q34 24 56 23"}],
+    ['path', {"fill": "currentColor", "d": "M7 13C19.81 13.07 36.31 11.98 57 12C36.35 10.69 19.52 10.27 7 13ZM8 12C5.33 23.89 6.41 37.38 8 52C8.25 37.29 9.33 24.11 8 12ZM56 11C54.99 23.09 55.89 36.63 56 52C57.44 36.7 58.35 22.91 56 11ZM7 52C23.79 52.18 40.31 51.03 57 51C40.36 49.64 23.55 49.16 7 52ZM8 24C25.33 25.61 41.37 24.41 56 23C41.3 22.93 25.33 22.39 8 24Z"}],
+    ['ellipse', {"fill": "currentColor", "cx": "14", "cy": "18", "rx": "1.8", "ry": "1.9"}],
+    ['ellipse', {"fill": "currentColor", "cx": "21", "cy": "18", "rx": "1.9", "ry": "1.8"}],
+    ['path', {"fill": "var(--sketch-marker)", "d": "M19 33Q33 30 48 31L46 38Q30 37 17 40Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.83", "d": "M18 42Q25 41 34 41"}],
+    ['path', {"fill": "currentColor", "d": "M18 42C22.91 43.04 28 41.79 34 41C28 40.21 22.42 39.62 18 42Z"}],
+  ]],
+  ['cli', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.9", "d": "M8 13Q26 12 56 12Q57 33 56 52M57 51Q34 50 7.5 52Q7 32 8 12"}],
+    ['path', {"fill": "currentColor", "d": "M8 13C20.08 13.85 36 12.7 56 12C36 11.3 19.92 10.82 8 13ZM56 12C54.84 26.09 55.83 39.29 56 52C57.51 39.38 58.49 25.91 56 12ZM57 51C41.74 48.73 25.11 49.93 7.5 52C25.22 51.4 41.6 51.94 57 51ZM7.5 52C8.67 38.63 8.02 25.37 8 12C6.64 25.3 5.67 38.7 7.5 52Z"}],
+    ['path', {"fill": "var(--sketch-marker)", "d": "M31 37Q40 35 48 36L47 43Q38 42 29 44Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2.25", "d": "M17 23Q22 26 28 32L17 41M33 40Q39 39 46 39"}],
+    ['path', {"fill": "currentColor", "d": "M17 23C19.22 26.86 23.29 28.71 28 32C24.71 27.29 21.45 23.14 17 23ZM28 32C23.15 33.55 20.12 37.34 17 41C21.21 38.66 25.52 36.45 28 32ZM33 40C37.32 41.23 41.33 39.88 46 39C41.33 38.12 36.68 37.44 33 40Z"}],
+  ]],
+  ['service', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M12 42Q19 40 25 41L24 51Q16 50 10 52Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.82", "d": "M7 11Q34 9 56 10L56.5 27Q34 26 8 27M8 28Q7 21 8 10M8 37Q31 35 57 36M56 36Q57 44 56 54Q31 53 7 54Q8 45 7.5 36"}],
+    ['path', {"fill": "currentColor", "d": "M7 11C25.15 11.69 41.29 10.27 56 10C41.38 8.4 24.85 7.64 7 11ZM56 10C54.46 15.72 55.55 21.36 56.5 27C57.12 21.31 57.87 15.62 56 10ZM56.5 27C41.57 24.74 25.31 25.6 8 27C25.36 27.07 41.43 27.93 56.5 27ZM8 28C9.14 23.08 8.17 17.41 8 10C6.5 17.26 5.53 23.59 8 28ZM8 37C23.47 37.21 39.64 36.04 57 36C39.69 34.62 23.2 34.13 8 37ZM56 36C55.19 41.52 55.99 47.27 56 54C57.35 47.4 58.14 41.15 56 36ZM56 54C39.39 51.85 22.97 52.65 7 54C23.03 54.02 39.27 54.82 56 54ZM7 54C9.42 48.19 8.64 41.96 7.5 36C7.02 42.04 5.91 47.81 7 54Z"}],
+    ['ellipse', {"fill": "currentColor", "cx": "17", "cy": "19", "rx": "2.85", "ry": "2.7"}],
+    ['ellipse', {"fill": "currentColor", "cx": "17", "cy": "46", "rx": "2.8", "ry": "2.9"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.83", "d": "M38 19Q44 18 50 18M39 45Q44 45 49 44.5"}],
+    ['path', {"fill": "currentColor", "d": "M38 19C42.33 20.3 46 18.92 50 18C46 17.08 41.67 16.37 38 19ZM39 45C42.33 46.95 45.76 45.72 49 44.5C45.58 43.94 42.33 43.05 39 45Z"}],
+  ]],
+  ['job', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M10 25Q29 21 54 23L53 32Q27 30 9 34Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.95", "d": "M13 27Q14 13 26 12M37 11Q50 13 51 26M27 21L26 8Q32 7 38 8L37 21M8 27Q34 26 56 26L56 32Q28 32 8 33L8 27M16 34C16 64 48 64 48 33"}],
+    ['path', {"fill": "currentColor", "d": "M13 27C15.86 17.82 18.08 13.67 26 12C17.92 11.66 11.47 17.51 13 27ZM37 11C45.32 14.59 49.29 17.41 51 26C51.38 17.25 46.01 10.08 37 11ZM27 21C28.93 16.49 27.38 12.25 26 8C25.29 12.41 24.4 16.84 27 21ZM26 8C30.37 9.54 33.83 8.35 38 8C34.17 6.32 29.63 5.13 26 8ZM38 8C35.93 12.2 36.53 16.61 37 21C38.13 16.73 39.4 12.47 38 8ZM8 27C25.41 28.31 41.33 26.91 56 26C41.33 25.09 25.26 24.36 8 27ZM56 32C37.33 30.07 21.29 31.45 8 33C21.38 33.22 37.33 33.93 56 32ZM16 34C14.01 64 48.92 64 48 33C47.08 64 17.99 64 16 34Z"}],
+    ['ellipse', {"fill": "currentColor", "cx": "25", "cy": "40", "rx": "1.85", "ry": "2.1"}],
+    ['ellipse', {"fill": "currentColor", "cx": "39", "cy": "40", "rx": "1.9", "ry": "2"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.65", "d": "M28 47Q32 50 36 47"}],
+  ]],
+  ['storage', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.83", "d": "M7.5 15Q28 13 57 14Q56 19 56 25Q35 24 7 25L7 14M12 26Q11 39 12 52Q35 51 53 52M52 51Q53 37 52 25"}],
+    ['path', {"fill": "currentColor", "d": "M7.5 15C21.35 15.59 37.64 14.22 57 14C37.7 12.45 20.98 11.75 7.5 15ZM57 14C54.28 16.92 55.03 21 56 25C56.97 21 58.39 17.74 57 14ZM56 25C42.1 22.2 25.63 23.35 7 25C25.7 25.31 41.9 26.46 56 25ZM7 25C8.81 21.33 7.83 17.67 7 14C6.17 17.67 5.19 21.33 7 25ZM12 26C9.77 34.55 10.61 43.39 12 52C12.05 43.28 12.9 34.79 12 26ZM12 52C27.4 52.9 40.96 52.05 53 52C41.04 50.61 27.27 49.77 12 52ZM52 51C54.11 41.77 53.33 32.94 52 25C52 33.06 51.22 41.56 52 51Z"}],
+    ['path', {"fill": "var(--sketch-marker)", "d": "M21 32Q33 30 45 31L44 42Q32 41 19 43Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.9", "d": "M24 34L24 39Q32 40 40 39L41 33"}],
+    ['path', {"fill": "currentColor", "d": "M24 39C29.13 41.27 34.76 40.4 40 39C34.57 38.93 29.53 38.06 24 39Z"}],
+  ]],
+  ['cache', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.86", "d": "M14 15Q33 13 50 14M50 13Q49 29 50 49Q35 50 14 50Q15 32 14 14M22 7L22 14M32 7L32 13M42 7L42 14M21 51L21 57M32 50L32 57M43 50L43 56M7 22L14 22M7 32L14 32M7 42L14 42M50 21L57 21M50 32L57 32M50 42L57 42"}],
+    ['path', {"fill": "currentColor", "d": "M14 15C26.82 15.14 38.63 14.01 50 14C38.71 12.65 26.51 12.2 14 15ZM50 13C47.26 23.54 48.38 35.71 50 49C50.29 35.62 51.41 23.8 50 13ZM50 49C39.88 47.91 28 49.19 14 50C28 50.81 40.12 51.42 50 49ZM14 50C16.14 38.08 15.35 25.96 14 14C13.99 26.04 13.19 37.92 14 50Z"}],
+    ['path', {"fill": "var(--sketch-marker)", "d": "M34 17L19 36L29 35L26 48L44 26L34 27Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2", "d": "M36 19L22 34L32 33L29 45L42 29L34 30L36 19"}],
+    ['path', {"fill": "currentColor", "d": "M36 19C29.77 22.54 25.95 28.33 22 34C27.39 29.67 32.9 25.46 36 19ZM22 34C25.49 35.26 28.74 34.06 32 33C28.59 32.6 25.17 32.08 22 34ZM32 33C29.46 36.62 29.29 40.82 29 45C30.71 41.18 32.54 37.38 32 33ZM29 45C34.61 40.71 38.25 34.81 42 29C37.08 33.86 32.05 38.63 29 45ZM42 29C39.08 27.28 36.55 28.72 34 30C36.78 30.61 39.59 31.39 42 29ZM34 30C36.25 26.62 36.06 22.8 36 19C34.61 22.53 33.08 26.05 34 30Z"}],
+  ]],
+  ['queue', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M31 26Q38 24 44 25L43 38L29 40Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.9", "d": "M8 18Q24 17 42 18M7 46Q25 45 42 46M47 32Q52 31 57 31M50 23L57 31L50 40"}],
+    ['path', {"fill": "currentColor", "d": "M8 18C18.76 18.83 29.96 18.02 42 18C30.04 16.64 18.57 15.83 8 18ZM7 46C19.12 47.41 30.61 46.29 42 46C30.72 44.38 18.88 43.26 7 46ZM47 32C50.76 33.47 53.67 32 57 31C53.67 30 49.91 29.2 47 32ZM50 23C50.94 26.89 54.03 28.89 57 31C55.31 27.77 53.73 24.45 50 23ZM57 31C53.48 33.07 51.79 36.57 50 40C52.88 37.43 55.86 34.93 57 31Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.75", "d": "M12 27C18 27 18 37 12 37C5 37 6 27 12 27M25 27C31 27 31 37 25 37C18 37 18 27 24 27M38 27C44 27 44 37 38 37C31 37 31 27 37 27"}],
+    ['path', {"fill": "currentColor", "d": "M12 27C18 29.04 18 36.06 12 37C18 37.94 18 24.96 12 27ZM12 37C5 35.53 6 27.67 12 27C6 26.33 5 38.47 12 37ZM25 27C31 28.42 31 36.35 25 37C31 37.65 31 25.58 25 27ZM25 37C18 35.12 18 27.86 24 27C18 26.14 18 38.88 25 37ZM38 27C44 28.95 44 36.1 38 37C44 37.9 44 25.05 38 27ZM38 37C31 35.35 31 27.76 37 27C31 26.24 31 38.65 38 37Z"}],
+  ]],
+  ['auth', [
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2", "d": "M19 29C16 1 48 0 45 28M12 29Q33 28 52 29Q51 41 52 55Q29 54 12 56Q11 42 12 28"}],
+    ['path', {"fill": "currentColor", "d": "M19 29C17.78 0.81 47.18 -0.09 45 28C48.82 0.09 14.22 1.19 19 29ZM12 29C26.09 30.18 39.29 29.18 52 29C39.38 27.48 25.91 26.49 12 29ZM52 29C49.49 36.85 50.48 45.73 52 55C52.18 45.61 53.18 37.15 52 29ZM52 55C36.74 52.74 23.25 53.94 12 56C23.42 55.4 36.6 55.93 52 55ZM12 56C12.92 46.55 12.06 37.39 12 28C10.6 37.28 9.74 46.78 12 56Z"}],
+    ['ellipse', {"fill": "var(--sketch-marker)", "cx": "30", "cy": "44", "rx": "8.6", "ry": "8.2"}],
+    ['ellipse', {"fill": "currentColor", "cx": "32", "cy": "40", "rx": "3.7", "ry": "3.9"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "2.45", "d": "M32 42Q32 46 32 49"}],
+  ]],
+  ['library', [
+    ['path', {"fill": "var(--sketch-marker)", "d": "M17 15L25 12L47 22L47 36L40 40L40 25Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.95", "d": "M8 19Q21 12 32 8Q45 13 56 18Q55 31 56 44Q44 50 32 57Q21 51 8 46Q9 31 8 18M9 19Q20 23 32 30Q44 24 55 19M32 30Q33 43 32 56"}],
+    ['path', {"fill": "currentColor", "d": "M8 19C17.72 16.3 25.02 11.63 32 8C24.32 9.7 15.61 12.37 8 19ZM32 8C39.92 13.26 48.27 15.53 56 18C49.06 13.8 41.41 9.4 32 8ZM56 18C53.06 26.49 54.29 35.41 56 44C56.38 35.25 57.61 26.84 56 18ZM56 44C46.99 45.98 39.48 51.44 32 57C40.52 53.23 49.01 50.02 56 44ZM32 57C25.47 51.54 16.94 48.62 8 46C16.39 50.05 23.87 54.46 32 57ZM8 46C10.2 36.1 9.37 26.61 8 18C7.96 26.72 7.13 35.9 8 46ZM9 19C15.81 23.12 23.64 25.95 32 30C24.36 24.72 16.86 20.21 9 19ZM32 30C40.77 27.53 47.99 23.05 55 19C47.34 21.62 39.23 24.47 32 30ZM32 30C30.71 38.82 31.77 47.26 32 56C33.57 47.4 34.62 38.52 32 30Z"}],
+    ['path', {"fill": "none", "stroke": "currentColor", "stroke-width": "1.65", "d": "M20 14Q31 19 44 24L44 35L40 38"}],
+    ['path', {"fill": "currentColor", "d": "M20 14C26.63 18.89 35.05 21.4 44 24C35.62 19.93 28.04 15.78 20 14ZM44 24C42.33 27.67 43.23 31.33 44 35C44.77 31.33 45.67 27.67 44 24Z"}],
+  ]],
+ ]);
+
+function sketchIcon(kind, attrs = {}) {
+  const strokes = SKETCH_ICONS.get(kind) || SKETCH_ICONS.get('service');
+  return s('svg', { viewBox: '0 0 64 64', 'aria-hidden': 'true', 'stroke-linecap': 'round',
+    'stroke-linejoin': 'round', ...attrs }, strokes.map(([tag, attributes]) => s(tag, attributes)));
+}
+
 // ---- map.js ----
 // Chapter: architecture map. Layers are columns, nodes are pressable cards,
 // edges are an SVG overlay redrawn whenever the layout changes.
@@ -2772,7 +3257,7 @@ function mapNodeDetail(data, node, nodeIndex, select) {
   const links = mapRelated(list(data.edges), node.id);
   const flows = list(data.flows).filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
   return [h('div', { class: 'detail-main' },
-    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, icon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
+    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
     h('h3', null, softBreaks(node.label)),
     h('p', null, softBreaks(text(node.summary, 'No summary yet.'))),
     node.tech && h('p', { class: 'detail-tech' }, softBreaks(node.tech)),
@@ -2797,7 +3282,7 @@ function mapEdgeShape(edge, grid, box) {
   const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
   return s('g', { 'data-edge': key },
     s('path', { class: `edge${edge.kind === 'async' ? ' is-async' : ''}`, d, 'marker-end': 'url(#map-arrow)' }),
-    edge.label && gap > 36 && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
+    edge.label && gap > 36 && (gap <= 80 || Math.abs(a.right - b.right) >= 1) && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
 }
 
 function mapLegend(nodes, changedIds) {
@@ -2901,7 +3386,9 @@ function mapColumn(layer, nodes, changedIds, onSelect) {
     },
     changedIds.has(node.id) && h('span', { class: 'node-badge tag tag-new' }, 'New'),
     chNodeStatus(node),
-    h('span', { class: 'node-icon' }, icon(node.kind)),
+    s('svg', { class: 'node-frame', viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+      s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' })),
+    h('span', { class: 'node-icon' }, sketchIcon(node.kind)),
     h('span', { class: 'node-text' }, h('span', { class: 'node-label' }, softBreaks(node.label)), node.tech && truncatable(h('span', { class: 'node-tech' }, softBreaks(node.tech)), node.tech)))));
 }
 
@@ -2924,6 +3411,11 @@ function connectorPath(a, b) {
     const x2 = forward ? b.left - 4 : b.right + 4;
     const bend = (x2 - x1) / 2;
     return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 - bend},${b.cy} ${x2},${b.cy}`;
+  }
+  // In a stacked map a long centre line disappears behind the middle card.
+  if (gapY > 80 && Math.abs(a.right - b.right) < 1) {
+    const lane = a.right + 12;
+    return `M${a.right},${a.cy} H${lane} V${b.cy} H${b.right + 4}`;
   }
   const down = b.cy > a.cy;
   const y1 = down ? a.bottom : a.top;
@@ -3246,7 +3738,7 @@ function animateFlowStep(diagram, panel, layout, state, animate) {
   if (state.finished) pop(panel.querySelector('.trophy'));
 }
 
-function flowPlayerParts() {
+function flowPlayerParts(multiple) {
   const headsWrap = h('div', { class: 'seq-heads-wrap' });
   const bodyWrap = h('div', { class: 'seq-body' });
   // The body scrolls sideways only; the sticky header strip follows it.
@@ -3255,11 +3747,13 @@ function flowPlayerParts() {
   }, { passive: true });
   const seqWrap = h('div', { class: 'panel seq-wrap seq', 'aria-label': 'Sequence diagram' }, headsWrap, bodyWrap);
   const picker = h('ul', { class: 'flow-list', 'aria-label': 'Flows' });
+  const heading = h(multiple ? 'summary' : 'h2', { class: 'flow-heading' });
+  const chooser = multiple ? h('details', { class: 'flow-switch' }, heading, picker) : heading;
   const meta = h('div', { class: 'flow-meta' });
   const panel = h('div', { class: 'panel step-card', 'aria-live': 'polite' });
   const layout = h('div', { class: 'flow-layout' }, seqWrap, panel);
-  const root = h('div', { class: 'flow-player' }, picker, meta, layout);
-  return { headsWrap, bodyWrap, picker, meta, panel, layout, root };
+  const root = h('div', { class: 'flow-player' }, chooser, meta, layout);
+  return { headsWrap, bodyWrap, heading, chooser, picker, meta, panel, layout, root };
 }
 
 // #flows/<id>/<n>, with n = the step count once finished.
@@ -3302,7 +3796,7 @@ function renderFlows(data, mount) {
     return null;
   }
   const nodeIndex = byId(data.nodes);
-  const parts = flowPlayerParts();
+  const parts = flowPlayerParts(flows.length > 1);
   const { headsWrap, bodyWrap, picker, meta, panel, layout, root } = parts;
   let state = { flowIndex: 0, stepIndex: 0, finished: false, direction: 1 };
 
@@ -3319,7 +3813,12 @@ function renderFlows(data, mount) {
 
   function render({ animate = false } = {}) {
     const flow = flows[state.flowIndex];
-    fill(picker, ...flowPicks(flows, state.flowIndex, (i) => setState({ flowIndex: i, stepIndex: 0, finished: false })));
+    fill(parts.heading, softBreaks(flow.title), flows.length > 1 && h('span', null, 'Switch flow'));
+    if (flows.length > 1) fill(picker, ...flowPicks(flows, state.flowIndex, (i) => {
+      parts.chooser.open = false;
+      setState({ flowIndex: i, stepIndex: 0, finished: false });
+      parts.heading.focus();
+    }));
     fill(meta, ...flowMeta(flows, flow, nodeIndex, jump));
     const diagram = sequenceDiagram(flow, nodeIndex, state.finished ? list(flow.steps).length : state.stepIndex, go, bodyWrap.clientWidth);
     fill(headsWrap, diagram.heads);
@@ -3376,12 +3875,17 @@ function sequenceDiagram(flow, nodeIndex, currentIndex, go, available) {
   actors.forEach((id) => {
     const node = nodeIndex.get(id);
     const x = xOf(id);
+    const label = node ? node.label : id;
+    const lines = vizWrap(label, chars, 2);
+    const labelX = x - headW / 2 + 38;
     heads.append(
-      s('rect', { class: 'seq-head-box', x: x - headW / 2 + 0.5, y: 12.5, width: headW - 1, height: 40, rx: 6 }),
-      icon(node ? node.kind : 'service', { class: 'seq-head-icon', x: x - headW / 2 + 10, y: 22, width: 20, height: 20 }),
-      s('text', { class: 'seq-head-label', x: x - headW / 2 + 38, y: 37 }, truncate(node ? node.label : id, chars), s('title', null, node ? node.label : id)),
+      s('path', { class: 'seq-head-box', d: sketch.box(x - headW / 2, 12, headW, 40) }),
+      sketchIcon(node ? node.kind : 'service', { class: 'seq-head-icon', x: x - headW / 2 + 10, y: 19, width: 26, height: 26 }),
+      s('text', { class: 'seq-head-label', x: labelX, y: lines.length === 1 ? 37 : 29 },
+        lines.map((line, index) => s('tspan', { x: labelX, dy: index ? 16 : 0 }, line)),
+        s('title', null, label)),
     );
-    body.append(s('line', { class: 'seq-lifeline', x1: x, x2: x, y1: 0, y2: height }));
+    body.append(s('path', { class: 'seq-lifeline', d: sketch.line([x, 0], [x, height]) }));
   });
 
   steps.forEach((step, i) => body.append(sequenceStep(step, i, currentIndex, xOf, width, go, col)));
@@ -3397,7 +3901,7 @@ function sequenceStep(step, i, currentIndex, xOf, width, go, col) {
   const dir = x2 >= x1 ? 1 : -1;
   const d = self
     ? `M${x1},${y} h44 v18 h-40`
-    : `M${x1 + dir * 12},${y} L${x2 - dir * 8},${y}`;
+    : sketch.line([x1 + dir * 12, y], [x2 - dir * 8, y]);
   // A label may run past a short hop, but always stays inside the diagram.
   const room = self ? width - (x1 + 52) - SEQ.pad : Math.max(Math.abs(x2 - x1), col * 1.6) - 12;
   const label = truncate(step.label, Math.max(10, Math.floor(room / LABEL_CHAR)));
@@ -4125,7 +4629,7 @@ function vizPart(children, info) {
 }
 
 function vizRoundRect(x, y, width, height, cls = 'viz-box') {
-  return s('rect', { class: cls, x: x + 0.5, y: y + 0.5, width: Math.max(0, width - 1), height: Math.max(0, height - 1) });
+  return s('path', { class: cls, d: sketch.box(x + 2, y + 2, width - 4, height - 4) });
 }
 
 function vizFacts(facts) {
@@ -4290,7 +4794,7 @@ function vizItemDetail(item) {
 
 // A short downward connector with an arrowhead, from (x, y1) to (x, y2).
 function vizArrow(x1, y1, x2, y2, marker, cls = 'viz-link') {
-  return s('path', { class: cls, d: `M${x1},${y1} L${x2},${y2}`, 'marker-end': `url(#${marker}-rest)`, 'data-marker': marker });
+  return s('path', { class: cls, d: sketch.line([x1, y1], [x2, y2]), 'marker-end': `url(#${marker}-rest)`, 'data-marker': marker });
 }
 
 // Swap a link's arrowhead between rest and on, to follow its class.
@@ -7483,7 +7987,7 @@ function importServed(context, status, out) {
 }
 
 // ---- sections.js ----
-// Views without heavy interaction: the overview dashboard, where things
+// Views without heavy interaction: the lesson opening, where things
 // live (tree), glossary and runbook. Each returns { open(parts) } for the
 // router; open() returns the element a deep link points at, if any.
 
@@ -7525,35 +8029,50 @@ function renderOverview(data, mount, ctx) {
 
   mount.append(h('div', { class: 'overview' },
     h('header', { class: 'ov-head' },
-      h('p', { class: 'eyebrow' }, softBreaks(text(meta.repo, 'Repository'))),
+      h('p', { class: 'eyebrow quiet' }, [meta.repo, `About ${tourMinutes(data)} min`].filter(Boolean).join(' · ')),
       h('h1', { id: 'view-overview-title', tabindex: '-1', class: fitClass(meta.title) }, softBreaks(meta.title)),
-      meta.summary && h('p', { class: 'lede' }, softBreaks(meta.summary)),
-      list(meta.stack).length > 0 && h('ul', { class: 'stack', 'aria-label': 'Built with' },
-        list(meta.stack).map((item) => h('li', null, tag(item))))),
+      meta.summary && h('p', { class: 'lede' }, softBreaks(meta.summary))),
     nextSlot,
-    progressSlot,
-    glancePanel(data),
-    chapters.length > 0 && h('section', { class: 'ov-chapters', 'aria-labelledby': 'ov-chapters-title' },
-      h('div', { class: 'ov-section-head' }, h('h2', { id: 'ov-chapters-title' }, 'Chapters'),
-        h('a', { class: 'eyebrow quiet', href: `#${chapters[0].key}` }, 'Start at chapter 1')),
-      h('ul', { class: 'cards' }, cards.map((card) => h('li', null, card)))),
-    latestChanges(data)));
+    chapters.length > 0 && h('details', { class: 'ov-outline' },
+      h('summary', null, `Browse ${plural(chapters.length, 'chapter')}`),
+      h('div', { class: 'ov-extras' },
+        h('ul', { class: 'cards' }, cards.map((card) => h('li', null, card))),
+        progressSlot, glancePanel(data),
+        list(meta.stack).length > 0 && h('ul', { class: 'stack', 'aria-label': 'Built with' },
+          list(meta.stack).map((item) => h('li', null, tag(item)))),
+        chapters.some((chapter) => chapter.key === 'changes') && latestChanges(data)))));
   refresh();
   return { open: () => { refresh(); return null; } };
 }
 
+// Preview just the opening handoffs. Never invent a link across a jump or a self-call.
+function openingFlow(data) {
+  const steps = list(data.flows[0].steps);
+  if (!steps.length) return null;
+  const nodes = byId(data.nodes);
+  const ids = [steps[0].from];
+  for (const step of steps.slice(0, 2)) {
+    if (ids[ids.length - 1] !== step.from || ids.includes(step.to)) break;
+    ids.push(step.to);
+  }
+  if (ids.length < 2 || ids.some((id) => !nodes.has(id))) return null;
+  return h('ol', { class: 'ov-preview', 'aria-label': 'First steps' }, ids.map((id) => {
+    const node = nodes.get(id);
+    return h('li', null, sketchIcon(node.kind), h('span', null, softBreaks(node.label)));
+  }));
+}
+
 function nextUpCard(data, chapters, next) {
   if (!chapters.length) return null;
-  const done = !next;
   const chapter = next || chapters[0];
   const index = chapters.indexOf(chapter);
-  return h('article', { class: 'panel next-up' },
-    h('p', { class: 'eyebrow' }, done ? 'All chapters viewed' : 'Next up'),
-    h('p', { class: 'next-kicker' }, `Chapter ${index + 1} · ${chapterCount(chapter, data)}`),
+  const action = !next ? 'Start again' : index === 0 ? 'Start lesson' : 'Continue';
+  return h('article', { class: 'next-up' },
+    chapter.key === 'flows' && openingFlow(data),
+    h('p', { class: 'eyebrow quiet' }, next ? `Chapter ${index + 1} of ${chapters.length}` : 'All chapters viewed'),
     h('h2', { class: 'next-title' }, chapter.title),
     h('p', { class: 'next-line' }, chapter.lead),
-    h('div', { class: 'next-actions' },
-      h('a', { class: 'btn primary', href: `#${chapter.key}` }, done ? 'Start again' : `Open ${chapter.nav}`)));
+    h('a', { class: 'btn primary', href: `#${chapter.key}` }, action));
 }
 
 function progressCard(data, viewedCount, total) {

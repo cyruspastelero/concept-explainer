@@ -97,8 +97,8 @@ test('the detail panel shows the selected part, its detail and its relations', (
   mountIn(env, mounted.root);
   mounted.select(2);
   const panel = walk(mounted.root).find((el) => el.classList.contains('viz-detail'));
-  assert.match(panel.textContent, /Stored response/);
-  assert.match(panel.textContent, /retry replays/);
+  assert.match(panel.textContent, /Receipt saved/);
+  assert.match(panel.textContent, /retry: Receipt saved/);
   assert.match(panel.textContent, /window ends: Expired/);
 });
 
@@ -141,4 +141,15 @@ test('state diagrams: no label sits on any edge, and no arc crosses a self-loop'
       });
     });
   }));
+});
+
+test('redrawing a state preserves its Galley outline', () => {
+  const { ctx } = loadChapters();
+  const state = allVisuals().find(([, visual]) => visual.kind === 'state')[1];
+  const draw = () => ctx.vizDrawer('state')(state, 700, 'm').parts.map(({ el }) =>
+    el.querySelector('.viz-box').getAttribute('d'));
+  const outlines = draw();
+  assert.match(outlines[0], /^M.*C.*Z$/);
+  assert.deepEqual(draw(), outlines);
+  assert.notEqual(outlines[0], outlines[1]);
 });

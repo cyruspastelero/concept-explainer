@@ -1,6 +1,6 @@
 # What a page looks like
 
-Every explainer is one self-contained HTML page, laid out as a dashboard. Pictures first, text second.
+Each lesson fits in one HTML file. Open it offline and follow one example at a time.
 
 [Back to the README](../README.md)
 
@@ -14,15 +14,15 @@ Every explainer is one self-contained HTML page, laid out as a dashboard. Pictur
 
 ## The page
 
-- **An Overview first:** the summary, the counts, a card per chapter and where to start.
+- **One place to start.** The Overview introduces the lesson and opens the first unread chapter. Expand Browse to see all chapters, progress and project details.
 - **One view per chapter**, from a sidebar that marks where you are and how much you have viewed. On a phone, a Menu button opens the same list.
-- **Flows you step through.** One hop at a time on a sequence diagram, each citing `file:line`, with a Continue button. Before and after flows sit side by side.
+- **Flows you step through.** Press Continue to trace the next arrow. Use Switch flow to follow another request. Code examples link back to the relevant lines.
 
 | | |
 |---|---|
-| <img src="media/hero.png" alt="The Overview with the summary, counts and a card per chapter"> | <img src="media/map.png" alt="The architecture map with a part selected"> |
-| **Overview.** The summary, counts and where to start. | **Map.** Pick a part to see its files, neighbours and flows. |
-| <img src="media/flow.png" alt="A sequence diagram beside a step card with code"> | <img src="media/settings.png" alt="Settings with Reading choices and explainer defaults"> |
+| <img src="media/hero.png" alt="The opening question and Start lesson button"> | <img src="media/map.png" alt="The architecture map with a part selected"> |
+| **Overview.** One question and a place to start. | **Map.** Pick a part to see its files, neighbours and flows. |
+| <img src="media/flow.png" alt="A sequence diagram and a step card with code"> | <img src="media/settings.png" alt="Settings with Reading choices and explainer defaults"> |
 | **Flows.** One hop at a time, with the code that does it. | **Settings.** Reading choices, explainer defaults and Share. |
 
 ## Diagrams and walkthroughs

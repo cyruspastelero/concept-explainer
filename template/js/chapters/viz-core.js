@@ -90,7 +90,7 @@ function vizPart(children, info) {
 }
 
 function vizRoundRect(x, y, width, height, cls = 'viz-box') {
-  return s('rect', { class: cls, x: x + 0.5, y: y + 0.5, width: Math.max(0, width - 1), height: Math.max(0, height - 1) });
+  return s('path', { class: cls, d: sketch.box(x + 2, y + 2, width - 4, height - 4) });
 }
 
 function vizFacts(facts) {

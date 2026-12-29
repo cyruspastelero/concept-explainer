@@ -30,6 +30,7 @@ const ALLOWED_COLORS = new Set([
   '#111111', '#1a1a1a', '#2c2c2c', '#ededed', '#c4c4c4', '#a3a3a3', '#8c8c8c', '#5a5a5a',
   '#ff7043', '#c8410e', '#ff8a5c', '#62c073', '#ff6166',
   '#5b9a6e', '#5b86c4', '#4a5d8a', '#76739a', '#c39a3d', '#c0689a',
+  '#ffd34b', // Galley highlighter on sketch icons.
   // Playful, light: Duolingo-inspired greens, blues, greys, and the AA text variants.
   '#ffffff', '#e5e5e5', '#3c3c3c', '#4b4b4b', '#757575', '#afafaf', '#58cc02', '#3e8500', '#367400', '#2e6400', '#58a700', '#3c7d00',
   '#cc3333', '#d7ffb8', '#ffdfe0', '#042c60', '#1479b8', '#1cb0f6', '#ddf4ff', '#000437', '#e8ecff', '#a5ed6e',

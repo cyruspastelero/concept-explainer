@@ -13,7 +13,7 @@ function vizItemDetail(item) {
 
 // A short downward connector with an arrowhead, from (x, y1) to (x, y2).
 function vizArrow(x1, y1, x2, y2, marker, cls = 'viz-link') {
-  return s('path', { class: cls, d: `M${x1},${y1} L${x2},${y2}`, 'marker-end': `url(#${marker}-rest)`, 'data-marker': marker });
+  return s('path', { class: cls, d: sketch.line([x1, y1], [x2, y2]), 'marker-end': `url(#${marker}-rest)`, 'data-marker': marker });
 }
 
 // Swap a link's arrowhead between rest and on, to follow its class.

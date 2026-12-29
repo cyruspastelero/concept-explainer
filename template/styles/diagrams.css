@@ -4,7 +4,7 @@
 .map-shell { display: grid; gap: var(--grid-gap); }
 .map-panel { padding: 20px; }
 .map-scroll { overflow-x: auto; overflow-y: hidden; }
-.map-canvas { position: relative; padding: 4px; }
+.map-canvas { position: relative; padding: 4px 18px 4px 4px; }
 .map-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .map-grid { position: relative; display: grid; grid-template-columns: repeat(var(--fit-cols, var(--cols)), minmax(0, 1fr)); gap: 40px; }
 .map-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -26,9 +26,9 @@
 @media (hover: hover) { .node:hover { box-shadow: var(--ring-strong), inset 2px 0 0 var(--layer); } }
 .map-canvas.has-selection .node, .map-canvas.is-changes .node { opacity: 0.4; }
 .map-canvas.has-selection .node.is-related { opacity: 1; }
-.map-canvas.has-selection .node.is-selected { opacity: 1; box-shadow: var(--ring-accent), inset 2px 0 0 var(--layer); }
+.map-canvas.has-selection .node.is-selected { opacity: 1; box-shadow: none; }
 .map-canvas.has-selection .node.is-selected .node-icon { color: var(--accent-text); }
-.map-canvas.is-changes .node.is-changed { opacity: 1; box-shadow: var(--ring-accent), inset 2px 0 0 var(--layer); }
+.map-canvas.is-changes .node.is-changed { opacity: 1; box-shadow: none; }
 .edge { fill: none; stroke: var(--faint); stroke-width: 1.25; transition: stroke 160ms ease, opacity 160ms ease; }
 .edge.is-async { stroke-dasharray: 5 5; }
 .marker-head { fill: var(--faint); }
@@ -58,6 +58,9 @@
 
 /* ---------- Flows ---------- */
 .flow-player { display: grid; gap: var(--grid-gap); }
+.flow-heading { font-size: 17px; font-weight: 500; }
+.flow-switch summary { cursor: pointer; padding-block: 10px; min-height: 46px; }
+.flow-switch summary span { margin-inline-start: 12px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .flow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .flow-pick {
   display: grid; gap: 4px; width: 100%; height: 100%; padding: 12px 14px; border: 0; border-radius: var(--radius);
@@ -214,3 +217,15 @@
 .er-note { font-size: 15px; color: var(--body); }
 .er-fk { font-family: var(--mono); font-size: 12.5px; }
 .er-rels { display: grid; gap: 10px; padding: 16px var(--card-pad) 20px; box-shadow: inset 0 1px 0 var(--line); }
+
+/* Galley Fineliner. Keep controls, step numbers and code in the UI fonts. */
+:root { --sketch-marker: #ffd34b; --sketch-font: 'Patrick Hand', var(--sans); }
+.node-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--body); stroke-width: 1.5; }
+.map-grid .node, .map-grid .node-icon { box-shadow: none; }
+.map-grid .node-icon { color: var(--ink); }
+.map-grid .node-icon svg { width: 32px; height: 32px; }
+.node:hover .node-frame, .node.is-selected .node-frame, .is-changes .node.is-changed .node-frame { stroke: var(--accent); stroke-width: 2; }
+.node-label, .seq-head-label, .seq-step .label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }
+.seq-head-box { stroke: var(--body); stroke-width: 1.5; }
+.seq-head-icon { color: var(--ink); }
+.seq-lifeline { fill: none; stroke: var(--faint); }
