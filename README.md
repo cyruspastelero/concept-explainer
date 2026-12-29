@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/cyruspastelero/concept-explainer/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/cyruspastelero/concept-explainer/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/cyruspastelero/concept-explainer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/cyruspastelero/concept-explainer?color=171717"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-d2430e"></a>
   <img alt="Node 18.3 or newer" src="https://img.shields.io/badge/node-%E2%89%A518.3-171717">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-666666">
@@ -63,6 +64,17 @@ Open your project in the agent and try a prompt like this one.
 By default, the agent shows a [time and cost estimate](docs/cost.md) and waits for your approval.
 When the lesson is ready, open the HTML file at the path the agent gives you.
 
+### Update to a new version
+
+Pull the latest version, then rebuild your saved lessons so they get the new reader.
+
+```sh
+cd ~/concept-explainer && git pull
+node bin/concept-explainer.mjs library rebuild
+```
+
+`node bin/concept-explainer.mjs --version` shows which one you have. See [what's new in 0.3.0](CHANGELOG.md#030-2026-12-29).
+
 <details>
 <summary>Try a sample locally without an agent</summary>
 
@@ -117,6 +129,10 @@ chapter, step or code walkthrough. Review the embedded snippets and file paths b
 By default, the CLI also saves a searchable copy in `~/.concept-explainer`. Run
 `node ~/concept-explainer/bin/concept-explainer.mjs library path` to find your [library](docs/library.md).
 Keep the lesson JSON so your agent can update it when the source changes.
+
+To open the library from an app icon on macOS, Linux or Windows, run
+`node ~/concept-explainer/bin/concept-explainer.mjs install --launcher`.
+[How the launcher works](references/launcher.md).
 
 The CLI has no telemetry. Your coding agent may send source material to its AI provider.
 See [security and privacy](SECURITY.md).

@@ -4,15 +4,43 @@ All notable changes to this project are documented here. This project follows [S
 
 ## Unreleased
 
-### Changed
+## 0.3.0 (2026-12-29)
 
-- **License is now MIT** (was Apache 2.0). `NOTICE` now only credits the bundled fonts: Geist, Geist Mono, Nunito and JetBrains Mono, all under the SIL Open Font License.
+Lessons now open on one question and follow one example, the diagrams look hand drawn, and the library can live behind an app icon.
 
 ### Added
 
+- **One starting point.** The Overview shows the summary, a small preview of the first chapter and one Start button. Every other chapter is under Browse.
+- **Hand-drawn diagrams.** The map, flows and icons use the pen and icon set from [Galley](https://github.com/cyruspastelero/galley), with Patrick Hand lettering built into each page.
+- **A teaching method in the skill.** `SKILL.md` starts from what the reader should be able to predict, then walks through one worked example, a changed condition and a new case.
+- **Checks for weak lessons.** `validate` warns when an explanation repeats its heading, a flow never says what changes, a quiz answer has no reason, or two choices are the same.
 - **App launcher.** `install --launcher` adds a macOS app, a Linux menu entry or a Windows Start Menu shortcut that runs `launch`; `uninstall --launcher` removes exactly what it wrote. `launch` starts or reuses the library server, pairs the browser with a one-time code and opens the hub. See `references/launcher.md`.
 - **`library serve` as an installable app** on its own origin (`127.0.0.1` on a random per-user port picked once and kept as `servePort`; `library serve --new-port` picks a new one): web app manifest, service worker and icons from a fixed map, `localhost` redirected, `/api/health`, `/api/pages`, `/api/pair`, `--idle` and `--forget-devices`, and a global `--home`.
 - **Pairing and device tokens** stored only as hashes in `<home>/.serve`. A server is reused only when it proves it is ours (HMAC of a nonce with the secret in `server.json`), so a program squatting the port never receives a pairing code.
+- **`--version`** (or `-v`) prints the installed version.
+- **Download changes** in Settings, for pages that cannot write files.
+
+### Changed
+
+- **License is now MIT** (was Apache 2.0). The pen geometry and icons adapted from Galley stay under Apache 2.0, and the fonts under the SIL Open Font License. `NOTICE` lists each one.
+- **Estimates use the current models:** Opus 5.6 and Sonnet 5.6 replace 5.5. Prices were checked again on 2026-12-29 and did not change. A saved `opus-5.5` or `sonnet-5.5` setting moves to the new id.
+- **The map** shows names and icons only. Technology, files and recent changes are in the panel for the selected part, and long connections go around the cards.
+- **Hub filters** are folded under one Filters button that counts the active ones.
+- Pages are about 75 KB larger, mostly the built-in lettering and its licenses.
+
+### Fixed
+
+- Step buttons in code walkthroughs and the parts of a concept are 44px tall on touch screens, like the flow steps.
+- Set names in an overlap diagram wrap onto a second line on phones instead of being cut.
+- The theme icon lines up with Menu in the top bar.
+- Arrow keys keep working in flows and walkthroughs after focus leaves the player, and lane headers stay in step on phones.
+- Code comments are easier to read, and long code lines wrap between words.
+- A quiz whose questions changed no longer shows answers saved for the old ones.
+- The test suite passes on Windows.
+
+### Upgrading
+
+Run `git pull` in your clone, then `node bin/concept-explainer.mjs library rebuild` to give saved lessons the new reader.
 
 ## 0.2.0 (2026-11-18)
 
