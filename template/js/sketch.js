@@ -1,5 +1,10 @@
 // Adapted from Galley src/sketch/pen.ts (aaca7d4), Apache-2.0.
 // Keep the seeded Fineliner geometry. The page supplies ink and selection via CSS.
+function sketchFrame(className) {
+  return s('svg', { class: className, viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+    s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' }));
+}
+
 const sketch = (() => {
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
   const subtract = (a, b) => [a[0] - b[0], a[1] - b[1]];

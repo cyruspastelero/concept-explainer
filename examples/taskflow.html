@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dKjw8Ipz4S+3N83N+DF2ziKeIO5H2TlLiexgFUy9dMU=' 'sha256-555LqKKlT+wLv4R56wg8hRifNePIHp+5UpBAF+zqRxQ='; style-src 'sha256-ua7vIcNXpmFwKWHvOzOLxE/ysHYxZkk7RmRJ2YjQyUs=' 'sha256-LmLhSVOBWPiGLyfBcRy+1sjddzJmItnOxbanLIYUh8Q='; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dKjw8Ipz4S+3N83N+DF2ziKeIO5H2TlLiexgFUy9dMU=' 'sha256-t5wfKSQSmx+8HR0kjCiKcFEM35EJj79DX/LZ1+Z0fN4='; style-src 'sha256-XraLujUOI6KrxskhqoaZzg/ukvsfiTbKGzBX0hw4x9Y=' 'sha256-LmLhSVOBWPiGLyfBcRy+1sjddzJmItnOxbanLIYUh8Q='; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="generator" content="concept-explainer">
 <meta name="color-scheme" content="light dark">
@@ -224,15 +224,15 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
 .token-short .trunc-hint::before { inset: -4px 0; }
 .truncatable.is-truncated > .token-short .trunc-hint { display: none; }
 /* Single-line holders keep a shortened token on one line; their own ellipsis does the rest. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short,
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-visible { white-space: nowrap; }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short,
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-visible { white-space: nowrap; }
 /* There the hint sits in space reserved at the end of the token, so it can never wrap to its own line. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short { position: relative; padding-inline-end: calc(min(16px, 1.1em) + 0.3em); }
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short .trunc-hint {
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short { position: relative; padding-inline-end: calc(min(16px, 1.1em) + 0.3em); }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short .trunc-hint {
   position: absolute; inset-inline-end: 0; inset-block-start: 50%; margin: 0; translate: 0 -50%;
 }
 /* Chrome still breaks at <wbr> under nowrap; single-line holders drop the break points. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) wbr { display: none; }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) wbr { display: none; }
 .credit-playful { display: none; }
 :root[data-style="playful"] .credit-clean { display: none; }
 :root[data-style="playful"] .credit-playful { display: inline; }
@@ -255,7 +255,7 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
   /* The opening uses the compact menu. Restore the chapter rail inside the lesson. */
   .app:has(.view-overview:not([hidden])) { display: block; }
   .app:has(.view-overview:not([hidden])) .side { display: none; }
-  .app:has(.view-overview:not([hidden])) .top { display: block; max-width: var(--content-max); margin-inline: auto; }
+  .app:has(.view-overview:not([hidden])) .top { display: block; }
   .top { display: none; }
   /* A fixed-height column: only the nav list scrolls, so the footer (theme and Settings) is always in view. */
   .side {
@@ -319,27 +319,35 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
 }
 @media (pointer: coarse) { .ts-option { width: 40px; height: 40px; } }
 
-/* Top bar (below 1024px): floats over the page, then a full-screen Menu sheet */
-.top { position: sticky; inset-block-start: 0; z-index: 10; padding: max(12px, env(safe-area-inset-top)) var(--gutter) 0; pointer-events: none; }
-.bar {
-  pointer-events: auto; display: flex; align-items: center; gap: 8px 12px; min-height: 56px; padding: 6px 6px 6px 16px;
-  border-radius: var(--radius); background: var(--canvas); box-shadow: var(--ring);
+/* The same single-row header for the opening, narrow lessons and library. */
+.top {
+  position: sticky; inset-block-start: 0; z-index: 10;
+  background: var(--canvas); box-shadow: 0 1px 0 0 var(--line);
 }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .bar { background: var(--bar-glass); -webkit-backdrop-filter: saturate(1.4) blur(20px); backdrop-filter: saturate(1.4) blur(20px); }
+.bar {
+  display: flex; align-items: center; gap: 12px; min-height: 68px;
+  max-width: var(--content-max); margin-inline: auto;
+  padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px;
 }
 .bar .brand { margin-inline-end: auto; }
-.bar-names { display: grid; min-width: 0; line-height: 1.25; }
-.bar-names .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
-.bar-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--ink); }
-.bar-actions { display: flex; flex: none; gap: 8px; }
-.menu-icon { position: relative; width: 16px; height: 10px; box-shadow: inset 0 1.5px 0 currentColor, inset 0 -1.5px 0 currentColor; }
-.menu-icon::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 4.25px; height: 1.5px; background: currentColor; }
+.bar-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.bar-actions { display: flex; align-items: center; flex: none; gap: 8px; }
+.bar-actions .picker-button.is-compact { width: 44px; min-height: 44px; box-shadow: none; background: transparent; }
+.bar-actions .picker-button.is-compact svg { width: 20px; height: 20px; }
+.bar-actions .menu-button { background: transparent; box-shadow: none; padding-inline: 10px; }
+.bar-actions :is(.picker-button, .menu-button):is(:hover, [aria-expanded="true"]) { background: var(--hover-tint); }
+.menu-icon { position: relative; width: 16px; height: 12px; box-shadow: inset 0 1.5px 0 currentColor, inset 0 -1.5px 0 currentColor; }
+.menu-icon::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 5.25px; height: 1.5px; background: currentColor; }
 @media (max-width: 639px) {
   :root { --sticky-top: 72px; --heads-top: 56px; }
-  .top { padding: 0; }
-  .bar { border-radius: 0; box-shadow: 0 1px 0 0 var(--line); padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .bar { min-height: 56px; gap: 4px; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .bar-view { font-size: 15px; }
+  .bar-actions { gap: 0; }
   .bar-actions .btn { padding-inline: 12px; }
+}
+@media (max-width: 379px) {
+  .bar-actions .menu-button { width: 44px; padding: 0; }
+  .menu-label { display: none; }
 }
 .sheet {
   margin: 0; inset: 0; width: calc(100vw / var(--page-zoom, 1)); max-width: none; height: calc(100vh / var(--page-zoom, 1)); height: calc(100dvh / var(--page-zoom, 1)); max-height: none; border: 0;
@@ -348,6 +356,9 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
   display: none; flex-direction: column; gap: 16px;
 }
 .sheet[open] { display: flex; }
+@media (min-width: 640px) {
+  .sheet { width: 380px; margin-inline-start: auto; }
+}
 .sheet::backdrop { background: rgb(0 0 0 / 0.45); }
 html:has(.sheet[open]) { overflow: hidden; }
 .sheet-head {
@@ -459,7 +470,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   :root :is(.link.quiz-reset, .theme-switch .ts-option, .card-pick) { min-width: 44px; min-height: 44px; }
   :root .chip, :root .multi-option { display: inline-flex; align-items: center; }
   :root .picker-button.is-compact { width: 44px; min-height: 44px; }
-  :root :is(.ov-section-head a.eyebrow, .panel-bar a) { display: inline-flex; align-items: center; min-height: 44px; margin-block: -13px; }
+  :root .panel-bar a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -13px; }
   /* The gap joins the hit areas; the bars look the same. Back and Next do the same job at full size. */
   :root .step-dots { gap: 0; }
   :root .step-dots button { height: 44px; }
@@ -644,47 +655,49 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 .map-shell { display: grid; gap: var(--grid-gap); }
 .map-panel { padding: 20px; }
 .map-scroll { overflow-x: auto; overflow-y: hidden; }
-.map-canvas { position: relative; padding: 4px 18px 4px 4px; }
+.map-canvas { position: relative; padding: 8px 18px 28px 4px; }
 .map-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.map-grid { position: relative; display: grid; grid-template-columns: repeat(var(--fit-cols, var(--cols)), minmax(0, 1fr)); gap: 40px; }
-.map-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.map-col-head { display: flex; align-items: flex-start; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.map-grid { position: relative; display: grid; grid-template-columns: repeat(var(--fit-cols, var(--cols)), minmax(0, 1fr)); gap: 52px; }
+.map-col { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.map-col-head { display: flex; justify-content: center; margin-block-end: -12px; align-items: flex-start; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
 .map-col, .layer-dot, .kit-layer { --layer: var(--layer-clean); }
 .map-col-head::before { content: ""; flex: none; width: 8px; height: 8px; margin-block-start: 5px; border-radius: 2px; background: var(--layer); }
 .node {
-  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; text-align: start;
-  border-radius: var(--radius); background: var(--surface); color: var(--ink);
-  box-shadow: var(--ring), inset 2px 0 0 var(--layer);
-  transition: opacity 160ms var(--ease), box-shadow 160ms var(--ease);
+  position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 6px; min-height: 108px; width: 100%; padding: 14px 8px; border: 0; text-align: center;
+  background: var(--surface); color: var(--ink); transition: opacity 160ms var(--ease);
 }
-.node-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); box-shadow: inset 0 0 0 var(--hair) var(--line); color: var(--muted); }
-.node-icon svg { width: 18px; height: 18px; }
-.node-text { min-width: 0; }
-.node-label { display: block; font-size: 14px; font-weight: 500; line-height: 1.25; }
-.node-tech { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.node-badge { position: absolute; inset-block-start: -9px; inset-inline-end: 8px; }
-@media (hover: hover) { .node:hover { box-shadow: var(--ring-strong), inset 2px 0 0 var(--layer); } }
+.node-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; }
+.node-icon svg { width: 100%; height: 100%; }
+.node-label { font-family: var(--sketch-font); font-size: 18px; font-weight: 400; max-width: 100%; line-height: 1.2; }
+@media (max-width: 720px) {
+  .map-col-head { justify-content: flex-start; }
+  .map-col { gap: 24px; }
+  .node { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 64px; padding: 12px 16px; text-align: start; }
+}
 .map-canvas.has-selection .node, .map-canvas.is-changes .node { opacity: 0.4; }
 .map-canvas.has-selection .node.is-related { opacity: 1; }
 .map-canvas.has-selection .node.is-selected { opacity: 1; box-shadow: none; }
 .map-canvas.has-selection .node.is-selected .node-icon { color: var(--accent-text); }
 .map-canvas.is-changes .node.is-changed { opacity: 1; box-shadow: none; }
-.edge { fill: none; stroke: var(--faint); stroke-width: 1.25; transition: stroke 160ms ease, opacity 160ms ease; }
+.edge { fill: none; stroke: var(--quiet); stroke-width: 1.25; transition: stroke 160ms ease, opacity 160ms ease; }
 .edge.is-async { stroke-dasharray: 5 5; }
-.marker-head { fill: var(--faint); }
+.marker-head { fill: var(--quiet); }
 .marker-head.is-active, .marker-head.is-current { fill: var(--accent); }
 .marker-head.is-done { fill: var(--muted); }
 .map-canvas.has-selection .edge { opacity: 0.3; }
-.map-canvas.has-selection .edge.is-active { opacity: 1; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 5; animation: edge-flow 1.1s linear infinite; }
+.map-canvas.has-selection .edge.is-active { opacity: 1; stroke: var(--accent); stroke-width: 1.75; }
+.map-canvas.has-selection .edge.is-active.is-async { stroke-dasharray: 6 5; animation: edge-flow 1.1s linear infinite; }
 @keyframes edge-flow { to { stroke-dashoffset: -22; } }
 .edge-label { font-family: var(--mono); font-size: 10.5px; fill: var(--body); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; opacity: 0; }
 .map-canvas.has-selection .edge-label.is-active { opacity: 1; }
 .map-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; padding: var(--card-pad); }
 .detail-main, .detail-side { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.map-detail:has(.detail-main:only-child) { grid-template-columns: minmax(0, 1fr); padding: 16px var(--card-pad); }
 .map-detail h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.03em; }
 .map-detail p { color: var(--body); }
 .detail-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius); box-shadow: inset 0 0 0 var(--hair) var(--line); color: var(--muted); }
-.detail-icon svg { width: 16px; height: 16px; }
+.detail-icon svg { width: 22px; height: 22px; }
 .detail-tech { font-family: var(--mono); font-size: 13px; }
 .detail-label { margin-block-start: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
 .files { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -823,28 +836,30 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 .tree li.is-key .path { font-weight: 500; }
 
 /* ---------- Data model ---------- */
-.er-canvas { min-width: calc(var(--er-cols) * 130px); }
-.er-grid { position: relative; display: grid; grid-template-columns: repeat(var(--er-cols), minmax(0, 1fr)); row-gap: 72px; column-gap: 0; padding: 8px 0; }
+.er-canvas { padding-block: 12px; min-width: calc(var(--er-cols) * 130px); }
+.er-grid { position: relative; display: grid; grid-template-columns: repeat(var(--er-cols), minmax(0, 1fr)); row-gap: 84px; column-gap: 0; padding: 8px 0; }
 .entity {
-  justify-self: center; display: flex; flex-direction: column; gap: 10px; width: min(100% - 32px, 250px); padding: 12px 14px; border: 0; text-align: start;
-  border-radius: var(--radius); background: var(--surface); box-shadow: var(--ring); color: var(--ink); transition: opacity 160ms var(--ease), box-shadow 160ms var(--ease);
+  position: relative; justify-self: center; display: flex; flex-direction: column; gap: 12px;
+  width: min(100% - 32px, 244px); padding: 14px 16px; border: 0; text-align: start;
+  background: var(--surface); color: var(--ink); transition: opacity 160ms var(--ease);
 }
-@media (hover: hover) { .entity:hover { box-shadow: var(--ring-strong); } }
-.entity-head { display: flex; align-items: center; gap: 10px; }
-.entity-head .node-icon { width: 28px; height: 28px; }
-.entity-name { font-size: 15px; font-weight: 500; }
-.entity-count { margin-inline-start: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.entity-keys { display: grid; gap: 4px; padding-block-start: 10px; box-shadow: inset 0 1px 0 var(--line); }
-.entity-key { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--body); }
-.key-badge { display: inline-grid; place-items: center; min-width: 26px; padding: 0 4px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 var(--hair) var(--line); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; color: var(--muted); }
+.entity-head { display: flex; align-items: center; gap: 8px; width: 100%; }
+.entity-head .node-icon { width: 30px; height: 30px; }
+.entity-name { font: 21px/1.2 var(--sketch-font); }
+.entity-count { margin-inline-start: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.entity-keys { display: grid; gap: 5px; width: 100%; padding-block-start: 10px; box-shadow: inset 0 1px 0 var(--line); }
+.entity-key { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--body); }
+.er-canvas .edge { stroke: var(--muted); }
+.er-legend { font-size: 14px; color: var(--muted); text-align: center; margin-block-start: 12px; }
+.key-badge { display: inline-grid; place-items: center; min-width: 26px; padding: 0 4px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 var(--hair) var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 .key-badge.is-pk { box-shadow: inset 0 0 0 var(--hair) var(--faint); color: var(--ink); }
 .er-canvas.has-selection .entity { opacity: 0.45; }
 .er-canvas.has-selection .entity.is-related { opacity: 1; }
-.er-canvas.has-selection .entity.is-selected { opacity: 1; box-shadow: var(--ring-accent); }
-.er-card { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.er-canvas.has-selection .entity.is-selected { opacity: 1; }
+.entity.is-selected .entity-frame, .entity:hover .entity-frame { stroke: var(--accent); stroke-width: 2; }
+.er-card { font-family: var(--sans); font-size: 14px; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 9px; stroke-linejoin: round; }
 .er-canvas.has-selection .er-card.is-active { fill: var(--accent-text); }
 .er-canvas.has-selection .edge.is-active { opacity: 1; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: none; animation: none; }
-.er-canvas.has-selection .edge-label.is-active { opacity: 1; }
 .er-detail { overflow: hidden; }
 .er-detail-head { display: grid; gap: 6px; padding: 20px var(--card-pad) 16px; }
 .er-detail-head h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: -0.03em; }
@@ -860,12 +875,9 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
 
 /* Galley Fineliner. Keep controls, step numbers and code in the UI fonts. */
 :root { --sketch-marker: #ffd34b; --sketch-font: 'Patrick Hand', var(--sans); }
-.node-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--body); stroke-width: 1.5; }
-.map-grid .node, .map-grid .node-icon { box-shadow: none; }
-.map-grid .node-icon { color: var(--ink); }
-.map-grid .node-icon svg { width: 32px; height: 32px; }
+.node-frame, .entity-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--body); stroke-width: 1.5; }
 .node:hover .node-frame, .node.is-selected .node-frame, .is-changes .node.is-changed .node-frame { stroke: var(--accent); stroke-width: 2; }
-.node-label, .seq-head-label, .seq-step .label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }
+.seq-head-label, .seq-step .label { font-family: var(--sketch-font); font-size: 16px; font-weight: 400; }
 .seq-head-box { stroke: var(--body); stroke-width: 1.5; }
 .seq-head-icon { color: var(--ink); }
 .seq-lifeline { fill: none; stroke: var(--faint); }
@@ -958,7 +970,8 @@ textarea.field { width: 100%; min-height: 120px; padding: 10px 12px; line-height
   .map-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tree li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .er-canvas { min-width: 0; }
-  .er-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .er-grid { grid-template-columns: minmax(0, 1fr); row-gap: 52px; }
+  .entity-keys { display: none; }
   .entity { grid-column: 1 / -1 !important; grid-row: auto !important; width: 100%; }
   .er-row { grid-template-columns: minmax(0, 1fr) auto; }
   .er-note { grid-column: 1 / -1; }
@@ -1477,6 +1490,7 @@ h4.viz-title { font-size: 17px; letter-spacing: -0.015em; }
 .hub-search-wrap { display: grid; gap: 8px; max-width: 720px; }
 .search.hub-search { max-width: none; min-height: 52px; padding-inline: 16px; font-size: 17px; }
 .search-hint { font-size: 13px; color: var(--muted); }
+.hub-filter-options summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 500; }
 .hub-filters { display: grid; gap: 10px; }
 .facet-group { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: start; gap: 6px 8px; }
 .facet-group > .eyebrow { padding-block-start: 6px; }
@@ -1679,7 +1693,6 @@ h4.viz-title { font-size: 17px; letter-spacing: -0.015em; }
 }
 :root[data-style="playful"] .btn.primary:not(:disabled):active { box-shadow: 0 0 0 2px var(--accent-edge); }
 :root[data-style="playful"] .btn:disabled { box-shadow: 0 0 0 2px var(--line); }
-:root[data-style="playful"] .node { box-shadow: var(--ring), inset 3px 0 0 var(--layer); }
 :root[data-style="playful"] .seq-step.is-current .badge-num { fill: var(--on-accent); }
 :root[data-style="playful"] .step-dots button::before { height: 8px; inset-block-start: 6px; }
 :root[data-style="playful"] .meter { height: 12px; }
@@ -2007,7 +2020,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a class="skip" href="#main">Skip to content</a>
 <div id="app" aria-busy="true"></div>
 <noscript><p class="noscript">This explainer needs JavaScript to draw its diagrams.</p></noscript>
-<script type="application/json" id="explainer-data">{"$schema":"../references/data-schema.md","intros":{"flows":{"title":"What happens when you add a task?","lead":"Follow one task from the first click to the email your teammate receives."},"map":{"title":"Which parts do the work?","lead":"Start with the Tasks API. Select it to see where it sends the task."}},"meta":{"chapters":["flows","map","code","changes","tree","data","concepts","quiz","glossary","run"],"title":"Taskflow, explained","repo":"acme/taskflow","summary":"A team to-do app. Your new task appears right away. Your teammate gets the email a little later. Why the delay?","stack":["Next.js 15","TypeScript","Postgres","Prisma","BullMQ","Redis","Stripe"],"preset":"fullstack-web","generatedAt":"2026-10-25","commit":"9f3c2ab41e"},"layers":[{"id":"client","label":"Client","color":"blue"},{"id":"edge","label":"Edge \u0026 API","color":"green"},{"id":"domain","label":"Domain","color":"navy"},{"id":"infra","label":"Data \u0026 infra","color":"yellow"},{"id":"external","label":"Outside world","color":"pink"}],"nodes":[{"id":"user","label":"Team member","layer":"client","kind":"user","summary":"Someone using Taskflow in their browser.","files":[]},{"id":"web","label":"Web app","layer":"client","kind":"ui","tech":"Next.js App Router","summary":"Pages and React components. Server components fetch data; client components handle forms and optimistic updates.","files":["apps/web/app/","apps/web/components/"]},{"id":"middleware","label":"Auth middleware","layer":"edge","kind":"auth","tech":"Next middleware + JWT","summary":"Runs before every request. Reads the session cookie, rejects anonymous users, and puts the user id on the request.","files":["apps/web/middleware.ts"]},{"id":"api","label":"Tasks API","layer":"edge","kind":"api","tech":"Route handlers","summary":"Thin HTTP layer. Parses and validates input with Zod, then calls the task service. Never touches the database directly.","files":["apps/web/app/api/tasks/route.ts"]},{"id":"service","label":"Task service","layer":"domain","kind":"service","tech":"Plain TypeScript","summary":"All business rules live here: who can edit a task, what happens when it is completed, which events fire.","files":["packages/core/src/tasks/service.ts"]},{"id":"billing","label":"Billing service","layer":"domain","kind":"service","tech":"Stripe SDK","summary":"Checks plan limits (free teams get 50 open tasks) and syncs subscription state from Stripe webhooks.","files":["packages/core/src/billing/"]},{"id":"db","label":"Postgres","layer":"infra","kind":"db","tech":"Prisma ORM","summary":"The source of truth for teams, users and tasks.","files":["packages/db/prisma/schema.prisma"]},{"id":"queue","label":"Job queue","layer":"infra","kind":"queue","tech":"BullMQ on Redis","summary":"Holds slow work so requests stay fast. Each job is retried 5 times with backoff.","files":["packages/core/src/queue.ts"]},{"id":"worker","label":"Worker","layer":"infra","kind":"job","tech":"Node process","summary":"Pulls jobs off the queue: sends emails, fires customer webhooks, rolls up daily stats.","files":["apps/worker/src/index.ts"]},{"id":"email","label":"Email provider","layer":"external","kind":"external","tech":"Resend","summary":"Delivers notification emails.","files":["apps/worker/src/jobs/send-email.ts"]},{"id":"stripe","label":"Stripe","layer":"external","kind":"external","summary":"Payments and subscriptions.","files":["apps/web/app/api/stripe/webhook/route.ts"]}],"edges":[{"from":"user","to":"web","label":"clicks"},{"from":"web","to":"middleware","label":"fetch /api/*"},{"from":"middleware","to":"api","label":"user id"},{"from":"api","to":"service","label":"createTask()"},{"from":"service","to":"billing","label":"checkLimit()"},{"from":"service","to":"db","label":"insert","kind":"data"},{"from":"service","to":"queue","label":"enqueue","kind":"async"},{"from":"queue","to":"worker","label":"job","kind":"async"},{"from":"worker","to":"email","label":"send"},{"from":"stripe","to":"billing","label":"webhook","kind":"async"}],"flows":[{"id":"create-task","title":"Create a task","trigger":"User presses “Add task”","summary":"Watch for the step where the task is saved. Does the app wait for the email before it confirms the save?","steps":[{"from":"user","to":"web","label":"Types a title, presses Add","kind":"request","detail":"You assign “Send the invoice” to a teammate and press Add. The app shows the task before the server confirms it, a shortcut called an optimistic update.","file":"apps/web/components/new-task-form.tsx:24"},{"from":"web","to":"api","label":"POST /api/tasks","kind":"request","detail":"The browser sends the title, your teammate’s ID and your session cookie. If your session has expired, the server stops here and asks you to sign in again.","file":"apps/web/components/new-task-form.tsx:41","code":"await fetch('/api/tasks', {\n  method: 'POST',\n  body: JSON.stringify({ title, assigneeId }),\n})","lang":"ts","why":"Doing auth once in middleware means no route can forget to check it."},{"from":"api","to":"service","label":"Validates, calls createTask()","kind":"request","detail":"Zod rejects bad input with a 422 before any business logic runs.","file":"apps/web/app/api/tasks/route.ts:18","code":"const input = CreateTask.parse(await req.json())\nconst task = await tasks.createTask(userId, input)\nreturn Response.json(task, { status: 201 })","lang":"ts"},{"from":"service","to":"service","label":"Checks the plan limit","kind":"internal","detail":"Free teams can have 50 open tasks. Over the limit, billing.checkLimit() throws and the API answers 402.","file":"packages/core/src/billing/limits.ts:9"},{"from":"service","to":"db","label":"INSERT the task","kind":"data","detail":"Postgres saves “Send the invoice” and its history entry together. If either write fails, neither is saved.","file":"packages/core/src/tasks/service.ts:57"},{"from":"service","to":"queue","label":"Enqueue “task.assigned”","kind":"async","detail":"Only if someone else was assigned. The request does not wait for the email.","why":"Email providers can take seconds. Queuing keeps the click under 100 ms.","file":"packages/core/src/tasks/service.ts:71"},{"from":"api","to":"web","label":"201 Created","kind":"response","detail":"The app replaces the temporary task with the saved copy. Your teammate’s email can still be waiting in the queue.","file":"apps/web/app/api/tasks/route.ts:20"},{"from":"queue","to":"worker","label":"Worker sends the email","kind":"async","detail":"A worker picks up the job and sends the email. If delivery fails, the worker waits before trying again, and your task stays saved.","file":"apps/worker/src/index.ts:15"}]},{"id":"upgrade","title":"Upgrade to Pro","trigger":"Stripe sends a webhook","summary":"Payment happens on Stripe’s page. We only learn about it through a webhook.","steps":[{"from":"stripe","to":"billing","label":"checkout.session.completed","kind":"async","detail":"The webhook route checks the Stripe signature first, then hands the event to the billing service.","why":"Without the signature check, anyone could POST a fake ‘paid’ event.","file":"apps/web/app/api/stripe/webhook/route.ts:10"},{"from":"billing","to":"db","label":"Set team.plan = 'pro'","kind":"data","detail":"Idempotent: replaying the same event changes nothing.","file":"packages/core/src/billing/sync.ts:22"},{"from":"billing","to":"queue","label":"Enqueue welcome email","kind":"async","file":"packages/core/src/billing/sync.ts:30"},{"from":"queue","to":"worker","label":"Job runs","kind":"async","file":"apps/worker/src/index.ts:15"},{"from":"worker","to":"email","label":"“Welcome to Pro”","kind":"request","file":"apps/worker/src/jobs/send-email.ts:8"}]}],"changes":[{"id":"pr-482","title":"Move task emails onto the queue","date":"2026-10-24","author":"claude-agent","authorType":"agent","ref":"#482","kind":"perf","what":"createTask() used to call Resend inline. Now it enqueues a job and the worker sends it.","why":"p95 for POST /api/tasks was 1.8 s because of email latency. It is now 90 ms.","risk":"Emails can arrive a few seconds late; retries may duplicate an email if the provider times out after sending.","nodes":["service","queue","worker"],"files":["packages/core/src/tasks/service.ts","apps/worker/src/jobs/send-email.ts"]},{"id":"pr-479","title":"Enforce the 50-task limit on the free plan","date":"2026-10-24","author":"maria","authorType":"human","ref":"#479","kind":"feat","what":"New billing.checkLimit() call before every insert, plus a 402 response and an upgrade banner.","why":"Pricing change agreed for Q4: free stays useful for small teams, heavy users upgrade.","nodes":["billing","service","api","web"],"files":["packages/core/src/billing/limits.ts"]},{"id":"pr-475","title":"Verify Stripe webhook signatures","date":"2026-10-23","author":"security-agent","authorType":"agent","ref":"#475","kind":"security","what":"The webhook route now rejects any request whose Stripe-Signature header does not verify.","why":"An audit found the endpoint trusted any POST. Anyone could have upgraded a team for free.","nodes":["stripe","billing"],"files":["apps/web/app/api/stripe/webhook/route.ts"]},{"id":"pr-471","title":"Split auth checks out of route handlers","date":"2026-10-22","author":"dev-agent-2","authorType":"agent","ref":"#471","kind":"refactor","what":"Twelve copies of the session check were replaced by one middleware.","why":"Two new routes had shipped without auth. One place to check means none can forget.","nodes":["middleware","api"],"files":["apps/web/middleware.ts"]}],"tree":[{"path":"apps/","note":"Things you can run"},{"path":"apps/web/","note":"The Next.js app: pages, components and API routes","key":true},{"path":"apps/web/app/api/","note":"HTTP endpoints. Thin: validate, then call packages/core"},{"path":"apps/web/middleware.ts","note":"Auth for every request"},{"path":"apps/worker/","note":"Background job runner (emails, webhooks, stats)"},{"path":"packages/","note":"Shared code, no HTTP in here"},{"path":"packages/core/","note":"Business rules. Start here to change behaviour","key":true},{"path":"packages/db/","note":"Prisma schema and migrations"}],"dataModel":[{"name":"Team","summary":"A workspace. Billing lives here.","fields":[{"name":"id","type":"uuid"},{"name":"name","type":"text"},{"name":"plan","type":"'free' | 'pro'","note":"Synced from Stripe"},{"name":"stripeCustomerId","type":"text?"}],"relations":[{"to":"User","kind":"has many"},{"to":"Task","kind":"has many"}]},{"name":"User","fields":[{"name":"id","type":"uuid"},{"name":"email","type":"text","note":"Unique"},{"name":"teamId","type":"uuid"}],"relations":[{"to":"Team","kind":"belongs to"}]},{"name":"Task","summary":"The thing people actually care about.","fields":[{"name":"id","type":"uuid"},{"name":"title","type":"text"},{"name":"status","type":"'open' | 'done'"},{"name":"assigneeId","type":"uuid?","ref":"User"},{"name":"completedAt","type":"timestamptz?","note":"Set by the service, never by the client"}],"relations":[{"to":"Team","kind":"belongs to"},{"to":"User","kind":"assigned to"}]}],"concepts":[{"title":"Routes are thin, the service is thick","body":"API routes only parse input and shape the response. Every rule lives in packages/core: limits, permissions, side effects.","analogy":"Routes are the waiter: they take the order and bring the plate. The service is the kitchen.","file":"packages/core/src/tasks/service.ts"},{"title":"Slow things go on the queue","body":"If something talks to the outside world and the user does not need the result right now, it becomes a job.","analogy":"Like dropping a letter in a postbox instead of walking it to the recipient.","code":"await queue.add('task.assigned', { taskId: task.id })","lang":"ts"},{"title":"Optimistic UI","body":"The web app shows your change before the server confirms it, then quietly fixes things up if the server disagrees.","file":"apps/web/components/new-task-form.tsx"}],"quiz":[{"question":"You need to add a rule: “archived teams can’t create tasks”. Where does it go?","options":["apps/web/app/api/tasks/route.ts","packages/core/src/tasks/service.ts","apps/web/middleware.ts","The Prisma schema"],"answer":1,"explain":"Business rules belong in the service, so every caller gets them: API, worker and scripts."},{"question":"Why doesn’t creating a task wait for the email to send?","options":["Emails are sent by the browser","The email is queued and the worker sends it later","Emails are only sent on Pro plans"],"answer":1,"explain":"PR #482 moved emails onto the queue, which cut p95 from 1.8 s to 90 ms."},{"question":"What stops someone faking a Stripe ‘payment succeeded’ event?","options":["The auth middleware","Rate limiting","Webhook signature verification"],"answer":2,"explain":"Added in #475 after an audit. The middleware doesn’t run for Stripe, because Stripe has no session cookie."}],"glossary":[{"term":"Optimistic update","definition":"Showing a change in the UI before the server confirms it."},{"term":"Job","definition":"A unit of background work stored in Redis and run by the worker."},{"term":"Plan limit","definition":"The 50-open-task cap on free teams, enforced in billing/limits.ts."},{"term":"Idempotent","definition":"Safe to run twice: the second run changes nothing."}],"runbook":[{"label":"Install","command":"pnpm install"},{"label":"Start Postgres and Redis","command":"docker compose up -d db redis","note":"Needs Docker Desktop running."},{"label":"Run the app and the worker","command":"pnpm dev","note":"Web on :3000, worker logs in the same terminal."}],"walkthroughs":[{"id":"create-task-route","title":"Creating a task","file":"apps/web/app/api/tasks/route.ts:10-21","lang":"ts","why":"Every new task passes through this handler, so it shows what a route does and what it leaves to the service.","code":"export async function POST(req: Request) {\n  const session = await auth()\n  if (!session) {\n    return Response.json({ error: 'Sign in first' }, { status: 401 })\n  }\n  const userId = session.user.id\n\n  // Validate at the edge; the service trusts typed input only.\n  const input = CreateTask.parse(await req.json())\n  const task = await tasks.createTask(userId, input)\n  return Response.json(task, { status: 201 })\n}","steps":[{"lines":"11-14","note":"Stops a request that has no signed in user.","kind":"input","refs":{"node":"middleware"}},{"lines":"17-18","note":"Parses the body against the CreateTask schema, or fails with a 400.","why":"Checking shape at the edge means the service only ever sees typed input.","kind":"why","refs":{"flow":"create-task","step":3}},{"lines":"19","note":"Hands the work to the task service: limits, the insert and the email job live there.","kind":"what","refs":{"concept":0,"node":"service"}},{"lines":"20","note":"Answers 201 with the saved task.","kind":"output","refs":{"flow":"create-task","step":7}}],"takeaway":"The route checks who and what, then gets out of the way: the rules live in the service."}]}</script>
+<script type="application/json" id="explainer-data">{"$schema":"../references/data-schema.md","intros":{"flows":{"title":"What happens when you add a task?","lead":"Follow one task from the first click to the email your teammate receives."},"data":{"title":"Who owns a task?","lead":"A task belongs to a team. Select Task to see how the app records who is assigned to it."},"map":{"title":"Which parts do the work?","lead":"Start with the Tasks API. Select it to see where it sends the task."}},"meta":{"chapters":["flows","map","code","changes","tree","data","concepts","quiz","glossary","run"],"title":"Taskflow, explained","repo":"acme/taskflow","summary":"A team to-do app. Your new task appears right away. Your teammate gets the email a little later. Why the delay?","stack":["Next.js 15","TypeScript","Postgres","Prisma","BullMQ","Redis","Stripe"],"preset":"fullstack-web","generatedAt":"2026-10-25","commit":"9f3c2ab41e"},"layers":[{"id":"client","label":"Client","color":"blue"},{"id":"edge","label":"Edge \u0026 API","color":"green"},{"id":"domain","label":"Domain","color":"navy"},{"id":"infra","label":"Data \u0026 infra","color":"yellow"},{"id":"external","label":"Outside world","color":"pink"}],"nodes":[{"id":"user","label":"Team member","layer":"client","kind":"user","summary":"Someone using Taskflow in their browser.","files":[]},{"id":"web","label":"Web app","layer":"client","kind":"ui","tech":"Next.js App Router","summary":"Pages and React components. Server components fetch data; client components handle forms and optimistic updates.","files":["apps/web/app/","apps/web/components/"]},{"id":"middleware","label":"Auth middleware","layer":"edge","kind":"auth","tech":"Next middleware + JWT","summary":"Runs before every request. Reads the session cookie, rejects anonymous users, and puts the user id on the request.","files":["apps/web/middleware.ts"]},{"id":"api","label":"Tasks API","layer":"edge","kind":"api","tech":"Route handlers","summary":"Thin HTTP layer. Parses and validates input with Zod, then calls the task service. Never touches the database directly.","files":["apps/web/app/api/tasks/route.ts"]},{"id":"service","label":"Task service","layer":"domain","kind":"service","tech":"Plain TypeScript","summary":"All business rules live here: who can edit a task, what happens when it is completed, which events fire.","files":["packages/core/src/tasks/service.ts"]},{"id":"billing","label":"Billing service","layer":"domain","kind":"service","tech":"Stripe SDK","summary":"Checks plan limits (free teams get 50 open tasks) and syncs subscription state from Stripe webhooks.","files":["packages/core/src/billing/"]},{"id":"db","label":"Postgres","layer":"infra","kind":"db","tech":"Prisma ORM","summary":"The source of truth for teams, users and tasks.","files":["packages/db/prisma/schema.prisma"]},{"id":"queue","label":"Job queue","layer":"infra","kind":"queue","tech":"BullMQ on Redis","summary":"Holds slow work so requests stay fast. Each job is retried 5 times with backoff.","files":["packages/core/src/queue.ts"]},{"id":"worker","label":"Worker","layer":"infra","kind":"job","tech":"Node process","summary":"Pulls jobs off the queue: sends emails, fires customer webhooks, rolls up daily stats.","files":["apps/worker/src/index.ts"]},{"id":"email","label":"Email provider","layer":"external","kind":"external","tech":"Resend","summary":"Delivers notification emails.","files":["apps/worker/src/jobs/send-email.ts"]},{"id":"stripe","label":"Stripe","layer":"external","kind":"external","summary":"Payments and subscriptions.","files":["apps/web/app/api/stripe/webhook/route.ts"]}],"edges":[{"from":"user","to":"web","label":"clicks"},{"from":"web","to":"middleware","label":"fetch /api/*"},{"from":"middleware","to":"api","label":"user id"},{"from":"api","to":"service","label":"createTask()"},{"from":"service","to":"billing","label":"checkLimit()"},{"from":"service","to":"db","label":"insert","kind":"data"},{"from":"service","to":"queue","label":"enqueue","kind":"async"},{"from":"queue","to":"worker","label":"job","kind":"async"},{"from":"worker","to":"email","label":"send"},{"from":"stripe","to":"billing","label":"webhook","kind":"async"}],"flows":[{"id":"create-task","title":"Create a task","trigger":"User presses “Add task”","summary":"Watch for the step where the task is saved. Does the app wait for the email before it confirms the save?","steps":[{"from":"user","to":"web","label":"Types a title, presses Add","kind":"request","detail":"You assign “Send the invoice” to a teammate and press Add. The app shows the task before the server confirms it, a shortcut called an optimistic update.","file":"apps/web/components/new-task-form.tsx:24"},{"from":"web","to":"api","label":"POST /api/tasks","kind":"request","detail":"The browser sends the title, your teammate’s ID and your session cookie. If your session has expired, the server stops here and asks you to sign in again.","file":"apps/web/components/new-task-form.tsx:41","code":"await fetch('/api/tasks', {\n  method: 'POST',\n  body: JSON.stringify({ title, assigneeId }),\n})","lang":"ts","why":"Doing auth once in middleware means no route can forget to check it."},{"from":"api","to":"service","label":"Validates, calls createTask()","kind":"request","detail":"Zod rejects bad input with a 422 before any business logic runs.","file":"apps/web/app/api/tasks/route.ts:18","code":"const input = CreateTask.parse(await req.json())\nconst task = await tasks.createTask(userId, input)\nreturn Response.json(task, { status: 201 })","lang":"ts"},{"from":"service","to":"service","label":"Checks the plan limit","kind":"internal","detail":"Free teams can have 50 open tasks. Over the limit, billing.checkLimit() throws and the API answers 402.","file":"packages/core/src/billing/limits.ts:9"},{"from":"service","to":"db","label":"INSERT the task","kind":"data","detail":"Postgres saves “Send the invoice” and its history entry together. If either write fails, neither is saved.","file":"packages/core/src/tasks/service.ts:57"},{"from":"service","to":"queue","label":"Enqueue “task.assigned”","kind":"async","detail":"Only if someone else was assigned. The request does not wait for the email.","why":"Email providers can take seconds. Queuing keeps the click under 100 ms.","file":"packages/core/src/tasks/service.ts:71"},{"from":"api","to":"web","label":"201 Created","kind":"response","detail":"The app replaces the temporary task with the saved copy. Your teammate’s email can still be waiting in the queue.","file":"apps/web/app/api/tasks/route.ts:20"},{"from":"queue","to":"worker","label":"Worker sends the email","kind":"async","detail":"A worker picks up the job and sends the email. If delivery fails, the worker waits before trying again, and your task stays saved.","file":"apps/worker/src/index.ts:15"}]},{"id":"upgrade","title":"Upgrade to Pro","trigger":"Stripe sends a webhook","summary":"Payment happens on Stripe’s page. We only learn about it through a webhook.","steps":[{"from":"stripe","to":"billing","label":"checkout.session.completed","kind":"async","detail":"The webhook route checks the Stripe signature first, then hands the event to the billing service.","why":"Without the signature check, anyone could POST a fake ‘paid’ event.","file":"apps/web/app/api/stripe/webhook/route.ts:10"},{"from":"billing","to":"db","label":"Set team.plan = 'pro'","kind":"data","detail":"Idempotent: replaying the same event changes nothing.","file":"packages/core/src/billing/sync.ts:22"},{"from":"billing","to":"queue","label":"Enqueue welcome email","detail":"The plan is already active. The queue holds a separate request to send the welcome message.","kind":"async","file":"packages/core/src/billing/sync.ts:30"},{"from":"queue","to":"worker","label":"Worker takes the job","detail":"The worker reads the queued request. It can send the email without asking Stripe to process another payment.","kind":"async","file":"apps/worker/src/index.ts:15"},{"from":"worker","to":"email","label":"Send the welcome email","detail":"The provider handles delivery. A delayed welcome message alone tells you nothing about whether the plan changed.","kind":"request","file":"apps/worker/src/jobs/send-email.ts:8"}]}],"changes":[{"id":"pr-482","title":"Move task emails onto the queue","date":"2026-10-24","author":"claude-agent","authorType":"agent","ref":"#482","kind":"perf","what":"createTask() used to call Resend inline. Now it enqueues a job and the worker sends it.","why":"p95 for POST /api/tasks was 1.8 s because of email latency. It is now 90 ms.","risk":"Emails can arrive a few seconds late; retries may duplicate an email if the provider times out after sending.","nodes":["service","queue","worker"],"files":["packages/core/src/tasks/service.ts","apps/worker/src/jobs/send-email.ts"]},{"id":"pr-479","title":"Enforce the 50-task limit on the free plan","date":"2026-10-24","author":"maria","authorType":"human","ref":"#479","kind":"feat","what":"New billing.checkLimit() call before every insert, plus a 402 response and an upgrade banner.","why":"Pricing change agreed for Q4: free stays useful for small teams, heavy users upgrade.","nodes":["billing","service","api","web"],"files":["packages/core/src/billing/limits.ts"]},{"id":"pr-475","title":"Verify Stripe webhook signatures","date":"2026-10-23","author":"security-agent","authorType":"agent","ref":"#475","kind":"security","what":"The webhook route now rejects any request whose Stripe-Signature header does not verify.","why":"An audit found the endpoint trusted any POST. Anyone could have upgraded a team for free.","nodes":["stripe","billing"],"files":["apps/web/app/api/stripe/webhook/route.ts"]},{"id":"pr-471","title":"Split auth checks out of route handlers","date":"2026-10-22","author":"dev-agent-2","authorType":"agent","ref":"#471","kind":"refactor","what":"Twelve copies of the session check were replaced by one middleware.","why":"Two new routes had shipped without auth. One place to check means none can forget.","nodes":["middleware","api"],"files":["apps/web/middleware.ts"]}],"tree":[{"path":"apps/","note":"Things you can run"},{"path":"apps/web/","note":"The Next.js app: pages, components and API routes","key":true},{"path":"apps/web/app/api/","note":"HTTP endpoints. Thin: validate, then call packages/core"},{"path":"apps/web/middleware.ts","note":"Auth for every request"},{"path":"apps/worker/","note":"Background job runner (emails, webhooks, stats)"},{"path":"packages/","note":"Shared code, no HTTP in here"},{"path":"packages/core/","note":"Business rules. Start here to change behaviour","key":true},{"path":"packages/db/","note":"Prisma schema and migrations"}],"dataModel":[{"name":"Team","summary":"A workspace. Billing lives here.","fields":[{"name":"id","type":"uuid"},{"name":"name","type":"text"},{"name":"plan","type":"'free' | 'pro'","note":"Synced from Stripe"},{"name":"stripeCustomerId","type":"text?"}],"relations":[{"to":"User","kind":"has many"},{"to":"Task","kind":"has many"}]},{"name":"User","summary":"A team member. The teamId field connects this person to a workspace.","fields":[{"name":"id","type":"uuid"},{"name":"email","type":"text","note":"Unique"},{"name":"teamId","type":"uuid"}],"relations":[{"to":"Team","kind":"belongs to"}]},{"name":"Task","summary":"One item on the team’s list. It can stay unassigned until someone takes it.","fields":[{"name":"id","type":"uuid"},{"name":"title","type":"text"},{"name":"status","type":"'open' | 'done'"},{"name":"assigneeId","type":"uuid?","ref":"User","note":"Links to the assigned person. Empty for an unassigned task."},{"name":"completedAt","type":"timestamptz?","note":"Set by the service, never by the client"}],"relations":[{"to":"Team","kind":"belongs to"},{"to":"User","kind":"assigned to"}]}],"concepts":[{"title":"Routes are thin, the service is thick","body":"API routes only parse input and shape the response. Every rule lives in packages/core: limits, permissions, side effects.","analogy":"Routes are the waiter: they take the order and bring the plate. The service is the kitchen.","file":"packages/core/src/tasks/service.ts"},{"title":"Slow things go on the queue","body":"If something talks to the outside world and the user does not need the result right now, it becomes a job.","analogy":"Like dropping a letter in a postbox instead of walking it to the recipient.","code":"await queue.add('task.assigned', { taskId: task.id })","lang":"ts"},{"title":"Optimistic UI","body":"The web app shows your change before the server confirms it, then quietly fixes things up if the server disagrees.","file":"apps/web/components/new-task-form.tsx"}],"quiz":[{"question":"You need to add a rule: “archived teams can’t create tasks”. Where does it go?","options":["apps/web/app/api/tasks/route.ts","packages/core/src/tasks/service.ts","apps/web/middleware.ts","The Prisma schema"],"answer":1,"explain":"Business rules belong in the service, so every caller gets them: API, worker and scripts."},{"question":"Why doesn’t creating a task wait for the email to send?","options":["Emails are sent by the browser","The email is queued and the worker sends it later","Emails are only sent on Pro plans"],"answer":1,"explain":"PR #482 moved emails onto the queue, which cut p95 from 1.8 s to 90 ms."},{"question":"What stops someone faking a Stripe ‘payment succeeded’ event?","options":["The auth middleware","Rate limiting","Webhook signature verification"],"answer":2,"explain":"Added in #475 after an audit. The middleware doesn’t run for Stripe, because Stripe has no session cookie."}],"glossary":[{"term":"Optimistic update","definition":"Showing a change in the UI before the server confirms it."},{"term":"Job","definition":"A unit of background work stored in Redis and run by the worker."},{"term":"Plan limit","definition":"The 50-open-task cap on free teams, enforced in billing/limits.ts."},{"term":"Idempotent","definition":"Safe to run twice: the second run changes nothing."}],"runbook":[{"label":"Install","command":"pnpm install"},{"label":"Start Postgres and Redis","command":"docker compose up -d db redis","note":"Needs Docker Desktop running."},{"label":"Run the app and the worker","command":"pnpm dev","note":"Web on :3000, worker logs in the same terminal."}],"walkthroughs":[{"id":"create-task-route","title":"Creating a task","file":"apps/web/app/api/tasks/route.ts:10-21","lang":"ts","why":"Every new task passes through this handler, so it shows what a route does and what it leaves to the service.","code":"export async function POST(req: Request) {\n  const session = await auth()\n  if (!session) {\n    return Response.json({ error: 'Sign in first' }, { status: 401 })\n  }\n  const userId = session.user.id\n\n  // Validate at the edge; the service trusts typed input only.\n  const input = CreateTask.parse(await req.json())\n  const task = await tasks.createTask(userId, input)\n  return Response.json(task, { status: 201 })\n}","steps":[{"lines":"11-14","note":"Stops a request that has no signed in user.","kind":"input","refs":{"node":"middleware"}},{"lines":"17-18","note":"Parses the body against the CreateTask schema, or fails with a 400.","why":"Checking shape at the edge means the service only ever sees typed input.","kind":"why","refs":{"flow":"create-task","step":3}},{"lines":"19","note":"Hands the work to the task service: limits, the insert and the email job live there.","kind":"what","refs":{"concept":0,"node":"service"}},{"lines":"20","note":"Answers 201 with the saved task.","kind":"output","refs":{"flow":"create-task","step":7}}],"takeaway":"The route checks who and what, then gets out of the way: the rules live in the service."}]}</script>
 <script type="application/json" id="explainer-context">{"style":"clean","chapters":["flows","map","code","changes","tree","data","concepts","quiz","glossary","run"],"enums":{"models":["auto","fable-5.2","opus-5.5","sonnet-5.5","haiku-5.5"],"visualKinds":["layers","cycle","state","compare","hierarchy","beforeAfter","quadrant","funnel","venn"],"types":["repo","pr","change","proposal","migration","incident","concept"],"styles":["clean","playful"],"depth":["overview","standard","deep"],"audience":["newcomer","engineer","expert"],"codeWalkthrough":["auto","always","never"],"bundleFormat":"concept-explainer-bundle","bundleMaxBytes":10485760,"instructionsLimit":2000,"languagePattern":"^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$"}}</script>
 <script>
 (() => {
@@ -2766,6 +2779,11 @@ function designCredit() {
 // ---- sketch.js ----
 // Adapted from Galley src/sketch/pen.ts (aaca7d4), Apache-2.0.
 // Keep the seeded Fineliner geometry. The page supplies ink and selection via CSS.
+function sketchFrame(className) {
+  return s('svg', { class: className, viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+    s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' }));
+}
+
 const sketch = (() => {
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
   const subtract = (a, b) => [a[0] - b[0], a[1] - b[1]];
@@ -3238,9 +3256,7 @@ function mapPaintSelection(canvas, grid, svg, edges, selectedId) {
 
 function mapEmptyDetail() {
   return [h('div', { class: 'detail-main' },
-    h('p', { class: 'eyebrow quiet' }, 'Tip'),
-    h('h3', null, 'Pick any box above'),
-    h('p', null, 'You will see what it does, which files hold it, and who it talks to. Pick it again to clear.'))];
+    h('p', null, 'Select a component to see its role, files and connections.'))];
 }
 
 function mapRelationItem(edge, selfId, nodeIndex, select) {
@@ -3252,12 +3268,15 @@ function mapRelationItem(edge, selfId, nodeIndex, select) {
     edge.label && tag(edge.label));
 }
 
-function mapNodeDetail(data, node, nodeIndex, select) {
+function mapNodeDetail(data, node, nodeIndex, select, changedIds) {
   const layer = list(data.layers).find((l) => l.id === node.layer);
   const links = mapRelated(list(data.edges), node.id);
-  const flows = list(data.flows).filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
+  const chapters = list(data.meta.chapters);
+  const visibleFlows = !chapters.length || chapters.includes('flows') ? list(data.flows) : [];
+  const flows = visibleFlows.filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
   return [h('div', { class: 'detail-main' },
-    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
+    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind),
+      chNodeStatusTag(node), changedIds.has(node.id) && tag('Changed recently', 'tag-new')),
     h('h3', null, softBreaks(node.label)),
     h('p', null, softBreaks(text(node.summary, 'No summary yet.'))),
     node.tech && h('p', { class: 'detail-tech' }, softBreaks(node.tech)),
@@ -3275,36 +3294,45 @@ function mapEdgeShape(edge, grid, box) {
   if (!fromEl || !toEl) return null;
   const a = relativeRect(fromEl, box);
   const b = relativeRect(toEl, box);
-  const d = connectorPath(a, b);
+  // A long horizontal connection would run behind the middle column.
+  const across = Math.abs(a.cx - b.cx) > 1.5 * (a.right - a.left + MAP_GAP);
+  const d = across ? mapBypass(a, b, box.height - 10) : connectorPath(a, b);
   const key = `${edge.from}→${edge.to}`;
   const mid = { x: (a.cx + b.cx) / 2, y: (a.cy + b.cy) / 2 };
   // No label when the boxes almost touch: it would sit on top of them.
   const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
   return s('g', { 'data-edge': key },
     s('path', { class: `edge${edge.kind === 'async' ? ' is-async' : ''}`, d, 'marker-end': 'url(#map-arrow)' }),
-    edge.label && gap > 36 && (gap <= 80 || Math.abs(a.right - b.right) >= 1) && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
+    !across && edge.label && gap > 36 && gap <= 80 && edge.label.length * 6.5 < gap && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
 }
 
-function mapLegend(nodes, changedIds) {
+function mapBypass(a, b, lane) {
+  const forward = b.cx > a.cx;
+  const start = forward ? a.right : a.left;
+  const end = forward ? b.left : b.right;
+  const shift = forward ? 16 : -16;
+  return `M${start},${a.cy} H${start + shift} V${lane} H${end - shift} V${b.cy} H${end}`;
+}
+
+function mapLegend(nodes) {
   return h('div', { class: 'map-legend' },
     h('span', null, h('i'), 'Calls / reads'),
     h('span', null, h('i', { class: 'dash' }), 'Async / events'),
-    chStatusLegend(nodes),
-    changedIds.size > 0 && h('span', null, h('span', { class: 'tag tag-new' }, 'New'), 'Changed recently'));
+    chStatusLegend(nodes));
 }
 
 // As many layer columns as fit at MAP_MIN_COL each; the rest wrap onto the
 // next row, so the map never scrolls sideways.
 function mapFitColumns(canvas, layerCount) {
   const width = canvas.parentElement ? canvas.parentElement.clientWidth : 0;
-  const fit = Math.max(1, Math.min(layerCount, Math.floor((width + MAP_GAP) / (MAP_MIN_COL + MAP_GAP))));
+  const fit = Math.max(1, Math.min(layerCount, Math.floor((width - 22 + MAP_GAP) / (MAP_MIN_COL + MAP_GAP))));
   if (canvas.style.getPropertyValue('--fit-cols') !== String(fit)) canvas.style.setProperty('--fit-cols', String(fit));
 }
 
-function mapParts(layers, nodes, changedIds, onSelect) {
+function mapParts(layers, nodes, onSelect) {
   const cols = `--cols:${Math.max(layers.length, 1)}`;
   const svg = s('svg', { class: 'map-edges', 'aria-hidden': 'true' });
-  const grid = h('div', { class: 'map-grid', style: cols }, layers.map((layer) => mapColumn(layer, nodes, changedIds, onSelect)));
+  const grid = h('div', { class: 'map-grid', style: cols }, layers.map((layer) => mapColumn(layer, nodes, onSelect)));
   const canvas = h('div', { class: 'map-canvas', style: cols }, svg, grid);
   const detail = h('aside', { class: 'map-detail panel', 'aria-live': 'polite' });
   return { svg, grid, canvas, detail };
@@ -3327,7 +3355,7 @@ function renderMap(data, mount) {
   const [layers, nodes, edges] = [list(data.layers), list(data.nodes), list(data.edges)];
   const nodeIndex = byId(nodes);
   const changedIds = new Set(list(data.changes).flatMap((change) => list(change.nodes)));
-  const { svg, grid, canvas, detail } = mapParts(layers, nodes, changedIds, (id) => select(id));
+  const { svg, grid, canvas, detail } = mapParts(layers, nodes, (id) => select(id));
   let selectedId = null;
 
   function select(id) {
@@ -3336,7 +3364,7 @@ function renderMap(data, mount) {
   }
 
   const paintSelection = () => mapPaintSelection(canvas, grid, svg, edges, selectedId);
-  const renderDetail = () => fill(detail, ...(selectedId ? mapNodeDetail(data, nodeIndex.get(selectedId), nodeIndex, select) : mapEmptyDetail()));
+  const renderDetail = () => fill(detail, ...(selectedId ? mapNodeDetail(data, nodeIndex.get(selectedId), nodeIndex, select, changedIds) : mapEmptyDetail()));
 
   function setSelected(id) {
     selectedId = id;
@@ -3356,11 +3384,12 @@ function renderMap(data, mount) {
     selectedId = null;
     renderDetail();
     if (enabled) canvas.dataset.changes = 'on'; else delete canvas.dataset.changes;
-    if (enabled) showChanges(); else paintSelection();
+    paintSelection();
+    if (enabled) showChanges();
   });
 
   renderDetail();
-  mount.append(h('div', { class: 'map-shell' }, h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas)), detail), mapLegend(nodes, changedIds));
+  mount.append(h('div', { class: 'map-shell' }, h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas)), detail), mapLegend(nodes));
   const redraw = () => window.requestAnimationFrame(() => { mapFitColumns(canvas, layers.length); drawEdges(); });
   new ResizeObserver(redraw).observe(canvas.parentElement || canvas);
   if (document.fonts) document.fonts.ready.then(redraw);
@@ -3374,22 +3403,20 @@ function renderMap(data, mount) {
   };
 }
 
-const MAP_MIN_COL = 150;
-const MAP_GAP = 40;
+const MAP_MIN_COL = 136;
+const MAP_GAP = 52;
 
-function mapColumn(layer, nodes, changedIds, onSelect) {
+function mapColumn(layer, nodes, onSelect) {
   const layerNodes = nodes.filter((node) => node.layer === layer.id);
   return h('div', { class: 'map-col', style: layerStyle(layer.color) },
     h('div', { class: 'map-col-head' }, truncatable(h('span', { class: 'map-col-name' }, softBreaks(layer.label)), layer.label)),
     layerNodes.map((node) => h('button', {
       class: 'node', type: 'button', 'data-node': node.id, 'aria-pressed': 'false', onclick: () => onSelect(node.id), ...chNodeStatusAttrs(node),
     },
-    changedIds.has(node.id) && h('span', { class: 'node-badge tag tag-new' }, 'New'),
     chNodeStatus(node),
-    s('svg', { class: 'node-frame', viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-      s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' })),
+    sketchFrame('node-frame'),
     h('span', { class: 'node-icon' }, sketchIcon(node.kind)),
-    h('span', { class: 'node-text' }, h('span', { class: 'node-label' }, softBreaks(node.label)), node.tech && truncatable(h('span', { class: 'node-tech' }, softBreaks(node.tech)), node.tech)))));
+    h('span', { class: 'node-label' }, softBreaks(node.label)))));
 }
 
 function relativeRect(el, box) {
@@ -3399,16 +3426,15 @@ function relativeRect(el, box) {
   return { left, top, right: left + r.width, bottom: top + r.height, cx: left + r.width / 2, cy: top + r.height / 2 };
 }
 
-// Route across the wider gap between the two boxes, so a line never runs
-// along a box edge when boxes sit diagonally close.
+// Across columns, keep the bend in the gutter even when the rows are far apart.
 function connectorPath(a, b) {
   const gapX = Math.max(b.left - a.right, a.left - b.right);
   const gapY = Math.max(b.top - a.bottom, a.top - b.bottom);
-  const horizontal = gapX >= gapY;
-  if (horizontal) {
+  if (gapX > 0) {
     const forward = b.cx > a.cx;
     const x1 = forward ? a.right : a.left;
     const x2 = forward ? b.left - 4 : b.right + 4;
+    if (gapY > gapX) return `M${x1},${a.cy} H${(x1 + x2) / 2} V${b.cy} L${x2},${b.cy}`;
     const bend = (x2 - x1) / 2;
     return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 - bend},${b.cy} ${x2},${b.cy}`;
   }
@@ -3514,12 +3540,13 @@ function renderModels(data, mount) {
   function drawEdges() {
     const box = canvas.getBoundingClientRect();
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    fill(svg, s('defs', null), edges.map((edge) => relationShape(edge, grid, box)).filter(Boolean));
+    fill(svg, s('defs', null, arrowMarker('relation-tip', 'is-rest')), edges.map((edge) => relationShape(edge, grid, box)).filter(Boolean));
     paint();
   }
 
   if (!models.length) return null;
-  mount.append(h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas)), detail);
+  mount.append(h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas),
+    h('p', { class: 'er-legend' }, 'PK = Primary key. FK = Foreign key. Select a table to see all its fields.')), detail);
   select(selected);
   const redraw = () => window.requestAnimationFrame(drawEdges);
   new ResizeObserver(redraw).observe(canvas);
@@ -3551,11 +3578,14 @@ function paintEntities(canvas, grid, svg, edges, selected) {
 
 function entityRelation(model, edge, pick) {
   const other = edge.from === model.name ? edge.to : edge.from;
-  const [a, b] = edge.from === model.name ? edge.ends : [...edge.ends].reverse();
-  return h('li', null,
-    tag(`${a || '?'} : ${b || '?'}`),
-    h('span', null, softBreaks(`${model.name} ${edge.from === model.name ? edge.kind : 'is linked from'} `)),
-    h('button', { class: 'link', type: 'button', onclick: () => pick(other) }, softBreaks(other)));
+  const forward = edge.from === model.name;
+  const [a, b] = forward ? edge.ends : [...edge.ends].reverse();
+  const reverse = list(model.relations).find((relation) => relation.to === other);
+  const verb = forward ? edge.kind : reverse && reverse.kind;
+  const link = h('button', { class: 'link', type: 'button', onclick: () => pick(other) }, softBreaks(other));
+  return h('li', null, a && b && tag(`${a} : ${b}`),
+    verb ? [h('span', null, softBreaks(`${model.name} ${verb} `)), link]
+      : [link, h('span', null, softBreaks(` ${edge.kind} ${model.name}`))]);
 }
 
 // The detail panel: fields as a table, then the relationships.
@@ -3564,7 +3594,7 @@ function entityDetail(model, edges, modelNames, pick) {
   const rels = edges.filter((e) => e.from === model.name || e.to === model.name);
   return [
     h('div', { class: 'er-detail-head' },
-      h('h3', null, h('span', { class: 'detail-icon' }, icon('db')), h('span', null, softBreaks(model.name))),
+      h('h3', null, h('span', { class: 'detail-icon' }, sketchIcon('db')), h('span', null, softBreaks(model.name))),
       model.summary && h('p', null, softBreaks(model.summary))),
     h('div', { class: 'er-fields', role: 'table', 'aria-label': `${model.name} fields` },
       h('div', { class: 'er-row er-row-head', role: 'row' },
@@ -3580,19 +3610,22 @@ function entityBox(model, index, modelNames, onSelect) {
   // Zig-zag: each box spans two tracks and steps one track right, alternating rows.
   const row = index % 2;
   const col = index + 1;
-  const keys = list(model.fields).filter((f) => {
-    const b = fieldBadges(f, modelNames);
-    return b.isPk || b.isFk;
-  }).slice(0, 4);
+  const fields = list(model.fields);
+  const preview = fields.slice(0, 5);
   return h('button', {
     class: 'entity', type: 'button', 'data-entity': model.name, 'aria-pressed': 'false',
     style: `grid-column:${col} / span 2;grid-row:${row + 1}`, onclick: onSelect,
   },
-  h('span', { class: 'entity-head' }, h('span', { class: 'node-icon' }, icon('db')), h('span', { class: 'entity-name' }, softBreaks(model.name)), h('span', { class: 'entity-count' }, `${list(model.fields).length} fields`)),
-  keys.length > 0 && h('span', { class: 'entity-keys' }, keys.map((f) => {
-    const b = fieldBadges(f, modelNames);
-    return h('span', { class: 'entity-key' }, h('span', { class: `key-badge ${b.isPk ? 'is-pk' : 'is-fk'}` }, b.isPk ? 'PK' : 'FK'), h('span', null, softBreaks(f.name)));
-  })));
+  sketchFrame('entity-frame'),
+  h('span', { class: 'entity-head' }, h('span', { class: 'node-icon' }, sketchIcon('db')),
+    h('span', { class: 'entity-name' }, softBreaks(model.name)),
+    h('span', { class: 'entity-count' }, plural(fields.length, 'field'))),
+  preview.length > 0 && h('span', { class: 'entity-keys' }, preview.map((field) => {
+    const { isPk, isFk } = fieldBadges(field, modelNames);
+    return h('span', { class: 'entity-key' }, h('span', null, softBreaks(field.name)),
+      isPk && h('span', { class: 'key-badge is-pk' }, 'PK'),
+      isFk && h('span', { class: 'key-badge is-fk' }, 'FK'));
+  }), fields.length > preview.length && h('span', { class: 'entity-count' }, `+${fields.length - preview.length} more`)));
 }
 
 function fieldRow(field, modelNames, select) {
@@ -3613,21 +3646,25 @@ function relationShape(edge, grid, box) {
   if (!fromEl || !toEl) return null;
   const a = relativeRect(fromEl, box);
   const b = relativeRect(toEl, box);
-  const d = connectorPath(a, b);
-  const nums = d.match(/-?\d+(\.\d+)?/g).map(Number);
-  const [x1, y1] = nums;
-  const [x2, y2] = nums.slice(-2);
-  const nudge = (x, y, tx, ty) => {
-    const len = Math.hypot(tx - x, ty - y) || 1;
-    return { x: x + ((tx - x) / len) * 18 + 8, y: y + ((ty - y) / len) * 18 - 4 };
-  };
-  const startLabel = nudge(x1, y1, x2, y2);
-  const endLabel = nudge(x2, y2, x1, y1);
+  const vertical = Math.abs(a.cy - b.cy) > (a.bottom - a.top + b.bottom - b.top) / 2;
+  const stacked = Math.abs(a.cx - b.cx) < 1;
+  const bypass = stacked && Math.max(b.top - a.bottom, a.top - b.bottom) > 90;
+  const start = vertical ? [a.cx, a.cy < b.cy ? a.bottom : a.top] : [a.cx < b.cx ? a.right : a.left, a.cy];
+  const end = vertical ? [b.cx, a.cy < b.cy ? b.top : b.bottom] : [a.cx < b.cx ? b.left : b.right, b.cy];
+  // Offset diagonal endpoints so two links into the same entity stay distinct.
+  if (vertical && !stacked) {
+    const direction = Math.sign(b.cx - a.cx);
+    start[0] += direction * (a.right - a.left) / 4;
+    end[0] -= direction * (b.right - b.left) / 4;
+  }
+  const x = (start[0] + end[0]) / 2;
+  const y = (start[1] + end[1]) / 2;
+  const d = bypass ? connectorPath(a, b) : sketch.line(start, end);
+  const room = vertical ? 120 : Math.abs(end[0] - start[0]) - 20;
   return s('g', { 'data-edge': `${edge.from}→${edge.to}` },
-    s('path', { class: 'edge', d }),
-    s('text', { class: 'er-card', x: startLabel.x, y: startLabel.y, 'text-anchor': 'middle' }, edge.ends[0]),
-    s('text', { class: 'er-card', x: endLabel.x, y: endLabel.y, 'text-anchor': 'middle' }, edge.ends[1]),
-    s('text', { class: 'edge-label', x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 8, 'text-anchor': 'middle' }, edge.kind));
+    s('path', { class: 'edge', d, 'marker-end': 'url(#relation-tip)' }),
+    !bypass && room > 50 && s('text', { class: 'er-card', x, y: y + 4, 'text-anchor': 'middle' },
+      truncate(edge.kind, Math.floor(room / 7))));
 }
 
 // ---- flow.js ----
@@ -4131,8 +4168,11 @@ function renderConcepts(data, mount) {
 const QUIZ_TRIES = 2;
 const PATHISH = /^[^\s]*[/\\][^\s]*$|^[\w.-]+\.(?:[a-z]{1,5})(?::\d+)?$|\(\)|=>|::/i;
 
-function quizStoreKey(meta) {
-  return `concept-explainer:quiz:${text(meta && meta.repo, meta && meta.title)}:${text(meta && meta.commit, '')}`;
+function quizStoreKey(meta, questions) {
+  // A changed option order makes stored answer indices meaningless.
+  let revision = 0;
+  for (const char of JSON.stringify(questions)) revision = (Math.imul(31, revision) + char.codePointAt(0)) >>> 0;
+  return `concept-explainer:quiz:${text(meta && meta.repo, meta && meta.title)}:${text(meta && meta.commit, '')}:${revision}`;
 }
 
 function loadQuiz(key, count) {
@@ -4330,7 +4370,7 @@ function quizCelebrate(card, answer) {
 function renderQuiz(data, mount) {
   const questions = list(data.quiz);
   if (!questions.length) return null;
-  const key = quizStoreKey(data.meta);
+  const key = quizStoreKey(data.meta, questions);
   let state = loadQuiz(key, questions.length) || { index: 0, answers: [] };
   const card = h('article', { class: 'panel quiz-card' });
   const persist = () => writeStore(key, JSON.stringify({ index: state.index, answers: state.answers }));
@@ -6292,7 +6332,7 @@ function chWalkthroughLink(data, fileRef) {
   return href ? h('a', { class: 'link ch-walk-link', href }, 'Walk through this code') : null;
 }
 
-function chCodeRefs(refs, data) {
+function chCodeRefs(refs, data, chapters) {
   if (!refs || typeof refs !== 'object') return null;
   const nodes = byId(data.nodes);
   const flow = list(data.flows).find((f) => f && f.id === refs.flow);
@@ -6303,7 +6343,7 @@ function chCodeRefs(refs, data) {
       `${text(flow.title, flow.id)}${Number.isInteger(refs.step) ? `, step ${refs.step}` : ''}`],
     concept && ['Key idea', `#concepts/${refs.concept}`, text(concept.title)],
     typeof refs.glossary === 'string' && refs.glossary && ['Term', `#glossary/${linkPart(refs.glossary)}`, refs.glossary],
-  ].filter(Boolean);
+  ].filter(Boolean).filter(([, href]) => !chapters || chapters.some((chapter) => chapter.key === href.slice(1).split('/')[0]));
   if (!items.length) return null;
   return h('ul', { class: 'ch-code-refs', 'aria-label': 'See also' }, items.map(([label, href, name]) => h('li', null,
     h('span', { class: 'detail-label' }, label), h('a', { class: 'link', href }, softBreaks(name)))));
@@ -6353,7 +6393,7 @@ function chCodePaintRows(panel, rows, step) {
 }
 
 /** The annotation card for one step: lines, note, why, links, progress and controls. */
-function chCodeStepCard(walk, index, data, go) {
+function chCodeStepCard(walk, index, data, go, chapters) {
   const steps = list(walk.steps);
   const step = steps[index];
   const lines = chCodeLines(step.lines);
@@ -6364,7 +6404,7 @@ function chCodeStepCard(walk, index, data, go) {
     h('p', { class: 'ch-code-lines' }, lines ? (lines.from === lines.to ? `Line ${lines.from}` : `Lines ${lines.from} to ${lines.to}`) : text(step.lines)),
     h('p', { class: 'ch-code-note' }, softBreaks(text(step.note))),
     text(step.why) && h('div', { class: 'why' }, h('p', { class: 'eyebrow quiet' }, 'Why it is written this way'), h('p', null, softBreaks(step.why))),
-    chCodeRefs(step.refs, data),
+    chCodeRefs(step.refs, data, chapters),
     h('div', { class: 'step-controls' },
       chCodeDots(steps.length, index, go),
       h('button', { class: 'btn', type: 'button', disabled: index === 0, onclick: () => go(index - 1) }, 'Back'),
@@ -6453,7 +6493,7 @@ function chCodeStickyCard(card) {
  * @param {HTMLElement} mount the chapter body
  * @returns {{ open: (parts: string[]) => Element|null }|null}
  */
-function chRenderCode(data, mount) {
+function chRenderCode(data, mount, context = {}) {
   const walks = list(data.walkthroughs).filter((w) => w && typeof w === 'object' && text(w.code) && list(w.steps).length);
   if (!walks.length) {
     mount.append(h('p', { class: 'empty' }, 'No code walkthroughs in this explainer.'));
@@ -6470,7 +6510,7 @@ function chRenderCode(data, mount) {
   function render(direction = 0) {
     chCodeRefill(card, state.done
       ? chCodeDoneCard(walkOf(), rows.length, { replay: () => go(0), next: state.walk + 1 < walks.length ? () => pickWalk(state.walk + 1) : null })
-      : chCodeStepCard(walkOf(), state.step, data, go));
+      : chCodeStepCard(walkOf(), state.step, data, go, context.chapters));
     chCodePaintRows(panel, rows, state.done ? null : steps()[state.step]);
     if (direction) slideIn(card.firstElementChild, direction);
   }
@@ -7542,7 +7582,7 @@ function wireInstructionsCount(instructions) {
 // Without the server, the page shows the config set commands to copy.
 function showConfigCommands(commands, status, changed, values) {
   const lines = changed.map((key) => `${CLI_NAME} config set ${key} ${commandValue(key, values[key])}`);
-  status.textContent = `This page cannot write files. Run ${lines.length === 1 ? 'this command' : 'these commands'}, or download config.json.`;
+  status.textContent = `This page cannot write files. Run ${lines.length === 1 ? 'this command' : 'these commands'}, or download your changes.`;
   fill(commands,
     h('ul', { class: 'command-list' }, lines.map((line) => h('li', null, h('code', null, line), copyButton(() => line)))),
     lines.length > 1 && copyButton(() => lines.join('\n'), 'Copy all'));
@@ -7570,7 +7610,13 @@ function saveConfig(context, { submit, status }, changed, values, onSaved) {
   });
 }
 
-function defaultsGroup(context, initialConfig) {
+function configDownload(full, saved, values) {
+  if (full) return { ...full, ...values };
+  return Object.fromEntries(Object.entries(values).filter(([key, value]) =>
+    JSON.stringify(value) !== JSON.stringify(saved[key])));
+}
+
+function defaultsGroup(context, initialConfig, full = null) {
   let saved = normalizeDefaults(initialConfig);
   const serve = context && context.serve && typeof context.serve.token === 'string' ? context.serve : null;
   const status = h('p', { class: 'settings-status', role: 'status', 'aria-live': 'polite' });
@@ -7579,12 +7625,21 @@ function defaultsGroup(context, initialConfig) {
   const current = () => ({ ...saved, ...Object.fromEntries(Object.keys(CONFIG_FIELDS).map((key) => [key, fields[key].control.read()])) });
   const submit = h('button', { class: 'btn primary', type: 'submit' }, serve ? 'Save' : 'Show the commands');
   if (serve) needsServer(submit);
+  function download() {
+    const values = current();
+    const bad = markInvalid(fields, values);
+    if (bad) { status.textContent = 'Fix the marked fields first.'; bad.focus(); return; }
+    const config = configDownload(full, saved, values);
+    if (!Object.keys(config).length) { status.textContent = 'No changes to download.'; return; }
+    downloadBlob(full ? 'config.json' : 'config-changes.json', `${JSON.stringify(config, null, 2)}\n`);
+    if (!full) status.textContent = 'Merge these edits into your existing config.json.';
+  }
   const form = h('form', { class: 'settings-form', novalidate: true }, Object.values(fields).map((f) => f.el),
     h('p', { class: 'setting-hint' }, 'Chapters per type are set from the command line: ',
       h('code', null, `${CLI_NAME} config set chapters '{"repo":{"quiz":false}}'`)),
     h('div', { class: 'settings-actions' },
       submit,
-      h('button', { class: 'btn', type: 'button', onclick: () => downloadBlob('config.json', `${JSON.stringify(current(), null, 2)}\n`) }, icon('download'), 'Download config.json'),
+      h('button', { class: 'btn', type: 'button', onclick: download }, icon('download'), full ? 'Download config.json' : 'Download changes'),
       status),
     commands);
   wireInstructionsCount(fields.instructions.control.el);
@@ -7596,7 +7651,7 @@ function defaultsGroup(context, initialConfig) {
     if (bad) { status.textContent = 'Fix the marked fields first.'; bad.focus(); return; }
     const changed = Object.keys(values).filter((key) => JSON.stringify(values[key]) !== JSON.stringify(saved[key]));
     if (!changed.length) { status.textContent = 'Nothing changed.'; fill(commands); return; }
-    if (serve) saveConfig(context, { submit, status }, changed, values, (config) => { saved = normalizeDefaults(config); });
+    if (serve) saveConfig(context, { submit, status }, changed, values, (config) => { saved = normalizeDefaults(config); full = config; });
     else showConfigCommands(commands, status, changed, values);
   });
 
@@ -7615,7 +7670,7 @@ function defaultsSlot(context, config) {
   const serve = context && context.serve && typeof context.serve.token === 'string' ? context.serve : null;
   if (serve) {
     serveFetch(context, serveApi(context, 'config'))
-      .then(({ json }) => { if (json && json.config) fill(slot, defaultsGroup(context, json.config)); })
+      .then(({ json }) => { if (json && json.config) fill(slot, defaultsGroup(context, json.config, json.config)); })
       .catch(() => { /* keep the embedded values; Save reports any server problem */ });
   }
   return slot;
@@ -8208,7 +8263,7 @@ const CHAPTERS = [
   { key: 'code', nav: 'Code walkthrough', title: 'The code, line by line', lead: 'The few lines that carry the idea, one step at a time. Each step says what the lines do and why.', count: (d) => list(d.walkthroughs).length, unit: ['walkthrough', 'walkthroughs'], has: (d) => list(d.walkthroughs).length > 0, render: chRenderCode },
   { key: 'changes', nav: 'Changes', title: 'What changed, and why', lead: 'Recent merges from people and agents, each with its reason. Show them on the map to see which parts moved.', count: (d) => list(d.changes).length, unit: ['change', 'changes'], has: (d) => list(d.changes).length > 0, render: renderChanges },
   { key: 'tree', nav: 'Where things live', title: 'Where things live', lead: 'The folders worth knowing. Key ones are where most changes happen.', count: (d) => list(d.tree).length, unit: ['path', 'paths'], has: (d) => list(d.tree).length > 0, render: renderTree },
-  { key: 'data', nav: 'Data model', title: 'The data', lead: 'What the system stores and how the pieces relate.', count: (d) => list(d.dataModel).length, unit: ['entity', 'entities'], has: (d) => list(d.dataModel).length > 0, render: renderModels },
+  { key: 'data', nav: 'Data model', title: 'How the data fits together', lead: 'Follow the arrows between tables. Select a table to inspect its fields and relationships.', count: (d) => list(d.dataModel).length, unit: ['entity', 'entities'], has: (d) => list(d.dataModel).length > 0, render: renderModels },
   { key: 'concepts', nav: 'Key ideas', title: 'Key ideas', lead: 'Start with the example. Select a part to see what it does.', count: (d) => list(d.concepts).length, unit: ['idea', 'ideas'], has: (d) => list(d.concepts).length > 0, render: renderConcepts },
   { key: 'quiz', nav: 'Check yourself', title: 'Check yourself', lead: 'A few quick questions. If you can answer these, you can find your way around.', count: (d) => list(d.quiz).length, unit: ['question', 'questions'], has: (d) => list(d.quiz).length > 0, render: renderQuiz },
   { key: 'glossary', nav: 'Glossary', title: 'Glossary', lead: 'Look up a term from the lesson.', count: (d) => list(d.glossary).length, unit: ['term', 'terms'], has: (d) => list(d.glossary).length > 0, render: renderGlossary },
@@ -8316,11 +8371,11 @@ function buildShell(data, chapters, context, registry) {
 
   const barView = h('span', { class: 'bar-view' });
   const library = safeHref(context.libraryHref);
-  const menuButton = h('button', { class: 'btn menu-button', type: 'button', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
-    h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), 'Menu');
+  const menuButton = h('button', { class: 'btn menu-button', type: 'button', 'aria-label': 'Menu', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
+    h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), h('span', { class: 'menu-label' }, 'Menu'));
   const top = h('header', { class: 'top' }, h('div', { class: 'bar' },
     h('a', { class: 'brand', href: '#overview', 'aria-label': 'Overview' }, brandMark(),
-      h('span', { class: 'bar-names' }, truncatable(h('span', { class: 'name' }, softBreaks(meta.title)), meta.title), barView)),
+      barView),
     h('div', { class: 'bar-actions' },
       library && h('a', { class: 'btn bar-library', href: library }, 'Library'),
       quickTheme(registry),
@@ -8395,7 +8450,7 @@ function createRouter(views, shell, chapters, viewed, meta) {
   function show(view) {
     views.forEach((v) => { v.section.hidden = v !== view; });
     setNavCurrent(shell.links, view.key);
-    shell.barView.textContent = view.nav;
+    shell.barView.textContent = view.key === 'overview' ? 'Concept Explainer' : view.nav;
     document.title = view.key === 'overview' ? `${meta.title} · Concept Explainer` : `${view.title} · ${meta.title}`;
     if (view.key !== 'overview') viewed.add(view.key);
     paintProgress();

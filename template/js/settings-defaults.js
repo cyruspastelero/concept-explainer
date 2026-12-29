@@ -221,7 +221,7 @@ function wireInstructionsCount(instructions) {
 // Without the server, the page shows the config set commands to copy.
 function showConfigCommands(commands, status, changed, values) {
   const lines = changed.map((key) => `${CLI_NAME} config set ${key} ${commandValue(key, values[key])}`);
-  status.textContent = `This page cannot write files. Run ${lines.length === 1 ? 'this command' : 'these commands'}, or download config.json.`;
+  status.textContent = `This page cannot write files. Run ${lines.length === 1 ? 'this command' : 'these commands'}, or download your changes.`;
   fill(commands,
     h('ul', { class: 'command-list' }, lines.map((line) => h('li', null, h('code', null, line), copyButton(() => line)))),
     lines.length > 1 && copyButton(() => lines.join('\n'), 'Copy all'));
@@ -249,7 +249,13 @@ function saveConfig(context, { submit, status }, changed, values, onSaved) {
   });
 }
 
-function defaultsGroup(context, initialConfig) {
+function configDownload(full, saved, values) {
+  if (full) return { ...full, ...values };
+  return Object.fromEntries(Object.entries(values).filter(([key, value]) =>
+    JSON.stringify(value) !== JSON.stringify(saved[key])));
+}
+
+function defaultsGroup(context, initialConfig, full = null) {
   let saved = normalizeDefaults(initialConfig);
   const serve = context && context.serve && typeof context.serve.token === 'string' ? context.serve : null;
   const status = h('p', { class: 'settings-status', role: 'status', 'aria-live': 'polite' });
@@ -258,12 +264,21 @@ function defaultsGroup(context, initialConfig) {
   const current = () => ({ ...saved, ...Object.fromEntries(Object.keys(CONFIG_FIELDS).map((key) => [key, fields[key].control.read()])) });
   const submit = h('button', { class: 'btn primary', type: 'submit' }, serve ? 'Save' : 'Show the commands');
   if (serve) needsServer(submit);
+  function download() {
+    const values = current();
+    const bad = markInvalid(fields, values);
+    if (bad) { status.textContent = 'Fix the marked fields first.'; bad.focus(); return; }
+    const config = configDownload(full, saved, values);
+    if (!Object.keys(config).length) { status.textContent = 'No changes to download.'; return; }
+    downloadBlob(full ? 'config.json' : 'config-changes.json', `${JSON.stringify(config, null, 2)}\n`);
+    if (!full) status.textContent = 'Merge these edits into your existing config.json.';
+  }
   const form = h('form', { class: 'settings-form', novalidate: true }, Object.values(fields).map((f) => f.el),
     h('p', { class: 'setting-hint' }, 'Chapters per type are set from the command line: ',
       h('code', null, `${CLI_NAME} config set chapters '{"repo":{"quiz":false}}'`)),
     h('div', { class: 'settings-actions' },
       submit,
-      h('button', { class: 'btn', type: 'button', onclick: () => downloadBlob('config.json', `${JSON.stringify(current(), null, 2)}\n`) }, icon('download'), 'Download config.json'),
+      h('button', { class: 'btn', type: 'button', onclick: download }, icon('download'), full ? 'Download config.json' : 'Download changes'),
       status),
     commands);
   wireInstructionsCount(fields.instructions.control.el);
@@ -275,7 +290,7 @@ function defaultsGroup(context, initialConfig) {
     if (bad) { status.textContent = 'Fix the marked fields first.'; bad.focus(); return; }
     const changed = Object.keys(values).filter((key) => JSON.stringify(values[key]) !== JSON.stringify(saved[key]));
     if (!changed.length) { status.textContent = 'Nothing changed.'; fill(commands); return; }
-    if (serve) saveConfig(context, { submit, status }, changed, values, (config) => { saved = normalizeDefaults(config); });
+    if (serve) saveConfig(context, { submit, status }, changed, values, (config) => { saved = normalizeDefaults(config); full = config; });
     else showConfigCommands(commands, status, changed, values);
   });
 
@@ -294,7 +309,7 @@ function defaultsSlot(context, config) {
   const serve = context && context.serve && typeof context.serve.token === 'string' ? context.serve : null;
   if (serve) {
     serveFetch(context, serveApi(context, 'config'))
-      .then(({ json }) => { if (json && json.config) fill(slot, defaultsGroup(context, json.config)); })
+      .then(({ json }) => { if (json && json.config) fill(slot, defaultsGroup(context, json.config, json.config)); })
       .catch(() => { /* keep the embedded values; Save reports any server problem */ });
   }
   return slot;

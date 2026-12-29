@@ -5,6 +5,10 @@
       "title": "What happens when you add a task?",
       "lead": "Follow one task from the first click to the email your teammate receives."
     },
+    "data": {
+      "title": "Who owns a task?",
+      "lead": "A task belongs to a team. Select Task to see how the app records who is assigned to it."
+    },
     "map": {
       "title": "Which parts do the work?",
       "lead": "Start with the Tasks API. Select it to see where it sends the task."
@@ -337,20 +341,23 @@
           "from": "billing",
           "to": "queue",
           "label": "Enqueue welcome email",
+          "detail": "The plan is already active. The queue holds a separate request to send the welcome message.",
           "kind": "async",
           "file": "packages/core/src/billing/sync.ts:30"
         },
         {
           "from": "queue",
           "to": "worker",
-          "label": "Job runs",
+          "label": "Worker takes the job",
+          "detail": "The worker reads the queued request. It can send the email without asking Stripe to process another payment.",
           "kind": "async",
           "file": "apps/worker/src/index.ts:15"
         },
         {
           "from": "worker",
           "to": "email",
-          "label": "“Welcome to Pro”",
+          "label": "Send the welcome email",
+          "detail": "The provider handles delivery. A delayed welcome message alone tells you nothing about whether the plan changed.",
           "kind": "request",
           "file": "apps/worker/src/jobs/send-email.ts:8"
         }
@@ -508,6 +515,7 @@
     },
     {
       "name": "User",
+      "summary": "A team member. The teamId field connects this person to a workspace.",
       "fields": [
         {
           "name": "id",
@@ -532,7 +540,7 @@
     },
     {
       "name": "Task",
-      "summary": "The thing people actually care about.",
+      "summary": "One item on the team’s list. It can stay unassigned until someone takes it.",
       "fields": [
         {
           "name": "id",
@@ -549,7 +557,8 @@
         {
           "name": "assigneeId",
           "type": "uuid?",
-          "ref": "User"
+          "ref": "User",
+          "note": "Links to the assigned person. Empty for an unassigned task."
         },
         {
           "name": "completedAt",

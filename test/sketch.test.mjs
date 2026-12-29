@@ -26,3 +26,10 @@ test('narrow flow heads keep both words of a short actor name', () => {
   const label = heads.querySelector('.seq-head-label');
   assert.equal(label.querySelectorAll('tspan').map((part) => part.textContent).join(' '), 'Payments API');
 });
+
+test('a diagonal map connection stays in the gap between columns', () => {
+  const { connectorPath } = loadDiagrams();
+  const worker = { left: 4, right: 154, top: 300, bottom: 408, cx: 79, cy: 354 };
+  const email = { left: 206, right: 356, top: 20, bottom: 128, cx: 281, cy: 74 };
+  assert.match(connectorPath(worker, email), /^M154,354 .*202,74$/);
+});

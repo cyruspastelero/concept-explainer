@@ -24,9 +24,7 @@ function mapPaintSelection(canvas, grid, svg, edges, selectedId) {
 
 function mapEmptyDetail() {
   return [h('div', { class: 'detail-main' },
-    h('p', { class: 'eyebrow quiet' }, 'Tip'),
-    h('h3', null, 'Pick any box above'),
-    h('p', null, 'You will see what it does, which files hold it, and who it talks to. Pick it again to clear.'))];
+    h('p', null, 'Select a component to see its role, files and connections.'))];
 }
 
 function mapRelationItem(edge, selfId, nodeIndex, select) {
@@ -38,12 +36,15 @@ function mapRelationItem(edge, selfId, nodeIndex, select) {
     edge.label && tag(edge.label));
 }
 
-function mapNodeDetail(data, node, nodeIndex, select) {
+function mapNodeDetail(data, node, nodeIndex, select, changedIds) {
   const layer = list(data.layers).find((l) => l.id === node.layer);
   const links = mapRelated(list(data.edges), node.id);
-  const flows = list(data.flows).filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
+  const chapters = list(data.meta.chapters);
+  const visibleFlows = !chapters.length || chapters.includes('flows') ? list(data.flows) : [];
+  const flows = visibleFlows.filter((flow) => list(flow.steps).some((st) => st.from === node.id || st.to === node.id));
   return [h('div', { class: 'detail-main' },
-    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind)),
+    h('div', { class: 'step-top' }, h('span', { class: 'detail-icon' }, sketchIcon(node.kind)), tag(text(layer && layer.label, node.layer), 'tag-layer'), node.kind && tag(node.kind),
+      chNodeStatusTag(node), changedIds.has(node.id) && tag('Changed recently', 'tag-new')),
     h('h3', null, softBreaks(node.label)),
     h('p', null, softBreaks(text(node.summary, 'No summary yet.'))),
     node.tech && h('p', { class: 'detail-tech' }, softBreaks(node.tech)),
@@ -61,36 +62,45 @@ function mapEdgeShape(edge, grid, box) {
   if (!fromEl || !toEl) return null;
   const a = relativeRect(fromEl, box);
   const b = relativeRect(toEl, box);
-  const d = connectorPath(a, b);
+  // A long horizontal connection would run behind the middle column.
+  const across = Math.abs(a.cx - b.cx) > 1.5 * (a.right - a.left + MAP_GAP);
+  const d = across ? mapBypass(a, b, box.height - 10) : connectorPath(a, b);
   const key = `${edge.from}→${edge.to}`;
   const mid = { x: (a.cx + b.cx) / 2, y: (a.cy + b.cy) / 2 };
   // No label when the boxes almost touch: it would sit on top of them.
   const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
   return s('g', { 'data-edge': key },
     s('path', { class: `edge${edge.kind === 'async' ? ' is-async' : ''}`, d, 'marker-end': 'url(#map-arrow)' }),
-    edge.label && gap > 36 && (gap <= 80 || Math.abs(a.right - b.right) >= 1) && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
+    !across && edge.label && gap > 36 && gap <= 80 && edge.label.length * 6.5 < gap && s('text', { class: 'edge-label', x: mid.x, y: mid.y - 6, 'text-anchor': 'middle' }, truncate(edge.label, 28)));
 }
 
-function mapLegend(nodes, changedIds) {
+function mapBypass(a, b, lane) {
+  const forward = b.cx > a.cx;
+  const start = forward ? a.right : a.left;
+  const end = forward ? b.left : b.right;
+  const shift = forward ? 16 : -16;
+  return `M${start},${a.cy} H${start + shift} V${lane} H${end - shift} V${b.cy} H${end}`;
+}
+
+function mapLegend(nodes) {
   return h('div', { class: 'map-legend' },
     h('span', null, h('i'), 'Calls / reads'),
     h('span', null, h('i', { class: 'dash' }), 'Async / events'),
-    chStatusLegend(nodes),
-    changedIds.size > 0 && h('span', null, h('span', { class: 'tag tag-new' }, 'New'), 'Changed recently'));
+    chStatusLegend(nodes));
 }
 
 // As many layer columns as fit at MAP_MIN_COL each; the rest wrap onto the
 // next row, so the map never scrolls sideways.
 function mapFitColumns(canvas, layerCount) {
   const width = canvas.parentElement ? canvas.parentElement.clientWidth : 0;
-  const fit = Math.max(1, Math.min(layerCount, Math.floor((width + MAP_GAP) / (MAP_MIN_COL + MAP_GAP))));
+  const fit = Math.max(1, Math.min(layerCount, Math.floor((width - 22 + MAP_GAP) / (MAP_MIN_COL + MAP_GAP))));
   if (canvas.style.getPropertyValue('--fit-cols') !== String(fit)) canvas.style.setProperty('--fit-cols', String(fit));
 }
 
-function mapParts(layers, nodes, changedIds, onSelect) {
+function mapParts(layers, nodes, onSelect) {
   const cols = `--cols:${Math.max(layers.length, 1)}`;
   const svg = s('svg', { class: 'map-edges', 'aria-hidden': 'true' });
-  const grid = h('div', { class: 'map-grid', style: cols }, layers.map((layer) => mapColumn(layer, nodes, changedIds, onSelect)));
+  const grid = h('div', { class: 'map-grid', style: cols }, layers.map((layer) => mapColumn(layer, nodes, onSelect)));
   const canvas = h('div', { class: 'map-canvas', style: cols }, svg, grid);
   const detail = h('aside', { class: 'map-detail panel', 'aria-live': 'polite' });
   return { svg, grid, canvas, detail };
@@ -113,7 +123,7 @@ function renderMap(data, mount) {
   const [layers, nodes, edges] = [list(data.layers), list(data.nodes), list(data.edges)];
   const nodeIndex = byId(nodes);
   const changedIds = new Set(list(data.changes).flatMap((change) => list(change.nodes)));
-  const { svg, grid, canvas, detail } = mapParts(layers, nodes, changedIds, (id) => select(id));
+  const { svg, grid, canvas, detail } = mapParts(layers, nodes, (id) => select(id));
   let selectedId = null;
 
   function select(id) {
@@ -122,7 +132,7 @@ function renderMap(data, mount) {
   }
 
   const paintSelection = () => mapPaintSelection(canvas, grid, svg, edges, selectedId);
-  const renderDetail = () => fill(detail, ...(selectedId ? mapNodeDetail(data, nodeIndex.get(selectedId), nodeIndex, select) : mapEmptyDetail()));
+  const renderDetail = () => fill(detail, ...(selectedId ? mapNodeDetail(data, nodeIndex.get(selectedId), nodeIndex, select, changedIds) : mapEmptyDetail()));
 
   function setSelected(id) {
     selectedId = id;
@@ -142,11 +152,12 @@ function renderMap(data, mount) {
     selectedId = null;
     renderDetail();
     if (enabled) canvas.dataset.changes = 'on'; else delete canvas.dataset.changes;
-    if (enabled) showChanges(); else paintSelection();
+    paintSelection();
+    if (enabled) showChanges();
   });
 
   renderDetail();
-  mount.append(h('div', { class: 'map-shell' }, h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas)), detail), mapLegend(nodes, changedIds));
+  mount.append(h('div', { class: 'map-shell' }, h('div', { class: 'panel map-panel' }, h('div', { class: 'map-scroll' }, canvas)), detail), mapLegend(nodes));
   const redraw = () => window.requestAnimationFrame(() => { mapFitColumns(canvas, layers.length); drawEdges(); });
   new ResizeObserver(redraw).observe(canvas.parentElement || canvas);
   if (document.fonts) document.fonts.ready.then(redraw);
@@ -160,22 +171,20 @@ function renderMap(data, mount) {
   };
 }
 
-const MAP_MIN_COL = 150;
-const MAP_GAP = 40;
+const MAP_MIN_COL = 136;
+const MAP_GAP = 52;
 
-function mapColumn(layer, nodes, changedIds, onSelect) {
+function mapColumn(layer, nodes, onSelect) {
   const layerNodes = nodes.filter((node) => node.layer === layer.id);
   return h('div', { class: 'map-col', style: layerStyle(layer.color) },
     h('div', { class: 'map-col-head' }, truncatable(h('span', { class: 'map-col-name' }, softBreaks(layer.label)), layer.label)),
     layerNodes.map((node) => h('button', {
       class: 'node', type: 'button', 'data-node': node.id, 'aria-pressed': 'false', onclick: () => onSelect(node.id), ...chNodeStatusAttrs(node),
     },
-    changedIds.has(node.id) && h('span', { class: 'node-badge tag tag-new' }, 'New'),
     chNodeStatus(node),
-    s('svg', { class: 'node-frame', viewBox: '0 0 200 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
-      s('path', { d: sketch.box(1, 1, 198, 62), 'vector-effect': 'non-scaling-stroke' })),
+    sketchFrame('node-frame'),
     h('span', { class: 'node-icon' }, sketchIcon(node.kind)),
-    h('span', { class: 'node-text' }, h('span', { class: 'node-label' }, softBreaks(node.label)), node.tech && truncatable(h('span', { class: 'node-tech' }, softBreaks(node.tech)), node.tech)))));
+    h('span', { class: 'node-label' }, softBreaks(node.label)))));
 }
 
 function relativeRect(el, box) {
@@ -185,16 +194,15 @@ function relativeRect(el, box) {
   return { left, top, right: left + r.width, bottom: top + r.height, cx: left + r.width / 2, cy: top + r.height / 2 };
 }
 
-// Route across the wider gap between the two boxes, so a line never runs
-// along a box edge when boxes sit diagonally close.
+// Across columns, keep the bend in the gutter even when the rows are far apart.
 function connectorPath(a, b) {
   const gapX = Math.max(b.left - a.right, a.left - b.right);
   const gapY = Math.max(b.top - a.bottom, a.top - b.bottom);
-  const horizontal = gapX >= gapY;
-  if (horizontal) {
+  if (gapX > 0) {
     const forward = b.cx > a.cx;
     const x1 = forward ? a.right : a.left;
     const x2 = forward ? b.left - 4 : b.right + 4;
+    if (gapY > gapX) return `M${x1},${a.cy} H${(x1 + x2) / 2} V${b.cy} L${x2},${b.cy}`;
     const bend = (x2 - x1) / 2;
     return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 - bend},${b.cy} ${x2},${b.cy}`;
   }

@@ -4,6 +4,7 @@
 .hub-search-wrap { display: grid; gap: 8px; max-width: 720px; }
 .search.hub-search { max-width: none; min-height: 52px; padding-inline: 16px; font-size: 17px; }
 .search-hint { font-size: 13px; color: var(--muted); }
+.hub-filter-options summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 500; }
 .hub-filters { display: grid; gap: 10px; }
 .facet-group { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: start; gap: 6px 8px; }
 .facet-group > .eyebrow { padding-block-start: 6px; }

@@ -73,7 +73,6 @@
 }
 :root[data-style="playful"] .btn.primary:not(:disabled):active { box-shadow: 0 0 0 2px var(--accent-edge); }
 :root[data-style="playful"] .btn:disabled { box-shadow: 0 0 0 2px var(--line); }
-:root[data-style="playful"] .node { box-shadow: var(--ring), inset 3px 0 0 var(--layer); }
 :root[data-style="playful"] .seq-step.is-current .badge-num { fill: var(--on-accent); }
 :root[data-style="playful"] .step-dots button::before { height: 8px; inset-block-start: 6px; }
 :root[data-style="playful"] .meter { height: 12px; }

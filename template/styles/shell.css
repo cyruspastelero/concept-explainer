@@ -15,7 +15,7 @@
   /* The opening uses the compact menu. Restore the chapter rail inside the lesson. */
   .app:has(.view-overview:not([hidden])) { display: block; }
   .app:has(.view-overview:not([hidden])) .side { display: none; }
-  .app:has(.view-overview:not([hidden])) .top { display: block; max-width: var(--content-max); margin-inline: auto; }
+  .app:has(.view-overview:not([hidden])) .top { display: block; }
   .top { display: none; }
   /* A fixed-height column: only the nav list scrolls, so the footer (theme and Settings) is always in view. */
   .side {
@@ -79,27 +79,35 @@
 }
 @media (pointer: coarse) { .ts-option { width: 40px; height: 40px; } }
 
-/* Top bar (below 1024px): floats over the page, then a full-screen Menu sheet */
-.top { position: sticky; inset-block-start: 0; z-index: 10; padding: max(12px, env(safe-area-inset-top)) var(--gutter) 0; pointer-events: none; }
-.bar {
-  pointer-events: auto; display: flex; align-items: center; gap: 8px 12px; min-height: 56px; padding: 6px 6px 6px 16px;
-  border-radius: var(--radius); background: var(--canvas); box-shadow: var(--ring);
+/* The same single-row header for the opening, narrow lessons and library. */
+.top {
+  position: sticky; inset-block-start: 0; z-index: 10;
+  background: var(--canvas); box-shadow: 0 1px 0 0 var(--line);
 }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .bar { background: var(--bar-glass); -webkit-backdrop-filter: saturate(1.4) blur(20px); backdrop-filter: saturate(1.4) blur(20px); }
+.bar {
+  display: flex; align-items: center; gap: 12px; min-height: 68px;
+  max-width: var(--content-max); margin-inline: auto;
+  padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px;
 }
 .bar .brand { margin-inline-end: auto; }
-.bar-names { display: grid; min-width: 0; line-height: 1.25; }
-.bar-names .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
-.bar-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--ink); }
-.bar-actions { display: flex; flex: none; gap: 8px; }
-.menu-icon { position: relative; width: 16px; height: 10px; box-shadow: inset 0 1.5px 0 currentColor, inset 0 -1.5px 0 currentColor; }
-.menu-icon::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 4.25px; height: 1.5px; background: currentColor; }
+.bar-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.bar-actions { display: flex; align-items: center; flex: none; gap: 8px; }
+.bar-actions .picker-button.is-compact { width: 44px; min-height: 44px; box-shadow: none; background: transparent; }
+.bar-actions .picker-button.is-compact svg { width: 20px; height: 20px; }
+.bar-actions .menu-button { background: transparent; box-shadow: none; padding-inline: 10px; }
+.bar-actions :is(.picker-button, .menu-button):is(:hover, [aria-expanded="true"]) { background: var(--hover-tint); }
+.menu-icon { position: relative; width: 16px; height: 12px; box-shadow: inset 0 1.5px 0 currentColor, inset 0 -1.5px 0 currentColor; }
+.menu-icon::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 5.25px; height: 1.5px; background: currentColor; }
 @media (max-width: 639px) {
   :root { --sticky-top: 72px; --heads-top: 56px; }
-  .top { padding: 0; }
-  .bar { border-radius: 0; box-shadow: 0 1px 0 0 var(--line); padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .bar { min-height: 56px; gap: 4px; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .bar-view { font-size: 15px; }
+  .bar-actions { gap: 0; }
   .bar-actions .btn { padding-inline: 12px; }
+}
+@media (max-width: 379px) {
+  .bar-actions .menu-button { width: 44px; padding: 0; }
+  .menu-label { display: none; }
 }
 .sheet {
   margin: 0; inset: 0; width: calc(100vw / var(--page-zoom, 1)); max-width: none; height: calc(100vh / var(--page-zoom, 1)); height: calc(100dvh / var(--page-zoom, 1)); max-height: none; border: 0;
@@ -108,6 +116,9 @@
   display: none; flex-direction: column; gap: 16px;
 }
 .sheet[open] { display: flex; }
+@media (min-width: 640px) {
+  .sheet { width: 380px; margin-inline-start: auto; }
+}
 .sheet::backdrop { background: rgb(0 0 0 / 0.45); }
 html:has(.sheet[open]) { overflow: hidden; }
 .sheet-head {
@@ -219,7 +230,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   :root :is(.link.quiz-reset, .theme-switch .ts-option, .card-pick) { min-width: 44px; min-height: 44px; }
   :root .chip, :root .multi-option { display: inline-flex; align-items: center; }
   :root .picker-button.is-compact { width: 44px; min-height: 44px; }
-  :root :is(.ov-section-head a.eyebrow, .panel-bar a) { display: inline-flex; align-items: center; min-height: 44px; margin-block: -13px; }
+  :root .panel-bar a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -13px; }
   /* The gap joins the hit areas; the bars look the same. Back and Next do the same job at full size. */
   :root .step-dots { gap: 0; }
   :root .step-dots button { height: 44px; }

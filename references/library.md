@@ -240,7 +240,7 @@ A flat array. One entry per searchable thing:
 
 ## Serve
 
-A page opened from `file://` cannot write files, so Settings there shows the current values and, on a change, a ready `concept-explainer config set` command to copy and a "Download config.json" button.
+A page opened from `file://` cannot write files, so Settings there shows the current values and, on a change, a ready `concept-explainer config set` command to copy and a **Download changes** button. Merge the downloaded fields into your config. Only a connected page that loaded the full config offers **Download config.json**.
 
 `concept-explainer library serve [--port n]` serves the library so Settings can save directly:
 

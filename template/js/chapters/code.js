@@ -114,7 +114,7 @@ function chWalkthroughLink(data, fileRef) {
   return href ? h('a', { class: 'link ch-walk-link', href }, 'Walk through this code') : null;
 }
 
-function chCodeRefs(refs, data) {
+function chCodeRefs(refs, data, chapters) {
   if (!refs || typeof refs !== 'object') return null;
   const nodes = byId(data.nodes);
   const flow = list(data.flows).find((f) => f && f.id === refs.flow);
@@ -125,7 +125,7 @@ function chCodeRefs(refs, data) {
       `${text(flow.title, flow.id)}${Number.isInteger(refs.step) ? `, step ${refs.step}` : ''}`],
     concept && ['Key idea', `#concepts/${refs.concept}`, text(concept.title)],
     typeof refs.glossary === 'string' && refs.glossary && ['Term', `#glossary/${linkPart(refs.glossary)}`, refs.glossary],
-  ].filter(Boolean);
+  ].filter(Boolean).filter(([, href]) => !chapters || chapters.some((chapter) => chapter.key === href.slice(1).split('/')[0]));
   if (!items.length) return null;
   return h('ul', { class: 'ch-code-refs', 'aria-label': 'See also' }, items.map(([label, href, name]) => h('li', null,
     h('span', { class: 'detail-label' }, label), h('a', { class: 'link', href }, softBreaks(name)))));
@@ -175,7 +175,7 @@ function chCodePaintRows(panel, rows, step) {
 }
 
 /** The annotation card for one step: lines, note, why, links, progress and controls. */
-function chCodeStepCard(walk, index, data, go) {
+function chCodeStepCard(walk, index, data, go, chapters) {
   const steps = list(walk.steps);
   const step = steps[index];
   const lines = chCodeLines(step.lines);
@@ -186,7 +186,7 @@ function chCodeStepCard(walk, index, data, go) {
     h('p', { class: 'ch-code-lines' }, lines ? (lines.from === lines.to ? `Line ${lines.from}` : `Lines ${lines.from} to ${lines.to}`) : text(step.lines)),
     h('p', { class: 'ch-code-note' }, softBreaks(text(step.note))),
     text(step.why) && h('div', { class: 'why' }, h('p', { class: 'eyebrow quiet' }, 'Why it is written this way'), h('p', null, softBreaks(step.why))),
-    chCodeRefs(step.refs, data),
+    chCodeRefs(step.refs, data, chapters),
     h('div', { class: 'step-controls' },
       chCodeDots(steps.length, index, go),
       h('button', { class: 'btn', type: 'button', disabled: index === 0, onclick: () => go(index - 1) }, 'Back'),
@@ -275,7 +275,7 @@ function chCodeStickyCard(card) {
  * @param {HTMLElement} mount the chapter body
  * @returns {{ open: (parts: string[]) => Element|null }|null}
  */
-function chRenderCode(data, mount) {
+function chRenderCode(data, mount, context = {}) {
   const walks = list(data.walkthroughs).filter((w) => w && typeof w === 'object' && text(w.code) && list(w.steps).length);
   if (!walks.length) {
     mount.append(h('p', { class: 'empty' }, 'No code walkthroughs in this explainer.'));
@@ -292,7 +292,7 @@ function chRenderCode(data, mount) {
   function render(direction = 0) {
     chCodeRefill(card, state.done
       ? chCodeDoneCard(walkOf(), rows.length, { replay: () => go(0), next: state.walk + 1 < walks.length ? () => pickWalk(state.walk + 1) : null })
-      : chCodeStepCard(walkOf(), state.step, data, go));
+      : chCodeStepCard(walkOf(), state.step, data, go, context.chapters));
     chCodePaintRows(panel, rows, state.done ? null : steps()[state.step]);
     if (direction) slideIn(card.firstElementChild, direction);
   }

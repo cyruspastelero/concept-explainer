@@ -136,11 +136,11 @@ function hubShell(views, explainers, updatedAt, registry, kitHref) {
   const barView = h('span', { class: 'bar-view' });
   const top = h('header', { class: 'top' }, h('div', { class: 'bar' },
     h('a', { class: 'brand', href: '#all', 'aria-label': 'All explainers' }, brandMark(),
-      h('span', { class: 'bar-names' }, h('span', { class: 'name' }, 'Explainer library'), barView)),
+      barView),
     h('div', { class: 'bar-actions' },
       quickTheme(registry),
-      h('button', { class: 'btn menu-button', type: 'button', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
-        h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), 'Menu'))));
+      h('button', { class: 'btn menu-button', type: 'button', 'aria-label': 'Menu', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
+        h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), h('span', { class: 'menu-label' }, 'Menu')))));
   return { side, sheet, top, links, barView };
 }
 
@@ -200,6 +200,7 @@ function hubElements() {
     }),
     hint: h('span', { class: 'search-hint', id: 'hub-search-hint' }, 'Press ', h('kbd', null, '/'), ' to search, ', h('kbd', null, '↓'), ' to move through results.'),
     status: h('p', { class: 'hub-status', 'aria-live': 'polite' }),
+    filterCount: h('span', null),
     filters: h('div', { class: 'hub-filters' }),
     results: h('div', { class: 'hub-results' }),
     grid: h('ul', { class: 'cards lib-grid' }),
@@ -218,7 +219,8 @@ function hubAllView({ explainers }, ui) {
         ? `${plural(explainers.length, 'explainer')}. Search inside all of them, or open one.`
         : 'Explainers you build show up here.')),
     explainers.length > 0 && h('div', { class: 'hub-search-wrap' }, ui.input, ui.hint),
-    explainers.length > 1 && ui.filters,
+    explainers.length > 1 && h('details', { class: 'hub-filter-options' },
+      h('summary', null, 'Filters', ui.filterCount), ui.filters),
     ui.status, ui.results,
     explainers.length > 0 && ui.pickBar,
     explainers.length ? ui.grid : emptyLibrary());
@@ -425,15 +427,20 @@ function bootLibrary() {
     context, config: context.config || (data && data.config) || null, extra: [hubShareGroup(context, getSelection)],
   });
   const [allView, changesView] = [hubAllView(model, ui), hubChangesView(model, ui)];
-  const paintPicks = (shown = explainers.filter((e) => shownSlugs().includes(e.slug))) => fill(ui.pickBar, ...hubPickBar(selected, shown, renderAll));
+  function paintPicks() {
+    const matches = new Set(shownSlugs());
+    fill(ui.pickBar, ...hubPickBar(selected, explainers.filter((e) => matches.has(e.slug)), renderAll));
+  }
 
   function renderAll() {
     const allowed = hubAllowed(explainers, state);
     fill(ui.filters, ...hubFacets(model, state, (key, value) => { state = { ...state, [key]: value }; renderAll(); }));
+    const count = [state.type, state.tag, state.stack, state.preset].filter(Boolean).length;
+    ui.filterCount.textContent = count ? ` (${count} active)` : '';
     const shown = explainers.filter((e) => allowed.has(e.slug));
     hubPaintResults(model, ui, input.value.trim(), allowed, shown.length);
-    fill(ui.grid, ...hubCards(shown, selected, () => paintPicks()));
-    paintPicks(shown);
+    fill(ui.grid, ...hubCards(shown, selected, paintPicks));
+    paintPicks();
   }
 
   const renderChanges = () => hubPaintChanges(model, ui, state.author, (author) => { state = { ...state, author }; renderChanges(); });

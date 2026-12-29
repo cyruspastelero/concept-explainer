@@ -13,7 +13,7 @@ const CHAPTERS = [
   { key: 'code', nav: 'Code walkthrough', title: 'The code, line by line', lead: 'The few lines that carry the idea, one step at a time. Each step says what the lines do and why.', count: (d) => list(d.walkthroughs).length, unit: ['walkthrough', 'walkthroughs'], has: (d) => list(d.walkthroughs).length > 0, render: chRenderCode },
   { key: 'changes', nav: 'Changes', title: 'What changed, and why', lead: 'Recent merges from people and agents, each with its reason. Show them on the map to see which parts moved.', count: (d) => list(d.changes).length, unit: ['change', 'changes'], has: (d) => list(d.changes).length > 0, render: renderChanges },
   { key: 'tree', nav: 'Where things live', title: 'Where things live', lead: 'The folders worth knowing. Key ones are where most changes happen.', count: (d) => list(d.tree).length, unit: ['path', 'paths'], has: (d) => list(d.tree).length > 0, render: renderTree },
-  { key: 'data', nav: 'Data model', title: 'The data', lead: 'What the system stores and how the pieces relate.', count: (d) => list(d.dataModel).length, unit: ['entity', 'entities'], has: (d) => list(d.dataModel).length > 0, render: renderModels },
+  { key: 'data', nav: 'Data model', title: 'How the data fits together', lead: 'Follow the arrows between tables. Select a table to inspect its fields and relationships.', count: (d) => list(d.dataModel).length, unit: ['entity', 'entities'], has: (d) => list(d.dataModel).length > 0, render: renderModels },
   { key: 'concepts', nav: 'Key ideas', title: 'Key ideas', lead: 'Start with the example. Select a part to see what it does.', count: (d) => list(d.concepts).length, unit: ['idea', 'ideas'], has: (d) => list(d.concepts).length > 0, render: renderConcepts },
   { key: 'quiz', nav: 'Check yourself', title: 'Check yourself', lead: 'A few quick questions. If you can answer these, you can find your way around.', count: (d) => list(d.quiz).length, unit: ['question', 'questions'], has: (d) => list(d.quiz).length > 0, render: renderQuiz },
   { key: 'glossary', nav: 'Glossary', title: 'Glossary', lead: 'Look up a term from the lesson.', count: (d) => list(d.glossary).length, unit: ['term', 'terms'], has: (d) => list(d.glossary).length > 0, render: renderGlossary },
@@ -121,11 +121,11 @@ function buildShell(data, chapters, context, registry) {
 
   const barView = h('span', { class: 'bar-view' });
   const library = safeHref(context.libraryHref);
-  const menuButton = h('button', { class: 'btn menu-button', type: 'button', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
-    h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), 'Menu');
+  const menuButton = h('button', { class: 'btn menu-button', type: 'button', 'aria-label': 'Menu', 'aria-haspopup': 'dialog', onclick: () => sheet.showModal() },
+    h('span', { class: 'menu-icon', 'aria-hidden': 'true' }), h('span', { class: 'menu-label' }, 'Menu'));
   const top = h('header', { class: 'top' }, h('div', { class: 'bar' },
     h('a', { class: 'brand', href: '#overview', 'aria-label': 'Overview' }, brandMark(),
-      h('span', { class: 'bar-names' }, truncatable(h('span', { class: 'name' }, softBreaks(meta.title)), meta.title), barView)),
+      barView),
     h('div', { class: 'bar-actions' },
       library && h('a', { class: 'btn bar-library', href: library }, 'Library'),
       quickTheme(registry),
@@ -200,7 +200,7 @@ function createRouter(views, shell, chapters, viewed, meta) {
   function show(view) {
     views.forEach((v) => { v.section.hidden = v !== view; });
     setNavCurrent(shell.links, view.key);
-    shell.barView.textContent = view.nav;
+    shell.barView.textContent = view.key === 'overview' ? 'Concept Explainer' : view.nav;
     document.title = view.key === 'overview' ? `${meta.title} · Concept Explainer` : `${view.title} · ${meta.title}`;
     if (view.key !== 'overview') viewed.add(view.key);
     paintProgress();

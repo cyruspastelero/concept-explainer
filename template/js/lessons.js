@@ -53,8 +53,11 @@ function renderConcepts(data, mount) {
 const QUIZ_TRIES = 2;
 const PATHISH = /^[^\s]*[/\\][^\s]*$|^[\w.-]+\.(?:[a-z]{1,5})(?::\d+)?$|\(\)|=>|::/i;
 
-function quizStoreKey(meta) {
-  return `concept-explainer:quiz:${text(meta && meta.repo, meta && meta.title)}:${text(meta && meta.commit, '')}`;
+function quizStoreKey(meta, questions) {
+  // A changed option order makes stored answer indices meaningless.
+  let revision = 0;
+  for (const char of JSON.stringify(questions)) revision = (Math.imul(31, revision) + char.codePointAt(0)) >>> 0;
+  return `concept-explainer:quiz:${text(meta && meta.repo, meta && meta.title)}:${text(meta && meta.commit, '')}:${revision}`;
 }
 
 function loadQuiz(key, count) {
@@ -252,7 +255,7 @@ function quizCelebrate(card, answer) {
 function renderQuiz(data, mount) {
   const questions = list(data.quiz);
   if (!questions.length) return null;
-  const key = quizStoreKey(data.meta);
+  const key = quizStoreKey(data.meta, questions);
   let state = loadQuiz(key, questions.length) || { index: 0, answers: [] };
   const card = h('article', { class: 'panel quiz-card' });
   const persist = () => writeStore(key, JSON.stringify({ index: state.index, answers: state.answers }));

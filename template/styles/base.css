@@ -199,15 +199,15 @@ button.trunc-hint:focus-visible { outline-offset: 1px; }
 .token-short .trunc-hint::before { inset: -4px 0; }
 .truncatable.is-truncated > .token-short .trunc-hint { display: none; }
 /* Single-line holders keep a shortened token on one line; their own ellipsis does the rest. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short,
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-visible { white-space: nowrap; }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short,
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-visible { white-space: nowrap; }
 /* There the hint sits in space reserved at the end of the token, so it can never wrap to its own line. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short { position: relative; padding-inline-end: calc(min(16px, 1.1em) + 0.3em); }
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) .token-short .trunc-hint {
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short { position: relative; padding-inline-end: calc(min(16px, 1.1em) + 0.3em); }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) .token-short .trunc-hint {
   position: absolute; inset-inline-end: 0; inset-block-start: 50%; margin: 0; translate: 0 -50%;
 }
 /* Chrome still breaks at <wbr> under nowrap; single-line holders drop the break points. */
-:is(.facet-text, .tag, .chip-text, .nav-label, .node-tech, .map-col-name, .result-group-title, .side-stamp, .name) wbr { display: none; }
+:is(.facet-text, .tag, .chip-text, .nav-label, .map-col-name, .result-group-title, .side-stamp, .name) wbr { display: none; }
 .credit-playful { display: none; }
 :root[data-style="playful"] .credit-clean { display: none; }
 :root[data-style="playful"] .credit-playful { display: inline; }

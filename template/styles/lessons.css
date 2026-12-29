@@ -85,7 +85,8 @@
   .map-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tree li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .er-canvas { min-width: 0; }
-  .er-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .er-grid { grid-template-columns: minmax(0, 1fr); row-gap: 52px; }
+  .entity-keys { display: none; }
   .entity { grid-column: 1 / -1 !important; grid-row: auto !important; width: 100%; }
   .er-row { grid-template-columns: minmax(0, 1fr) auto; }
   .er-note { grid-column: 1 / -1; }

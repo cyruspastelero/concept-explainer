@@ -108,15 +108,15 @@ function kitTopBar(registry) {
 // Every catalogue section of the kit, in page order.
 function kitSections(kinds, patterns) {
   return [
-    kitSection('kit-icons', 'Icons', 'Set a node "kind" to one of these names. Unknown kinds fall back to "service". One hairline weight, drawn in the text colour.',
+    kitSection('kit-icons', 'Icons', 'Set a node "kind" to one of these names. Unknown kinds fall back to "service". Galley icons follow the current theme.',
       h('div', { class: 'kit-grid' }, [...kinds, 'robot', 'trophy', 'folder', 'file'].map((kind) => h('div', { class: 'panel kit-icon' },
-        icon(kind), h('code', null, kind), kinds.includes(kind) ? null : tag('UI only'))))),
+        kinds.includes(kind) ? sketchIcon(kind) : icon(kind), h('code', null, kind), kinds.includes(kind) ? null : tag('UI only'))))),
 
-    kitSection('kit-layers', 'Layer markers', 'Set a layer "color" to one of these names. It shows as a small square and a thin bar on each box, never as a fill.',
+    kitSection('kit-layers', 'Layer markers', 'Set a layer "color" to one of these names. A small square beside the heading identifies each layer.',
       h('div', { class: 'kit-grid kit-grid-wide' }, Object.entries(PALETTE).map(([name, colors]) => h('div', { class: 'panel kit-layer map-col', style: layerStyle(name) },
         h('span', { class: 'map-col-head' }, name),
-        h('button', { class: 'node', type: 'button' }, h('span', { class: 'node-icon' }, icon('service')),
-          h('span', { class: 'node-text' }, h('span', { class: 'node-label' }, 'A component'), h('span', { class: 'node-tech' }, `${colors.ink} / ${PLAYFUL_LAYERS[name]}`))))))),
+        h('div', { class: 'node' }, sketchFrame('node-frame'), h('span', { class: 'node-icon' }, sketchIcon('service')),
+          h('span', { class: 'node-label' }, 'A component'), h('code', null, `${colors.ink} / ${PLAYFUL_LAYERS[name]}`)))))),
 
     kitSection('kit-tokens', 'Tokens', 'Fixed. These are the only colours in styles.css. Each switches value in the dark theme. Explainers never add others.',
       h('div', { class: 'kit-grid kit-grid-wide' }, KIT_TOKENS.map(swatch))),

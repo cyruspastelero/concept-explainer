@@ -27,6 +27,12 @@ Each lesson fits in one HTML file. Open it offline and follow one example at a t
 
 ## Diagrams and walkthroughs
 
+[Open the data model](https://cyruspastelero.github.io/concept-explainer/examples/taskflow.html#data).
+Select **Task** and follow `assigneeId` to **User**. A task can belong to a team even before anyone takes it.
+On a phone, select a table to see the complete field list below the diagram.
+
+![Team, User and Task linked by labelled arrows](media/data.png)
+
 - **Chapters draw themselves.** Options are a comparison grid. Risks sit in an impact grid. A rollout is a stepped track. A timeline is a time axis. A diff is a bar per file, linked to the map, where the parts that moved are marked.
 - **A kit of nine diagrams** for everything else: `layers`, `cycle`, `state`, `compare`, `hierarchy`, `beforeAfter`, `quadrant`, `funnel` and `venn`. Data only, no drawing by hand. Every part is clickable and has its own detail. Reference: [`references/visuals.md`](../references/visuals.md).
 - **Big ideas come in parts.** A concept splits into 2 to 6 parts you click through, each named by what it does, often with its own diagram.
